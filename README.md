@@ -2,7 +2,7 @@
 
 Hoppd is a free app for finding and rating beers, keeping collections, and sharing the beers and costs of a group. It is made for the web and Android, in English and Portuguese.
 
-**Status:** being designed. There is no code to run yet.
+**Status:** the empty apps and packages exist. There are no features yet.
 
 | Looking for | Where |
 |---|---|
@@ -22,6 +22,37 @@ Hoppd is a free app for finding and rating beers, keeping collections, and shari
 - **[Accounts and privacy](docs/requirements/accounts/README.md):** manage a profile, export your data and delete your account.
 
 Admins maintain the Catalog in a separate [Backoffice](docs/requirements/backoffice/README.md), with optional [help from AI](docs/requirements/ai/README.md). The [vision and scope](docs/requirements/vision-and-scope.md#2-scope-and-limitations) has the full list, and what is left out.
+
+## Run it
+
+Needs Flutter 3.47.5.
+
+```bash
+flutter pub get
+```
+
+The app on Android, as the local install:
+
+```bash
+cd apps/hoppd
+flutter run --flavor local -t lib/main_android.dart
+```
+
+The app in Chrome:
+
+```bash
+cd apps/hoppd
+flutter run -d chrome -t lib/main_web.dart
+```
+
+The Backoffice in Chrome:
+
+```bash
+cd apps/backoffice
+flutter run -d chrome
+```
+
+The production Android app uses `--flavor production`. Its application ID is temporary: `app.hoppd.hoppd`. The local app is `app.hoppd.hoppd.local`, so both can be installed together.
 
 ## Secret scan
 

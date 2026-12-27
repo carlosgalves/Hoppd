@@ -1,0 +1,18 @@
+name: hoppd_workspace
+publish_to: none
+
+environment:
+  sdk: ^3.13.4
+  flutter: 3.47.5
+
+workspace:
+  - apps/hoppd
+  - apps/backoffice
+  - packages/domain
+  - packages/data/local
+  - packages/data/remote
+  - packages/design_system
+  - packages/test_support
+
+dev_dependencies:
+  very_good_analysis: 11.0.0

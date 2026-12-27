@@ -1,6 +1,6 @@
 # Conventions
 
-Status: Draft (2026-12-26). No code exists yet.
+Status: Draft (2026-12-26). The workspace exists; features do not.
 
 How Hoppd's code is named and written, where a tool can't decide it. Formatters and lints settle the rest.
 
