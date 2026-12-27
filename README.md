@@ -2,7 +2,7 @@
 
 Hoppd is a free app for finding and rating beers, keeping collections, and sharing the beers and costs of a group. It is made for the web and Android, in English and Portuguese.
 
-**Status:** the empty apps and packages exist. There are no features yet.
+**Status:** the empty apps, packages and local server exist. There are no features yet.
 
 | Looking for | Where |
 |---|---|
@@ -53,6 +53,44 @@ flutter run -d chrome
 ```
 
 The production Android app uses `--flavor production`. Its application ID is temporary: `app.hoppd.hoppd`. The local app is `app.hoppd.hoppd.local`, so both can be installed together.
+
+## Local server
+
+Needs Docker and the [Supabase CLI](https://supabase.com/docs/guides/local-development) 3.8.0.
+
+On Linux x86-64:
+
+```bash
+curl -sSfL -o supabase.tgz https://github.com/supabase/cli/releases/download/v3.8.0/supabase_3.8.0_linux_amd64.tar.gz
+echo "2400039a779e802bd6b347e153162b6bc22e9961d160e3fabe14d032a9dffc96  supabase.tgz" | sha256sum -c
+tar -xzf supabase.tgz supabase
+mkdir -p ~/.local/bin
+install -m 755 supabase ~/.local/bin/supabase
+```
+
+`~/.local/bin` must be on `PATH`.
+
+Other systems: download the matching archive from the [v3.8.0 release](https://github.com/supabase/cli/releases/tag/v3.8.0), check it against `checksums.txt`, and put `supabase` on `PATH`.
+
+Start, reset and stop it from the repository root:
+
+```bash
+supabase start
+supabase db reset
+supabase stop
+```
+
+`supabase start` prints the local URL and keys. They stay on this computer.
+
+Database tests and linters, with the stack running:
+
+```bash
+supabase test db
+supabase db lint --schema public --fail-on error
+supabase db advisors --fail-on error
+```
+
+`supabase db lint` without `--schema public` also inspects Supabase's `extensions` schema. CLI 3.8.0 currently reports an error there in `extensions.apply_pg_net_grants`, which is not Hoppd code.
 
 ## Secret scan
 
