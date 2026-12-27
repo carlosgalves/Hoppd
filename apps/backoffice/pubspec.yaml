@@ -8,6 +8,7 @@ environment:
   sdk: ^3.13.4
 
 dependencies:
+  design_system:
   flutter:
     sdk: flutter
 
