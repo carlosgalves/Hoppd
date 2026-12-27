@@ -23,6 +23,24 @@ Hoppd is a free app for finding and rating beers, keeping collections, and shari
 
 Admins maintain the Catalog in a separate [Backoffice](docs/requirements/backoffice/README.md), with optional [help from AI](docs/requirements/ai/README.md). The [vision and scope](docs/requirements/vision-and-scope.md#2-scope-and-limitations) has the full list, and what is left out.
 
+## Secret scan
+
+`tool/scan_secrets.sh` looks for secrets in the files Git would publish and in the Git history. It needs [Betterleaks](https://github.com/betterleaks/betterleaks) 2.0.3.
+
+On Linux x86-64:
+
+```bash
+curl -sSfL -o betterleaks.tgz https://github.com/betterleaks/betterleaks/releases/download/v2.0.3/betterleaks_2.0.3_linux_x64.tar.gz
+echo "08300905d9c526a19712779ba05084a734ed9fdcc633da72a8ec4a708a6ba2ac  betterleaks.tgz" | sha256sum -c
+tar -xzf betterleaks.tgz betterleaks
+mkdir -p ~/.local/bin
+install -m 755 betterleaks ~/.local/bin/betterleaks
+```
+
+`~/.local/bin` must be on `PATH`.
+
+Other systems: download the matching archive from the [v2.0.3 release](https://github.com/betterleaks/betterleaks/releases/tag/v2.0.3), check it against `checksums.txt`, and put `betterleaks` on `PATH`. Then run `tool/scan_secrets.sh`.
+
 ## Licence
 
 [AGPL-3.0](LICENSE). You may use, change and share Hoppd. If you run a changed version for other people, you must offer them its source code.

@@ -2,6 +2,7 @@
 
 - **Status:** Accepted
 - **Date:** 2026-12-26
+- **Amended:** 2026-12-27 (Betterleaks replaces Gitleaks)
 - **Decision owner:** Maintainer
 
 ## Context
@@ -22,7 +23,7 @@
 | Database security and speed | [`supabase db advisors`](https://supabase.com/docs/reference/cli/supabase-db-advisors), the rules behind the dashboard's advisors |
 | Workflows | [`actionlint`](https://github.com/rhysd/actionlint) for mistakes and [`zizmor`](https://docs.zizmor.sh/) for security |
 | Shell scripts | [ShellCheck](https://www.shellcheck.net/) |
-| Secrets | [Gitleaks](https://github.com/gitleaks/gitleaks), on the history and on the built apps |
+| Secrets | [Betterleaks](https://github.com/betterleaks/betterleaks), on the history and on the built apps |
 | Vulnerable packages | [OSV-Scanner](https://github.com/google/osv-scanner), which reads `pubspec.lock` |
 
 **Style findings warn, and real problems block.** A lint warning is shown on the pull request, but it can still be merged. These block it:
@@ -38,7 +39,7 @@ The details are in [linting](../engineering/linting.md).
 ## Assumptions to confirm
 
 - **[Dependabot](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference) proposes updates** of Dart packages and GitHub Actions once a month, in one pull request for each, and security fixes at once. Those of packages get the label `patch`, and those of Actions `internal` ([0016](0016-versioning-and-changelog.md)). Nothing merges by itself.
-- GitHub's own secret scanning and [push protection](https://docs.github.com/en/code-security/concepts/secret-security/push-protection) are also on. They stop a secret before it is public; Gitleaks finds it only afterwards.
+- GitHub's own secret scanning and [push protection](https://docs.github.com/en/code-security/concepts/secret-security/push-protection) are also on. They stop a secret before it is public; Betterleaks finds it only afterwards.
 
 ## Consequences
 
@@ -62,10 +63,11 @@ The details are in [linting](../engineering/linting.md).
 - Blocking on every lint warning: keeps the code cleaner, but holds up a change over matters of style.
 - [ZAP](https://www.zaproxy.org/), OWASP's scanner of running websites: not for now. The main risk is one User reading another's data, which the database tests check directly (NFR-01).
 - [Squawk](https://squawkhq.com/) for migrations: mostly warns about locking large, busy tables, which Hoppd won't have.
+- [Gitleaks](https://github.com/gitleaks/gitleaks) for secrets: it now gets only security fixes, and its author moved to Betterleaks.
 
 ## References
 
-- The tools' pages, linked above and checked on 2026-12-26
+- The tools' pages, linked above and checked on 2026-12-26. Betterleaks was checked on 2026-12-27.
 - [Bloc linter](https://bloclibrary.dev/lint/)
 - [Supabase: testing and linting](https://supabase.com/docs/guides/local-development/cli/testing-and-linting)
 - [OSV-Scanner: supported files](https://google.github.io/osv-scanner/supported-languages-and-lockfiles/)
