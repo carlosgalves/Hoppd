@@ -1,6 +1,6 @@
 # Backend
 
-Status: Draft (2026-12-26). Nothing here exists yet. Once it does, the code in `supabase/` is right, and this explains what it is meant to do.
+Status: Draft (2026-12-27). Local Supabase runs with an empty schema and default privileges. Tables, functions and Edge Functions are still to be written. Once they exist, the code in `supabase/` is right, and this explains what it is meant to do.
 
 How the apps use the server, who can read and change what, and what each Edge Function does. The server is one [Supabase](https://supabase.com/docs) project, shown in the [overview](overview.md). The tables are in the [ERD](../domain/erd/erd.md), and the [specs](../requirements/) win if they differ from this. Terms follow the [glossary](../../GLOSSARY.md).
 

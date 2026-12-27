@@ -1,6 +1,6 @@
 # Environments
 
-Status: Draft (2026-12-26). Nothing here is set up yet.
+Status: Draft (2026-12-27). Local Supabase runs with an empty schema. Production is not set up yet.
 
 There are two environments, **local** and **production**, and no staging. The decision is in [ADR 0010](../adr/0010-local-and-production-environments.md). CI is a local environment that is created for each run and then thrown away.
 

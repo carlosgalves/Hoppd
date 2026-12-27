@@ -8,6 +8,10 @@ circle-flags-gh-pages/
 .env.*
 !.env.example
 
+# Supabase CLI leftovers (also listed in supabase/.gitignore)
+supabase/.temp
+supabase/.branches
+
 # Data from the old app (the backup holds personal data)
 .scratch/migration/data/
 *.backup
