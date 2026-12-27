@@ -229,6 +229,7 @@ tool/
 ├── fill_database.dart              fills local Supabase to the size in NFR-10
 ├── icon.py                         draws the app icon into assets/icon/
 ├── restore.sh                      restores a backup
+├── scan_secrets.sh                 secrets in the files to publish and in Git history
 ├── tokens.css                      the colours that both Python scripts read
 └── migrate_old_app/                moves accounts and ratings from the existing app
 ```
