@@ -1,0 +1,202 @@
+<mxfile host="drawio-plugin" modified="2026-12-25T17:48:26.188Z" agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36" version="22.1.22" etag="ht-LVMu7D2-q7-7IQF1k" type="embed">
+  <diagram id="shelves" name="Shelves">
+    <mxGraphModel dx="1092" dy="885" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="850" pageHeight="1100" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="&lt;b&gt;Shelves&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;fontSize=20;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="280" width="600" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="system-1" value="&lt;b&gt;Hoppd app: Shelves&lt;/b&gt;" style="rounded=0;html=1;container=1;collapsible=0;verticalAlign=top;spacingTop=8;fontSize=14;fillColor=none;strokeColor=#000000;strokeWidth=1.5;" parent="1" vertex="1">
+          <mxGeometry x="386" y="70" width="424" height="1886" as="geometry" />
+        </mxCell>
+        <mxCell id="package-1" value="&lt;b&gt;Shelf&lt;/b&gt;" style="rounded=0;html=1;container=1;collapsible=0;verticalAlign=top;spacingTop=6;fontSize=12;fillColor=#FFFFFF;strokeColor=#000000;" parent="system-1" vertex="1">
+          <mxGeometry x="24" y="44" width="376" height="428" as="geometry" />
+        </mxCell>
+        <mxCell id="SHF01" value="&lt;b&gt;UC-SHF-01&lt;/b&gt;&lt;br&gt;View my Shelves" style="ellipse;html=1;whiteSpace=wrap;fontSize=12;spacingLeft=10;spacingRight=10;fillColor=#FFFFFF;strokeColor=#000000;" parent="package-1" vertex="1">
+          <mxGeometry x="30" y="36" width="230" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="SHF02" value="&lt;b&gt;UC-SHF-02&lt;/b&gt;&lt;br&gt;View a Shelf" style="ellipse;html=1;whiteSpace=wrap;fontSize=12;spacingLeft=10;spacingRight=10;fillColor=#FFFFFF;strokeColor=#000000;" parent="package-1" vertex="1">
+          <mxGeometry x="30" y="192" width="230" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="SHF03" value="&lt;b&gt;UC-SHF-03&lt;/b&gt;&lt;br&gt;Create a group Shelf" style="ellipse;html=1;whiteSpace=wrap;fontSize=12;spacingLeft=10;spacingRight=10;fillColor=#FFFFFF;strokeColor=#000000;" parent="package-1" vertex="1">
+          <mxGeometry x="30" y="114" width="230" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="SHF04" value="&lt;b&gt;UC-SHF-04&lt;/b&gt;&lt;br&gt;Edit a Shelf&#39;s name or currency" style="ellipse;html=1;whiteSpace=wrap;fontSize=12;spacingLeft=10;spacingRight=10;fillColor=#FFFFFF;strokeColor=#000000;" parent="package-1" vertex="1">
+          <mxGeometry x="30" y="270" width="230" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="SHF05" value="&lt;b&gt;UC-SHF-05&lt;/b&gt;&lt;br&gt;Delete a group Shelf" style="ellipse;html=1;whiteSpace=wrap;fontSize=12;spacingLeft=10;spacingRight=10;fillColor=#FFFFFF;strokeColor=#000000;" parent="package-1" vertex="1">
+          <mxGeometry x="30" y="348" width="230" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="package-2" value="&lt;b&gt;Beer&lt;/b&gt;" style="rounded=0;html=1;container=1;collapsible=0;verticalAlign=top;spacingTop=6;fontSize=12;fillColor=#FFFFFF;strokeColor=#000000;" parent="system-1" vertex="1">
+          <mxGeometry x="24" y="490" width="376" height="350" as="geometry" />
+        </mxCell>
+        <mxCell id="SHF06" value="&lt;b&gt;UC-SHF-06&lt;/b&gt;&lt;br&gt;Add beer to a Shelf" style="ellipse;html=1;whiteSpace=wrap;fontSize=12;spacingLeft=10;spacingRight=10;fillColor=#FFFFFF;strokeColor=#000000;" parent="package-2" vertex="1">
+          <mxGeometry x="30" y="114" width="230" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="SHF07" value="&lt;b&gt;UC-SHF-07&lt;/b&gt;&lt;br&gt;Edit a purchase" style="ellipse;html=1;whiteSpace=wrap;fontSize=12;spacingLeft=10;spacingRight=10;fillColor=#FFFFFF;strokeColor=#000000;" parent="package-2" vertex="1">
+          <mxGeometry x="30" y="192" width="230" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="SHF08" value="&lt;b&gt;UC-SHF-08&lt;/b&gt;&lt;br&gt;Remove beer from a Shelf" style="ellipse;html=1;whiteSpace=wrap;fontSize=12;spacingLeft=10;spacingRight=10;fillColor=#FFFFFF;strokeColor=#000000;" parent="package-2" vertex="1">
+          <mxGeometry x="30" y="270" width="230" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="SHF18" value="&lt;b&gt;UC-SHF-18&lt;/b&gt;&lt;br&gt;Move returned beer" style="ellipse;html=1;whiteSpace=wrap;fontSize=12;spacingLeft=10;spacingRight=10;fillColor=#FFFFFF;strokeColor=#000000;" parent="package-2" vertex="1">
+          <mxGeometry x="30" y="36" width="230" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="package-3" value="&lt;b&gt;Drinks&lt;/b&gt;" style="rounded=0;html=1;container=1;collapsible=0;verticalAlign=top;spacingTop=6;fontSize=12;fillColor=#FFFFFF;strokeColor=#000000;" parent="system-1" vertex="1">
+          <mxGeometry x="24" y="858" width="376" height="272" as="geometry" />
+        </mxCell>
+        <mxCell id="SHF09" value="&lt;b&gt;UC-SHF-09&lt;/b&gt;&lt;br&gt;Record a drink" style="ellipse;html=1;whiteSpace=wrap;fontSize=12;spacingLeft=10;spacingRight=10;fillColor=#FFFFFF;strokeColor=#000000;" parent="package-3" vertex="1">
+          <mxGeometry x="30" y="36" width="230" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="SHF10" value="&lt;b&gt;UC-SHF-10&lt;/b&gt;&lt;br&gt;Correct a drink" style="ellipse;html=1;whiteSpace=wrap;fontSize=12;spacingLeft=10;spacingRight=10;fillColor=#FFFFFF;strokeColor=#000000;" parent="package-3" vertex="1">
+          <mxGeometry x="30" y="114" width="230" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="SHF11" value="&lt;b&gt;UC-SHF-11&lt;/b&gt;&lt;br&gt;View a Shelf&#39;s history" style="ellipse;html=1;whiteSpace=wrap;fontSize=12;spacingLeft=10;spacingRight=10;fillColor=#FFFFFF;strokeColor=#000000;" parent="package-3" vertex="1">
+          <mxGeometry x="30" y="192" width="230" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="package-4" value="&lt;b&gt;Sending expenses&lt;/b&gt;" style="rounded=0;html=1;container=1;collapsible=0;verticalAlign=top;spacingTop=6;fontSize=12;fillColor=#FFFFFF;strokeColor=#000000;" parent="system-1" vertex="1">
+          <mxGeometry x="24" y="1148" width="376" height="194" as="geometry" />
+        </mxCell>
+        <mxCell id="SHF19" value="&lt;b&gt;UC-SHF-19&lt;/b&gt;&lt;br&gt;Send to Splitwise" style="ellipse;html=1;whiteSpace=wrap;fontSize=12;spacingLeft=10;spacingRight=10;fillColor=#FFFFFF;strokeColor=#000000;" parent="package-4" vertex="1">
+          <mxGeometry x="30" y="36" width="230" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="SHF20" value="&lt;b&gt;UC-SHF-20&lt;/b&gt;&lt;br&gt;Undo a send to Splitwise" style="ellipse;html=1;whiteSpace=wrap;fontSize=12;spacingLeft=10;spacingRight=10;fillColor=#FFFFFF;strokeColor=#000000;" parent="package-4" vertex="1">
+          <mxGeometry x="30" y="114" width="230" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="package-5" value="&lt;b&gt;Members&lt;/b&gt;" style="rounded=0;html=1;container=1;collapsible=0;verticalAlign=top;spacingTop=6;fontSize=12;fillColor=#FFFFFF;strokeColor=#000000;" parent="system-1" vertex="1">
+          <mxGeometry x="24" y="1360" width="376" height="506" as="geometry" />
+        </mxCell>
+        <mxCell id="SHF12" value="&lt;b&gt;UC-SHF-12&lt;/b&gt;&lt;br&gt;Invite a friend to a Shelf" style="ellipse;html=1;whiteSpace=wrap;fontSize=12;spacingLeft=10;spacingRight=10;fillColor=#FFFFFF;strokeColor=#000000;" parent="package-5" vertex="1">
+          <mxGeometry x="30" y="114" width="230" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="SHF13" value="&lt;b&gt;UC-SHF-13&lt;/b&gt;&lt;br&gt;Answer an invitation" style="ellipse;html=1;whiteSpace=wrap;fontSize=12;spacingLeft=10;spacingRight=10;fillColor=#FFFFFF;strokeColor=#000000;" parent="package-5" vertex="1">
+          <mxGeometry x="30" y="36" width="230" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="SHF14" value="&lt;b&gt;UC-SHF-14&lt;/b&gt;&lt;br&gt;Change a member&#39;s permissions" style="ellipse;html=1;whiteSpace=wrap;fontSize=12;spacingLeft=10;spacingRight=10;fillColor=#FFFFFF;strokeColor=#000000;" parent="package-5" vertex="1">
+          <mxGeometry x="30" y="270" width="230" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="SHF15" value="&lt;b&gt;UC-SHF-15&lt;/b&gt;&lt;br&gt;Remove a member" style="ellipse;html=1;whiteSpace=wrap;fontSize=12;spacingLeft=10;spacingRight=10;fillColor=#FFFFFF;strokeColor=#000000;" parent="package-5" vertex="1">
+          <mxGeometry x="30" y="348" width="230" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="SHF16" value="&lt;b&gt;UC-SHF-16&lt;/b&gt;&lt;br&gt;Leave a Shelf" style="ellipse;html=1;whiteSpace=wrap;fontSize=12;spacingLeft=10;spacingRight=10;fillColor=#FFFFFF;strokeColor=#000000;" parent="package-5" vertex="1">
+          <mxGeometry x="30" y="192" width="230" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="SHF17" value="&lt;b&gt;UC-SHF-17&lt;/b&gt;&lt;br&gt;Hand over a Shelf and leave" style="ellipse;html=1;whiteSpace=wrap;fontSize=12;spacingLeft=10;spacingRight=10;fillColor=#FFFFFF;strokeColor=#000000;" parent="package-5" vertex="1">
+          <mxGeometry x="30" y="426" width="230" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="User" value="&lt;b&gt;User&lt;/b&gt;" style="shape=umlActor;html=1;verticalLabelPosition=bottom;verticalAlign=top;outlineConnect=0;fontSize=12;strokeColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="120" y="327" width="32" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="Invited" value="&lt;b&gt;Invited User&lt;/b&gt;" style="shape=umlActor;html=1;verticalLabelPosition=bottom;verticalAlign=top;outlineConnect=0;fontSize=12;strokeColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="120" y="1124" width="32" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="Member" value="&lt;b&gt;Shelf member&lt;/b&gt;" style="shape=umlActor;html=1;verticalLabelPosition=bottom;verticalAlign=top;outlineConnect=0;fontSize=12;strokeColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="120" y="1249" width="32" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="Owner" value="&lt;b&gt;Shelf owner&lt;/b&gt;" style="shape=umlActor;html=1;verticalLabelPosition=bottom;verticalAlign=top;outlineConnect=0;fontSize=12;strokeColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="120" y="1374" width="32" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="Splitwise" value="&amp;lt;&amp;lt;service&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;Splitwise&lt;/b&gt;" style="shape=umlActor;html=1;verticalLabelPosition=bottom;verticalAlign=top;outlineConnect=0;fontSize=12;strokeColor=#000000;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="940" y="1295" width="32" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="gen-Invited-User" value="" style="endArrow=block;endFill=0;endSize=14;html=1;strokeColor=#000000;exitX=0.5;exitY=0;entryX=0.5;entryY=1;entryPerimeter=0;entryDx=0;entryDy=22;" parent="1" source="Invited" target="User" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="gen-Member-User" value="" style="endArrow=block;endFill=0;endSize=14;html=1;strokeColor=#000000;exitX=0;exitY=0.3333;exitPerimeter=0;entryX=0;entryY=0.3333;entryPerimeter=0;" parent="1" source="Member" target="User" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="70" y="1269" />
+              <mxPoint x="70" y="347" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="gen-Owner-Member" value="" style="endArrow=block;endFill=0;endSize=14;html=1;strokeColor=#000000;exitX=0.5;exitY=0;entryX=0.5;entryY=1;entryPerimeter=0;entryDx=0;entryDy=22;" parent="1" source="Owner" target="Member" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="User-SHF01" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.3333;exitPerimeter=0;entryX=0;entryY=0.5;" parent="1" source="User" target="SHF01" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="User-SHF03" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.3333;exitPerimeter=0;entryX=0;entryY=0.5;" parent="1" source="User" target="SHF03" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="User-SHF18" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.3333;exitPerimeter=0;entryX=0;entryY=0.5;" parent="1" source="User" target="SHF18" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Member-SHF02" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.3333;exitPerimeter=0;entryX=0;entryY=0.5;" parent="1" source="Member" target="SHF02" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Member-SHF06" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.3333;exitPerimeter=0;entryX=0;entryY=0.5;" parent="1" source="Member" target="SHF06" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Member-SHF07" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.3333;exitPerimeter=0;entryX=0;entryY=0.5;" parent="1" source="Member" target="SHF07" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Member-SHF08" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.3333;exitPerimeter=0;entryX=0;entryY=0.5;" parent="1" source="Member" target="SHF08" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Member-SHF09" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.3333;exitPerimeter=0;entryX=0;entryY=0.5;" parent="1" source="Member" target="SHF09" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Member-SHF10" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.3333;exitPerimeter=0;entryX=0;entryY=0.5;" parent="1" source="Member" target="SHF10" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Member-SHF11" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.3333;exitPerimeter=0;entryX=0;entryY=0.5;" parent="1" source="Member" target="SHF11" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Member-SHF12" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.3333;exitPerimeter=0;entryX=0;entryY=0.5;" parent="1" source="Member" target="SHF12" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Member-SHF16" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.3333;exitPerimeter=0;entryX=0;entryY=0.5;" parent="1" source="Member" target="SHF16" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Member-SHF19" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.3333;exitPerimeter=0;entryX=0;entryY=0.5;" parent="1" source="Member" target="SHF19" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Member-SHF20" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.3333;exitPerimeter=0;entryX=0;entryY=0.5;" parent="1" source="Member" target="SHF20" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Owner-SHF04" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.3333;exitPerimeter=0;entryX=0;entryY=0.5;" parent="1" source="Owner" target="SHF04" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Owner-SHF05" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.3333;exitPerimeter=0;entryX=0;entryY=0.5;" parent="1" source="Owner" target="SHF05" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Owner-SHF14" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.3333;exitPerimeter=0;entryX=0;entryY=0.5;" parent="1" source="Owner" target="SHF14" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Owner-SHF15" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.3333;exitPerimeter=0;entryX=0;entryY=0.5;" parent="1" source="Owner" target="SHF15" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Owner-SHF17" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.3333;exitPerimeter=0;entryX=0;entryY=0.5;" parent="1" source="Owner" target="SHF17" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Invited-SHF13" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.3333;exitPerimeter=0;entryX=0;entryY=0.5;" parent="1" source="Invited" target="SHF13" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="SHF19-Splitwise" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=0.9891;exitY=0.3960;exitPerimeter=0;entryX=0;entryY=0.3333;entryPerimeter=0;" parent="1" source="SHF19" target="Splitwise" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="SHF20-Splitwise" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=1.0000;exitY=0.5000;exitPerimeter=0;entryX=0;entryY=0.3333;entryPerimeter=0;" parent="1" source="SHF20" target="Splitwise" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="extend-SHF19-SHF16" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;dashed=1;endArrow=open;endSize=9;html=1;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=0.9891;exitY=0.6040;exitPerimeter=0;entryX=1.0000;entryY=0.5000;entryPerimeter=0;" parent="1" source="SHF19" target="SHF16" edge="1">
+          <mxGeometry x="-0.713" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="706" y="1293" />
+              <mxPoint x="706" y="1654" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="extend-SHF17-SHF05" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;dashed=1;endArrow=open;endSize=9;html=1;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=1.0000;exitY=0.5000;exitPerimeter=0;entryX=1.0000;entryY=0.5000;entryPerimeter=0;" parent="1" source="SHF17" target="SHF05" edge="1">
+          <mxGeometry x="-0.875" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="742" y="1888" />
+              <mxPoint x="742" y="494" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

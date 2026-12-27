@@ -1,0 +1,17 @@
+/* The colours of both themes, used by icon.py and checked by contrast.py */
+:root{
+  --background:#FFFFFF; --surface:#F6F3EE; --text:#2A1A10; --text-muted:#6B5646;
+  --divider:#E3DBD0; --outline:#8C7765; --primary:#F5AE1B; --primary-pressed:#D89A1D; --on-primary:#2A1A10; --link:#8A5100;
+  --picture:#F1ECE4; --on-picture:#2A1A10;
+  --error:#B42318; --error-surface:#FDECE9; --success:#2F6B2F;
+  --glass:#FBE6B8; --beer:#F5AE1B; --bubble:#FFD477; --foam:#FFFFFF; --on-beer:#2A1A10;
+  --google:#FFFFFF; --google-line:#747775; --google-text:#1F1F1F;
+}
+[data-theme=dark]{
+  --background:#1D130D; --surface:#2A1D15; --text:#F7EDE2; --text-muted:#C7B3A0;
+  --divider:#443227; --outline:#9C8571; --primary:#F5AE1B; --primary-pressed:#D89A1D; --on-primary:#2A1A10; --link:#F9C04D;
+  --picture:#BFA583; --on-picture:#2A1A10;
+  --error:#FF9C8F; --error-surface:#43201A; --success:#9CCB8E;
+  --glass:#3A281C; --beer:#0E0704; --bubble:#3A2212; --foam:#DDBF96; --on-beer:#F0D9B8;
+  --google:#131314; --google-line:#8E918F; --google-text:#E3E3E3;
+}

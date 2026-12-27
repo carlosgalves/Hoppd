@@ -1,0 +1,20 @@
+# Third-party reference clones (own git repos; not part of Hoppd)
+awesome-flutter-ai-skills/
+RE-Skills/
+circle-flags-gh-pages/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Data from the old app (the backup holds personal data)
+.scratch/migration/data/
+*.backup
+*.backup.gz
+supabase-files/
+marcas/
+
+# Tools and editors
+.idea/
+.claude/

@@ -1,0 +1,114 @@
+<mxfile host="drawio-plugin" modified="2026-12-25T17:48:46.080Z" agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36" version="22.1.22" etag="_4sc7HtevYfW5102i2wV" type="embed">
+  <diagram id="social" name="Friendships and visibility">
+    <mxGraphModel dx="1092" dy="885" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="850" pageHeight="1100" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="&lt;b&gt;Friendships and visibility&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;fontSize=20;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="280" width="600" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="system-1" value="&lt;b&gt;Hoppd app: Social&lt;/b&gt;" style="rounded=0;html=1;container=1;collapsible=0;verticalAlign=top;spacingTop=8;fontSize=14;fillColor=none;strokeColor=#000000;strokeWidth=1.5;" parent="1" vertex="1">
+          <mxGeometry x="386" y="70" width="388" height="1150.0" as="geometry" />
+        </mxCell>
+        <mxCell id="package-1" value="&lt;b&gt;Profiles and sharing&lt;/b&gt;" style="rounded=0;html=1;container=1;collapsible=0;verticalAlign=top;spacingTop=6;fontSize=12;fillColor=#FFFFFF;strokeColor=#000000;" parent="system-1" vertex="1">
+          <mxGeometry x="24" y="44" width="340" height="350" as="geometry" />
+        </mxCell>
+        <mxCell id="SOC01" value="&lt;b&gt;UC-SOC-01&lt;/b&gt;&lt;br&gt;Find a User" style="ellipse;html=1;whiteSpace=wrap;fontSize=12;spacingLeft=10;spacingRight=10;fillColor=#FFFFFF;strokeColor=#000000;" parent="package-1" vertex="1">
+          <mxGeometry x="30" y="192" width="230" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="SOC02" value="&lt;b&gt;UC-SOC-02&lt;/b&gt;&lt;br&gt;View a profile" style="ellipse;html=1;whiteSpace=wrap;fontSize=12;spacingLeft=10;spacingRight=10;fillColor=#FFFFFF;strokeColor=#000000;" parent="package-1" vertex="1">
+          <mxGeometry x="30" y="36" width="230" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="SOC03" value="&lt;b&gt;UC-SOC-03&lt;/b&gt;&lt;br&gt;Change who sees my profile" style="ellipse;html=1;whiteSpace=wrap;fontSize=12;spacingLeft=10;spacingRight=10;fillColor=#FFFFFF;strokeColor=#000000;" parent="package-1" vertex="1">
+          <mxGeometry x="30" y="270" width="230" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="SOC14" value="&lt;b&gt;UC-SOC-14&lt;/b&gt;&lt;br&gt;Share a beer" style="ellipse;html=1;whiteSpace=wrap;fontSize=12;spacingLeft=10;spacingRight=10;fillColor=#FFFFFF;strokeColor=#000000;" parent="package-1" vertex="1">
+          <mxGeometry x="30" y="114" width="230" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="package-2" value="&lt;b&gt;Invite link&lt;/b&gt;" style="rounded=0;html=1;container=1;collapsible=0;verticalAlign=top;spacingTop=6;fontSize=12;fillColor=#FFFFFF;strokeColor=#000000;" parent="system-1" vertex="1">
+          <mxGeometry x="24" y="412" width="340" height="272" as="geometry" />
+        </mxCell>
+        <mxCell id="SOC09" value="&lt;b&gt;UC-SOC-09&lt;/b&gt;&lt;br&gt;Share my invite link" style="ellipse;html=1;whiteSpace=wrap;fontSize=12;spacingLeft=10;spacingRight=10;fillColor=#FFFFFF;strokeColor=#000000;" parent="package-2" vertex="1">
+          <mxGeometry x="30" y="114" width="230" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="SOC10" value="&lt;b&gt;UC-SOC-10&lt;/b&gt;&lt;br&gt;Accept an invite link" style="ellipse;html=1;whiteSpace=wrap;fontSize=12;spacingLeft=10;spacingRight=10;fillColor=#FFFFFF;strokeColor=#000000;" parent="package-2" vertex="1">
+          <mxGeometry x="30" y="36" width="230" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="SOC11" value="&lt;b&gt;UC-SOC-11&lt;/b&gt;&lt;br&gt;Reset my invite link" style="ellipse;html=1;whiteSpace=wrap;fontSize=12;spacingLeft=10;spacingRight=10;fillColor=#FFFFFF;strokeColor=#000000;" parent="package-2" vertex="1">
+          <mxGeometry x="30" y="192" width="230" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="package-3" value="&lt;b&gt;Friends&lt;/b&gt;" style="rounded=0;html=1;container=1;collapsible=0;verticalAlign=top;spacingTop=6;fontSize=12;fillColor=#FFFFFF;strokeColor=#000000;" parent="system-1" vertex="1">
+          <mxGeometry x="24" y="702" width="340" height="428" as="geometry" />
+        </mxCell>
+        <mxCell id="SOC04" value="&lt;b&gt;UC-SOC-04&lt;/b&gt;&lt;br&gt;Send a friend request" style="ellipse;html=1;whiteSpace=wrap;fontSize=12;spacingLeft=10;spacingRight=10;fillColor=#FFFFFF;strokeColor=#000000;" parent="package-3" vertex="1">
+          <mxGeometry x="30" y="36" width="230" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="SOC05" value="&lt;b&gt;UC-SOC-05&lt;/b&gt;&lt;br&gt;Answer a friend request" style="ellipse;html=1;whiteSpace=wrap;fontSize=12;spacingLeft=10;spacingRight=10;fillColor=#FFFFFF;strokeColor=#000000;" parent="package-3" vertex="1">
+          <mxGeometry x="30" y="114" width="230" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="SOC06" value="&lt;b&gt;UC-SOC-06&lt;/b&gt;&lt;br&gt;Cancel a friend request" style="ellipse;html=1;whiteSpace=wrap;fontSize=12;spacingLeft=10;spacingRight=10;fillColor=#FFFFFF;strokeColor=#000000;" parent="package-3" vertex="1">
+          <mxGeometry x="30" y="192" width="230" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="SOC07" value="&lt;b&gt;UC-SOC-07&lt;/b&gt;&lt;br&gt;View my friends and requests" style="ellipse;html=1;whiteSpace=wrap;fontSize=12;spacingLeft=10;spacingRight=10;fillColor=#FFFFFF;strokeColor=#000000;" parent="package-3" vertex="1">
+          <mxGeometry x="30" y="270" width="230" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="SOC08" value="&lt;b&gt;UC-SOC-08&lt;/b&gt;&lt;br&gt;Remove a friend" style="ellipse;html=1;whiteSpace=wrap;fontSize=12;spacingLeft=10;spacingRight=10;fillColor=#FFFFFF;strokeColor=#000000;" parent="package-3" vertex="1">
+          <mxGeometry x="30" y="348" width="230" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="Visitor" value="&lt;b&gt;Visitor&lt;/b&gt;" style="shape=umlActor;html=1;verticalLabelPosition=bottom;verticalAlign=top;outlineConnect=0;fontSize=12;strokeColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="120" y="301" width="32" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="User" value="&lt;b&gt;User&lt;/b&gt;" style="shape=umlActor;html=1;verticalLabelPosition=bottom;verticalAlign=top;outlineConnect=0;fontSize=12;strokeColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="120" y="853" width="32" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="gen-User-Visitor" value="" style="endArrow=block;endFill=0;endSize=14;html=1;strokeColor=#000000;exitX=0.5;exitY=0;entryX=0.5;entryY=1;entryPerimeter=0;entryDx=0;entryDy=22;" parent="1" source="User" target="Visitor" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Visitor-SOC02" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.3333;exitPerimeter=0;entryX=0;entryY=0.5;" parent="1" source="Visitor" target="SOC02" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Visitor-SOC10" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.3333;exitPerimeter=0;entryX=0;entryY=0.5;" parent="1" source="Visitor" target="SOC10" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Visitor-SOC14" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.3333;exitPerimeter=0;entryX=0;entryY=0.5;" parent="1" source="Visitor" target="SOC14" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="User-SOC01" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.3333;exitPerimeter=0;entryX=0;entryY=0.5;" parent="1" source="User" target="SOC01" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="User-SOC03" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.3333;exitPerimeter=0;entryX=0;entryY=0.5;" parent="1" source="User" target="SOC03" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="User-SOC04" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.3333;exitPerimeter=0;entryX=0;entryY=0.5;" parent="1" source="User" target="SOC04" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="User-SOC05" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.3333;exitPerimeter=0;entryX=0;entryY=0.5;" parent="1" source="User" target="SOC05" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="User-SOC06" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.3333;exitPerimeter=0;entryX=0;entryY=0.5;" parent="1" source="User" target="SOC06" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="User-SOC07" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.3333;exitPerimeter=0;entryX=0;entryY=0.5;" parent="1" source="User" target="SOC07" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="User-SOC08" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.3333;exitPerimeter=0;entryX=0;entryY=0.5;" parent="1" source="User" target="SOC08" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="User-SOC09" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.3333;exitPerimeter=0;entryX=0;entryY=0.5;" parent="1" source="User" target="SOC09" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="User-SOC11" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.3333;exitPerimeter=0;entryX=0;entryY=0.5;" parent="1" source="User" target="SOC11" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="extend-SOC11-SOC09" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;dashed=1;endArrow=open;endSize=9;html=1;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=1.0000;exitY=0.5000;exitPerimeter=0;entryX=1.0000;entryY=0.5000;entryPerimeter=0;" parent="1" source="SOC11" target="SOC09" edge="1">
+          <mxGeometry x="-0.2" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="706" y="706" />
+              <mxPoint x="706" y="628" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

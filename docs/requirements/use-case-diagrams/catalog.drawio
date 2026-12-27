@@ -1,0 +1,123 @@
+<mxfile host="drawio-plugin" modified="2026-12-25T17:46:49.365Z" agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36" etag="q5fUH-p25JrNxj0hg3Th" version="22.1.22" type="embed">
+  <diagram id="catalog" name="Catalog">
+    <mxGraphModel dx="1092" dy="885" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="850" pageHeight="1100" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="&lt;b&gt;Catalog&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;fontSize=20;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="280" width="600" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="system-1" value="&lt;b&gt;Hoppd app: Catalog&lt;/b&gt;" style="rounded=0;html=1;container=1;collapsible=0;verticalAlign=top;spacingTop=8;fontSize=14;fillColor=none;strokeColor=#000000;strokeWidth=1.5;" parent="1" vertex="1">
+          <mxGeometry x="386" y="70" width="388" height="938" as="geometry" />
+        </mxCell>
+        <mxCell id="package-1" value="&lt;b&gt;Explore&lt;/b&gt;" style="rounded=0;html=1;container=1;collapsible=0;verticalAlign=top;spacingTop=6;fontSize=12;fillColor=#FFFFFF;strokeColor=#000000;" parent="system-1" vertex="1">
+          <mxGeometry x="24" y="44" width="340" height="428" as="geometry" />
+        </mxCell>
+        <mxCell id="CAT01" value="&lt;b&gt;UC-CAT-01&lt;/b&gt;&lt;br&gt;Find beers" style="ellipse;html=1;whiteSpace=wrap;fontSize=12;spacingLeft=10;spacingRight=10;fillColor=#FFFFFF;strokeColor=#000000;" parent="package-1" vertex="1">
+          <mxGeometry x="30" y="36" width="230" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="CAT02" value="&lt;b&gt;UC-CAT-02&lt;/b&gt;&lt;br&gt;Browse beers by style" style="ellipse;html=1;whiteSpace=wrap;fontSize=12;spacingLeft=10;spacingRight=10;fillColor=#FFFFFF;strokeColor=#000000;" parent="package-1" vertex="1">
+          <mxGeometry x="30" y="114" width="230" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="CAT03" value="&lt;b&gt;UC-CAT-03&lt;/b&gt;&lt;br&gt;View a beer" style="ellipse;html=1;whiteSpace=wrap;fontSize=12;spacingLeft=10;spacingRight=10;fillColor=#FFFFFF;strokeColor=#000000;" parent="package-1" vertex="1">
+          <mxGeometry x="30" y="192" width="230" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="CAT04" value="&lt;b&gt;UC-CAT-04&lt;/b&gt;&lt;br&gt;View a brewery" style="ellipse;html=1;whiteSpace=wrap;fontSize=12;spacingLeft=10;spacingRight=10;fillColor=#FFFFFF;strokeColor=#000000;" parent="package-1" vertex="1">
+          <mxGeometry x="30" y="270" width="230" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="CAT05" value="&lt;b&gt;UC-CAT-05&lt;/b&gt;&lt;br&gt;Scan a barcode" style="ellipse;html=1;whiteSpace=wrap;fontSize=12;spacingLeft=10;spacingRight=10;fillColor=#FFFFFF;strokeColor=#000000;" parent="package-1" vertex="1">
+          <mxGeometry x="30" y="348" width="230" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="package-2" value="&lt;b&gt;Submissions&lt;/b&gt;" style="rounded=0;html=1;container=1;collapsible=0;verticalAlign=top;spacingTop=6;fontSize=12;fillColor=#FFFFFF;strokeColor=#000000;" parent="system-1" vertex="1">
+          <mxGeometry x="24" y="490" width="340" height="428" as="geometry" />
+        </mxCell>
+        <mxCell id="CAT06" value="&lt;b&gt;UC-CAT-06&lt;/b&gt;&lt;br&gt;Submit a beer" style="ellipse;html=1;whiteSpace=wrap;fontSize=12;spacingLeft=10;spacingRight=10;fillColor=#FFFFFF;strokeColor=#000000;" parent="package-2" vertex="1">
+          <mxGeometry x="30" y="36" width="230" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="CAT07" value="&lt;b&gt;UC-CAT-07&lt;/b&gt;&lt;br&gt;Submit a brewery" style="ellipse;html=1;whiteSpace=wrap;fontSize=12;spacingLeft=10;spacingRight=10;fillColor=#FFFFFF;strokeColor=#000000;" parent="package-2" vertex="1">
+          <mxGeometry x="30" y="114" width="230" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="CAT08" value="&lt;b&gt;UC-CAT-08&lt;/b&gt;&lt;br&gt;Edit a pending submission" style="ellipse;html=1;whiteSpace=wrap;fontSize=12;spacingLeft=10;spacingRight=10;fillColor=#FFFFFF;strokeColor=#000000;" parent="package-2" vertex="1">
+          <mxGeometry x="30" y="192" width="230" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="CAT09" value="&lt;b&gt;UC-CAT-09&lt;/b&gt;&lt;br&gt;View my submissions" style="ellipse;html=1;whiteSpace=wrap;fontSize=12;spacingLeft=10;spacingRight=10;fillColor=#FFFFFF;strokeColor=#000000;" parent="package-2" vertex="1">
+          <mxGeometry x="30" y="270" width="230" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="CAT10" value="&lt;b&gt;UC-CAT-10&lt;/b&gt;&lt;br&gt;Withdraw a pending submission" style="ellipse;html=1;whiteSpace=wrap;fontSize=12;spacingLeft=10;spacingRight=10;fillColor=#FFFFFF;strokeColor=#000000;" parent="package-2" vertex="1">
+          <mxGeometry x="30" y="348" width="230" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="Visitor" value="&lt;b&gt;Visitor&lt;/b&gt;" style="shape=umlActor;html=1;verticalLabelPosition=bottom;verticalAlign=top;outlineConnect=0;fontSize=12;strokeColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="120" y="308" width="32" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="User" value="&lt;b&gt;User&lt;/b&gt;" style="shape=umlActor;html=1;verticalLabelPosition=bottom;verticalAlign=top;outlineConnect=0;fontSize=12;strokeColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="120" y="754" width="32" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="OFF" value="&amp;lt;&amp;lt;service&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;Open Food Facts&lt;/b&gt;" style="shape=umlActor;html=1;verticalLabelPosition=bottom;verticalAlign=top;outlineConnect=0;fontSize=12;strokeColor=#000000;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="904" y="464" width="32" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="gen-User-Visitor" value="" style="endArrow=block;endFill=0;endSize=14;html=1;strokeColor=#000000;exitX=0.5;exitY=0;entryX=0.5;entryY=1;entryPerimeter=0;entryDx=0;entryDy=22;" parent="1" source="User" target="Visitor" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Visitor-CAT01" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.3333;exitPerimeter=0;entryX=0;entryY=0.5;" parent="1" source="Visitor" target="CAT01" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Visitor-CAT02" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.3333;exitPerimeter=0;entryX=0;entryY=0.5;" parent="1" source="Visitor" target="CAT02" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Visitor-CAT03" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.3333;exitPerimeter=0;entryX=0;entryY=0.5;" parent="1" source="Visitor" target="CAT03" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Visitor-CAT04" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.3333;exitPerimeter=0;entryX=0;entryY=0.5;" parent="1" source="Visitor" target="CAT04" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Visitor-CAT05" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.3333;exitPerimeter=0;entryX=0;entryY=0.5;" parent="1" source="Visitor" target="CAT05" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="User-CAT06" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.3333;exitPerimeter=0;entryX=0;entryY=0.5;" parent="1" source="User" target="CAT06" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="User-CAT07" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.3333;exitPerimeter=0;entryX=0;entryY=0.5;" parent="1" source="User" target="CAT07" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="User-CAT09" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.3333;exitPerimeter=0;entryX=0;entryY=0.5;" parent="1" source="User" target="CAT09" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="CAT05-OFF" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=0.9891;exitY=0.6040;exitPerimeter=0;entryX=0;entryY=0.3333;entryPerimeter=0;" parent="1" source="CAT05" target="OFF" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="extend-CAT07-CAT06" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;dashed=1;endArrow=open;endSize=9;html=1;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=1.0000;exitY=0.5000;exitPerimeter=0;entryX=1.0000;entryY=0.5000;entryPerimeter=0;" parent="1" source="CAT07" target="CAT06" edge="1">
+          <mxGeometry x="-0.2" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="706" y="706" />
+              <mxPoint x="706" y="628" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="extend-CAT05-CAT01" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;dashed=1;endArrow=open;endSize=9;html=1;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=0.9891;exitY=0.3960;exitPerimeter=0;entryX=1.0000;entryY=0.5000;entryPerimeter=0;" parent="1" source="CAT05" target="CAT01" edge="1">
+          <mxGeometry x="-0.671" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="706" y="487" />
+              <mxPoint x="706" y="182" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="extend-CAT08-CAT09" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;dashed=1;endArrow=open;endSize=9;html=1;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0.9891;entryY=0.396;entryPerimeter=0;" parent="1" source="CAT08" target="CAT09" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="706" y="784" />
+              <mxPoint x="706" y="855" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="extend-CAT10-CAT09" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;dashed=1;endArrow=open;endSize=9;html=1;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0.9891;entryY=0.604;entryPerimeter=0;" parent="1" source="CAT10" target="CAT09" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="706" y="940" />
+              <mxPoint x="706" y="869" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

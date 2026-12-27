@@ -1,0 +1,796 @@
+<mxfile host="drawio" type="device">
+  <diagram id="beer-styles" name="Families and styles">
+    <mxGraphModel dx="1000" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="850" pageHeight="1100" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="e-family-ipa-style-american-west-coast-ipa" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-ipa" target="style-american-west-coast-ipa" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-ipa-style-black-ipa" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-ipa" target="style-black-ipa" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-ipa-style-brown-ipa" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-ipa" target="style-brown-ipa" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-ipa-style-brut-ipa" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-ipa" target="style-brut-ipa" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-ipa-style-cold-ipa" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-ipa" target="style-cold-ipa" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-ipa-style-double-imperial-ipa" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-ipa" target="style-double-imperial-ipa" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-ipa-style-english-ipa" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-ipa" target="style-english-ipa" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-ipa-style-milkshake-ipa" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-ipa" target="style-milkshake-ipa" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-ipa-style-new-england-hazy-ipa" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-ipa" target="style-new-england-hazy-ipa" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-ipa-style-red-ipa" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-ipa" target="style-red-ipa" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-ipa-style-rye-ipa" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-ipa" target="style-rye-ipa" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-ipa-style-session-ipa" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-ipa" target="style-session-ipa" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-ipa-style-triple-ipa" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-ipa" target="style-triple-ipa" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-ipa-style-belgian-ipa" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-ipa" target="style-belgian-ipa" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-ipa-style-white-ipa" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-ipa" target="style-white-ipa" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-strong-ale-style-wheatwine" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-strong-ale" target="style-wheatwine" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-strong-ale-style-barleywine" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-strong-ale" target="style-barleywine" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-strong-ale-style-imperial-red-ale" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-strong-ale" target="style-imperial-red-ale" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-strong-ale-style-old-ale" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-strong-ale" target="style-old-ale" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-strong-ale-style-scotch-ale-wee-heavy" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-strong-ale" target="style-scotch-ale-wee-heavy" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-strong-ale-style-winter-warmer" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-strong-ale" target="style-winter-warmer" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-sour-wild-style-berliner-weisse" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-sour-wild" target="style-berliner-weisse" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-sour-wild-style-brett-beer" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-sour-wild" target="style-brett-beer" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-sour-wild-style-catharina-sour" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-sour-wild" target="style-catharina-sour" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-sour-wild-style-faro" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-sour-wild" target="style-faro" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-sour-wild-style-flanders-red-ale" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-sour-wild" target="style-flanders-red-ale" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-sour-wild-style-framboise" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-sour-wild" target="style-framboise" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-sour-wild-style-gose" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-sour-wild" target="style-gose" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-sour-wild-style-gueuze" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-sour-wild" target="style-gueuze" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-sour-wild-style-kettle-sour" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-sour-wild" target="style-kettle-sour" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-sour-wild-style-kriek" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-sour-wild" target="style-kriek" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-sour-wild-style-lambic" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-sour-wild" target="style-lambic" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-sour-wild-style-wild-ale" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-sour-wild" target="style-wild-ale" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-sour-wild-style-oud-bruin" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-sour-wild" target="style-oud-bruin" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-porter-style-american-porter" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-porter" target="style-american-porter" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-porter-style-baltic-porter" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-porter" target="style-baltic-porter" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-porter-style-english-porter" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-porter" target="style-english-porter" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-porter-style-imperial-porter" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-porter" target="style-imperial-porter" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-belgian-ale-style-belgian-blonde" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-belgian-ale" target="style-belgian-blonde" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-belgian-ale-style-belgian-golden-ale" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-belgian-ale" target="style-belgian-golden-ale" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-belgian-ale-style-belgian-pale-ale" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-belgian-ale" target="style-belgian-pale-ale" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-belgian-ale-style-belgian-single-patersbier" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-belgian-ale" target="style-belgian-single-patersbier" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-belgian-ale-style-belgian-strong-ale" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-belgian-ale" target="style-belgian-strong-ale" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-belgian-ale-style-bière-de-garde" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-belgian-ale" target="style-bière-de-garde" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-belgian-ale-style-dubbel" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-belgian-ale" target="style-dubbel" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-belgian-ale-style-quadrupel" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-belgian-ale" target="style-quadrupel" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-belgian-ale-style-saison" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-belgian-ale" target="style-saison" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-belgian-ale-style-tripel" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-belgian-ale" target="style-tripel" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-wheat-beer-style-witbier" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-wheat-beer" target="style-witbier" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-wheat-beer-style-american-wheat" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-wheat-beer" target="style-american-wheat" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-wheat-beer-style-dunkelweizen" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-wheat-beer" target="style-dunkelweizen" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-wheat-beer-style-grodziskie" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-wheat-beer" target="style-grodziskie" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-wheat-beer-style-hefeweizen-weissbier" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-wheat-beer" target="style-hefeweizen-weissbier" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-wheat-beer-style-kristallweizen" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-wheat-beer" target="style-kristallweizen" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-wheat-beer-style-roggenbier" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-wheat-beer" target="style-roggenbier" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-wheat-beer-style-weizenbock" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-wheat-beer" target="style-weizenbock" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-stout-style-american-stout" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-stout" target="style-american-stout" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-stout-style-dry-stout" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-stout" target="style-dry-stout" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-stout-style-foreign-extra-stout" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-stout" target="style-foreign-extra-stout" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-stout-style-imperial-stout" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-stout" target="style-imperial-stout" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-stout-style-irish-extra-stout" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-stout" target="style-irish-extra-stout" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-stout-style-milk-stout-sweet-stout" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-stout" target="style-milk-stout-sweet-stout" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-stout-style-oatmeal-stout" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-stout" target="style-oatmeal-stout" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-stout-style-pastry-stout" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-stout" target="style-pastry-stout" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-stout-style-tropical-stout" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-stout" target="style-tropical-stout" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-brown-ale-style-american-brown-ale" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-brown-ale" target="style-american-brown-ale" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-brown-ale-style-english-brown-ale" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-brown-ale" target="style-english-brown-ale" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-brown-ale-style-mild" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-brown-ale" target="style-mild" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-amber-red-ale-style-altbier" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-amber-red-ale" target="style-altbier" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-amber-red-ale-style-american-amber-ale" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-amber-red-ale" target="style-american-amber-ale" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-amber-red-ale-style-irish-red-ale" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-amber-red-ale" target="style-irish-red-ale" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-amber-red-ale-style-scottish-ale" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-amber-red-ale" target="style-scottish-ale" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-amber-lager-style-american-amber-lager" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-amber-lager" target="style-american-amber-lager" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-amber-lager-style-california-common-steam-beer" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-amber-lager" target="style-california-common-steam-beer" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-amber-lager-style-czech-amber-lager" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-amber-lager" target="style-czech-amber-lager" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-amber-lager-style-festbier" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-amber-lager" target="style-festbier" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-amber-lager-style-märzen" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-amber-lager" target="style-märzen" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-amber-lager-style-rauchbier" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-amber-lager" target="style-rauchbier" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-amber-lager-style-vienna-lager" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-amber-lager" target="style-vienna-lager" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-pale-ale-style-american-pale-ale" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-pale-ale" target="style-american-pale-ale" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-pale-ale-style-australian-sparkling-ale" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-pale-ale" target="style-australian-sparkling-ale" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-pale-ale-style-bitter-esb" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-pale-ale" target="style-bitter-esb" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-pale-ale-style-blonde-ale" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-pale-ale" target="style-blonde-ale" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-pale-ale-style-cream-ale" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-pale-ale" target="style-cream-ale" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-pale-ale-style-golden-ale-summer-ale" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-pale-ale" target="style-golden-ale-summer-ale" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-pale-ale-style-kölsch" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-pale-ale" target="style-kölsch" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-dark-lager-style-czech-dark-lager" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-dark-lager" target="style-czech-dark-lager" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-dark-lager-style-dunkel" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-dark-lager" target="style-dunkel" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-dark-lager-style-international-dark-lager" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-dark-lager" target="style-international-dark-lager" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-dark-lager-style-schwarzbier" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-dark-lager" target="style-schwarzbier" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-bock-style-doppelbock" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-bock" target="style-doppelbock" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-bock-style-eisbock" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-bock" target="style-eisbock" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-bock-style-maibock-helles-bock" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-bock" target="style-maibock-helles-bock" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-pale-lager-style-american-lager" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-pale-lager" target="style-american-lager" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-pale-lager-style-dortmunder-export" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-pale-lager" target="style-dortmunder-export" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-pale-lager-style-dry-lager" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-pale-lager" target="style-dry-lager" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-pale-lager-style-helles" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-pale-lager" target="style-helles" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-pale-lager-style-india-pale-lager" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-pale-lager" target="style-india-pale-lager" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-pale-lager-style-international-lager" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-pale-lager" target="style-international-lager" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-pale-lager-style-kellerbier-zwickelbier" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-pale-lager" target="style-kellerbier-zwickelbier" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-pale-lager-style-light-lager" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-pale-lager" target="style-light-lager" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-pale-lager-style-malt-liquor" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-pale-lager" target="style-malt-liquor" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-pale-lager-style-mexican-lager" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-pale-lager" target="style-mexican-lager" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-pale-lager-style-pilsner" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-pale-lager" target="style-pilsner" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-pale-lager-style-rice-lager" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-pale-lager" target="style-rice-lager" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-other-style-cider" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-other" target="style-cider" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-other-style-fruit-beer" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-other" target="style-fruit-beer" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-other-style-ginger-beer" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-other" target="style-ginger-beer" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-other-style-gruit" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-other" target="style-gruit" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-other-style-herbal-beer" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-other" target="style-herbal-beer" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-other-style-honey-beer" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-other" target="style-honey-beer" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-other-style-kombucha" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-other" target="style-kombucha" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-other-style-kvass" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-other" target="style-kvass" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-other-style-malt-drink" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-other" target="style-malt-drink" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-other-style-mead" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-other" target="style-mead" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-other-style-perry" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-other" target="style-perry" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-other-style-radler-shandy" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-other" target="style-radler-shandy" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-other-style-sahti" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-other" target="style-sahti" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-family-other-style-vegetable-beer" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-other" target="style-vegetable-beer" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="also-family-bock-style-weizenbock" style="edgeStyle=none;html=1;dashed=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-bock" target="style-weizenbock" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="also-family-pale-ale-style-belgian-pale-ale" style="edgeStyle=none;html=1;dashed=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-pale-ale" target="style-belgian-pale-ale" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="also-family-brown-ale-style-oud-bruin" style="edgeStyle=none;html=1;dashed=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-brown-ale" target="style-oud-bruin" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="also-family-wheat-beer-style-berliner-weisse" style="edgeStyle=none;html=1;dashed=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-wheat-beer" target="style-berliner-weisse" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="also-family-wheat-beer-style-wheatwine" style="edgeStyle=none;html=1;dashed=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-wheat-beer" target="style-wheatwine" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="also-family-wheat-beer-style-white-ipa" style="edgeStyle=none;html=1;dashed=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-wheat-beer" target="style-white-ipa" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="also-family-belgian-ale-style-belgian-ipa" style="edgeStyle=none;html=1;dashed=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="family-belgian-ale" target="style-belgian-ipa" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="also-family-belgian-ale-style-witbier" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;" parent="1" source="family-belgian-ale" target="style-witbier" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="family-ipa" value="&lt;b&gt;IPA&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="0" y="280" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-american-west-coast-ipa" value="American / West Coast IPA" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="240" y="0" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-black-ipa" value="Black IPA" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="240" y="40" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-brown-ipa" value="Brown IPA" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="240" y="80" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-brut-ipa" value="Brut IPA" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="240" y="120" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-cold-ipa" value="Cold IPA" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="240" y="160" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-double-imperial-ipa" value="Double / Imperial IPA" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="240" y="200" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-english-ipa" value="English IPA" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="240" y="240" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-milkshake-ipa" value="Milkshake IPA" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="240" y="280" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-new-england-hazy-ipa" value="New England / Hazy IPA" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="240" y="320" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-red-ipa" value="Red IPA" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="240" y="360" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-rye-ipa" value="Rye IPA" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="240" y="400" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-session-ipa" value="Session IPA" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="240" y="440" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-triple-ipa" value="Triple IPA" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="240" y="480" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-belgian-ipa" value="Belgian IPA" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="240" y="520" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-white-ipa" value="White IPA" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="240" y="560" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="family-strong-ale" value="&lt;b&gt;Strong Ale&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="0" y="720" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-wheatwine" value="Wheatwine" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="240" y="620" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-barleywine" value="Barleywine" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="240" y="660" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-imperial-red-ale" value="Imperial Red Ale" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="240" y="700" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-old-ale" value="Old Ale" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="240" y="740" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-scotch-ale-wee-heavy" value="Scotch Ale / Wee Heavy" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="240" y="780" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-winter-warmer" value="Winter Warmer" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="240" y="820" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="family-sour-wild" value="&lt;b&gt;Sour &amp;amp; Wild&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="0" y="1120" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-berliner-weisse" value="Berliner Weisse" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="240" y="880" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-brett-beer" value="Brett Beer" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="240" y="920" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-catharina-sour" value="Catharina Sour" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="240" y="960" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-faro" value="Faro" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="240" y="1000" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-flanders-red-ale" value="Flanders Red Ale" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="240" y="1040" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-framboise" value="Framboise" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="240" y="1080" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-gose" value="Gose" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="240" y="1120" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-gueuze" value="Gueuze" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="240" y="1160" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-kettle-sour" value="Kettle Sour" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="240" y="1200" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-kriek" value="Kriek" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="240" y="1240" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-lambic" value="Lambic" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="240" y="1280" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-wild-ale" value="Wild Ale" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="240" y="1320" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-oud-bruin" value="Oud Bruin" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="240" y="1360" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="family-porter" value="&lt;b&gt;Porter&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="480" y="60" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-american-porter" value="American Porter" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="720" y="0" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-baltic-porter" value="Baltic Porter" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="720" y="40" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-english-porter" value="English Porter" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="720" y="80" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-imperial-porter" value="Imperial Porter" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="720" y="120" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="family-belgian-ale" value="&lt;b&gt;Belgian Ale&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="480" y="360" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-belgian-blonde" value="Belgian Blonde" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="720" y="180" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-belgian-golden-ale" value="Belgian Golden Ale" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="720" y="220" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-belgian-pale-ale" value="Belgian Pale Ale" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="720" y="260" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-belgian-single-patersbier" value="Belgian Single / Patersbier" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="720" y="300" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-belgian-strong-ale" value="Belgian Strong Ale" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="720" y="340" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-bière-de-garde" value="Bière de Garde" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="720" y="380" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-dubbel" value="Dubbel" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="720" y="420" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-quadrupel" value="Quadrupel" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="720" y="460" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-saison" value="Saison" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="720" y="500" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-tripel" value="Tripel" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="720" y="540" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="family-wheat-beer" value="&lt;b&gt;Wheat Beer&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="480" y="740" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-witbier" value="Witbier" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="720" y="600" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-american-wheat" value="American Wheat" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="720" y="640" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-dunkelweizen" value="Dunkelweizen" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="720" y="680" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-grodziskie" value="Grodziskie" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="720" y="720" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-hefeweizen-weissbier" value="Hefeweizen / Weissbier" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="720" y="760" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-kristallweizen" value="Kristallweizen" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="720" y="800" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-roggenbier" value="Roggenbier" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="720" y="840" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-weizenbock" value="Weizenbock" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="720" y="880" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="family-stout" value="&lt;b&gt;Stout&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="480" y="1100" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-american-stout" value="American Stout" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="720" y="940" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-dry-stout" value="Dry Stout" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="720" y="980" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-foreign-extra-stout" value="Foreign Extra Stout" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="720" y="1020" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-imperial-stout" value="Imperial Stout" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="720" y="1060" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-irish-extra-stout" value="Irish Extra Stout" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="720" y="1100" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-milk-stout-sweet-stout" value="Milk Stout / Sweet Stout" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="720" y="1140" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-oatmeal-stout" value="Oatmeal Stout" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="720" y="1180" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-pastry-stout" value="Pastry Stout" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="720" y="1220" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-tropical-stout" value="Tropical Stout" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="720" y="1260" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="family-brown-ale" value="&lt;b&gt;Brown Ale&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="480" y="1360" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-american-brown-ale" value="American Brown Ale" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="720" y="1320" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-english-brown-ale" value="English Brown Ale" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="720" y="1360" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-mild" value="Mild" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="720" y="1400" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="family-amber-red-ale" value="&lt;b&gt;Amber &amp;amp; Red Ale&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="480" y="1520" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-altbier" value="Altbier" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="720" y="1460" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-american-amber-ale" value="American Amber Ale" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="720" y="1500" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-irish-red-ale" value="Irish Red Ale" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="720" y="1540" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-scottish-ale" value="Scottish Ale" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="720" y="1580" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="family-amber-lager" value="&lt;b&gt;Amber Lager&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="960" y="120" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-american-amber-lager" value="American Amber Lager" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="1200" y="0" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-california-common-steam-beer" value="California Common / Steam Beer" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="1200" y="40" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-czech-amber-lager" value="Czech Amber Lager" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="1200" y="80" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-festbier" value="Festbier" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="1200" y="120" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-märzen" value="Märzen" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="1200" y="160" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-rauchbier" value="Rauchbier" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="1200" y="200" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-vienna-lager" value="Vienna Lager" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="1200" y="240" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="family-pale-ale" value="&lt;b&gt;Pale Ale&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="960" y="420" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-american-pale-ale" value="American Pale Ale" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="1200" y="300" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-australian-sparkling-ale" value="Australian Sparkling Ale" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="1200" y="340" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-bitter-esb" value="Bitter / ESB" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="1200" y="380" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-blonde-ale" value="Blonde Ale" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="1200" y="420" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-cream-ale" value="Cream Ale" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="1200" y="460" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-golden-ale-summer-ale" value="Golden Ale / Summer Ale" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="1200" y="500" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-kölsch" value="Kölsch" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="1200" y="540" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="family-dark-lager" value="&lt;b&gt;Dark Lager&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="960" y="660" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-czech-dark-lager" value="Czech Dark Lager" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="1200" y="600" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-dunkel" value="Dunkel" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="1200" y="640" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-international-dark-lager" value="International Dark Lager" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="1200" y="680" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-schwarzbier" value="Schwarzbier" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="1200" y="720" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="family-bock" value="&lt;b&gt;Bock&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="960" y="820" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-doppelbock" value="Doppelbock" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="1200" y="780" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-eisbock" value="Eisbock" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="1200" y="820" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-maibock-helles-bock" value="Maibock / Helles Bock" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="1200" y="860" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="family-pale-lager" value="&lt;b&gt;Pale Lager&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="960" y="1140" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-american-lager" value="American Lager" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="1200" y="920" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-dortmunder-export" value="Dortmunder Export" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="1200" y="960" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-dry-lager" value="Dry Lager" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="1200" y="1000" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-helles" value="Helles" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="1200" y="1040" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-india-pale-lager" value="India Pale Lager" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="1200" y="1080" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-international-lager" value="International Lager" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="1200" y="1120" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-kellerbier-zwickelbier" value="Kellerbier / Zwickelbier" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="1200" y="1160" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-light-lager" value="Light Lager" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="1200" y="1200" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-malt-liquor" value="Malt Liquor" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="1200" y="1240" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-mexican-lager" value="Mexican Lager" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="1200" y="1280" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-pilsner" value="Pilsner" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="1200" y="1320" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-rice-lager" value="Rice Lager" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="1200" y="1360" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="family-other" value="&lt;b&gt;Other&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="960" y="1680" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-cider" value="Cider" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="1200" y="1420" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-fruit-beer" value="Fruit Beer" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="1200" y="1460" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-ginger-beer" value="Ginger Beer" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="1200" y="1500" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-gruit" value="Gruit" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="1200" y="1540" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-herbal-beer" value="Herbal Beer" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="1200" y="1580" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-honey-beer" value="Honey Beer" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="1200" y="1620" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-kombucha" value="Kombucha" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="1200" y="1660" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-kvass" value="Kvass" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="1200" y="1700" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-malt-drink" value="Malt Drink" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="1200" y="1740" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-mead" value="Mead" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="1200" y="1780" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-perry" value="Perry" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="1200" y="1820" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-radler-shandy" value="Radler / Shandy" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="1200" y="1860" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-sahti" value="Sahti" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="1200" y="1900" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="style-vegetable-beer" value="Vegetable Beer" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" parent="1" vertex="1">
+          <mxGeometry x="1200" y="1940" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" value="Bold: family. Solid arrow: main family. Dashed arrow: the style also appears in that family." style="text;html=1;align=left;verticalAlign=middle;fontSize=12;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="0" y="2000" width="600" height="24" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

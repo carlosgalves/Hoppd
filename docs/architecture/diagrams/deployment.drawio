@@ -1,0 +1,136 @@
+<mxfile host="drawio" type="device">
+  <diagram id="deployment" name="Deployment">
+    <mxGraphModel dx="1000" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1500" pageHeight="980" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="&lt;b&gt;Production deployment&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;fontSize=20;strokeColor=none;fillColor=none;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="420" y="0" width="600" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="devices" value="&lt;b&gt;User&#x27;s devices&lt;/b&gt;" style="shape=cube;size=12;darkOpacity=0;darkOpacity2=0;boundedLbl=1;verticalAlign=top;spacingTop=4;html=1;whiteSpace=wrap;fontSize=12;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="20" y="100" width="420" height="340" as="geometry" />
+        </mxCell>
+        <mxCell id="browser" value="&amp;laquo;device&amp;raquo;&lt;br&gt;&lt;b&gt;Browser&lt;/b&gt;" style="shape=cube;size=12;darkOpacity=0;darkOpacity2=0;boundedLbl=1;verticalAlign=top;spacingTop=4;html=1;whiteSpace=wrap;fontSize=12;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="40" y="150" width="180" height="270" as="geometry" />
+        </mxCell>
+        <mxCell id="web" value="&amp;laquo;artifact&amp;raquo;&lt;br&gt;&lt;b&gt;Hoppd web app&lt;/b&gt;&lt;br&gt;Flutter web build" style="rounded=0;spacingLeft=4;spacingRight=4;html=1;whiteSpace=wrap;fontSize=12;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="64" y="215" width="144" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="sw" value="&amp;laquo;artifact&amp;raquo;&lt;br&gt;&lt;b&gt;Service worker&lt;/b&gt;&lt;br&gt;Shows push" style="rounded=0;spacingLeft=4;spacingRight=4;html=1;whiteSpace=wrap;fontSize=12;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="64" y="320" width="144" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="phone" value="&amp;laquo;device&amp;raquo;&lt;br&gt;&lt;b&gt;Android phone&lt;/b&gt;" style="shape=cube;size=12;darkOpacity=0;darkOpacity2=0;boundedLbl=1;verticalAlign=top;spacingTop=4;html=1;whiteSpace=wrap;fontSize=12;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="235" y="150" width="180" height="270" as="geometry" />
+        </mxCell>
+        <mxCell id="apk" value="&amp;laquo;artifact&amp;raquo;&lt;br&gt;&lt;b&gt;Hoppd app&lt;/b&gt;&lt;br&gt;Signed APK" style="rounded=0;spacingLeft=4;spacingRight=4;html=1;whiteSpace=wrap;fontSize=12;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="259" y="215" width="144" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="sqlite" value="&amp;laquo;database&amp;raquo;&lt;br&gt;&lt;b&gt;Device database&lt;/b&gt;&lt;br&gt;SQLite, with drift" style="rounded=0;spacingLeft=4;spacingRight=4;html=1;whiteSpace=wrap;fontSize=12;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="259" y="320" width="144" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="supa" value="&lt;b&gt;Supabase project&lt;/b&gt;&lt;br&gt;EU region, free plan" style="shape=cube;size=12;darkOpacity=0;darkOpacity2=0;boundedLbl=1;verticalAlign=top;spacingTop=4;html=1;whiteSpace=wrap;fontSize=12;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="600" y="100" width="400" height="340" as="geometry" />
+        </mxCell>
+        <mxCell id="api" value="&lt;b&gt;Data API&lt;/b&gt;&lt;br&gt;PostgREST" style="rounded=0;spacingLeft=4;spacingRight=4;html=1;whiteSpace=wrap;fontSize=12;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="628" y="160" width="110" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="rt" value="&lt;b&gt;Realtime&lt;/b&gt;" style="rounded=0;spacingLeft=4;spacingRight=4;html=1;whiteSpace=wrap;fontSize=12;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="628" y="230" width="110" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="storage" value="&lt;b&gt;Storage&lt;/b&gt;&lt;br&gt;4 buckets" style="rounded=0;spacingLeft=4;spacingRight=4;html=1;whiteSpace=wrap;fontSize=12;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="753" y="160" width="110" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="auth" value="&lt;b&gt;Auth&lt;/b&gt;" style="rounded=0;spacingLeft=4;spacingRight=4;html=1;whiteSpace=wrap;fontSize=12;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="878" y="160" width="105" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="fn" value="&lt;b&gt;Edge Functions&lt;/b&gt;&lt;br&gt;Deno" style="rounded=0;spacingLeft=4;spacingRight=4;html=1;whiteSpace=wrap;fontSize=12;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="753" y="230" width="230" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="pg" value="&amp;laquo;database&amp;raquo;&lt;br&gt;&lt;b&gt;Postgres&lt;/b&gt;&lt;br&gt;Tables, security rules, database functions,&lt;br&gt;triggers and scheduled jobs" style="rounded=0;spacingLeft=4;spacingRight=4;html=1;whiteSpace=wrap;fontSize=12;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="628" y="310" width="355" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="google" value="&lt;b&gt;Google sign-in&lt;/b&gt;" style="shape=cube;size=12;darkOpacity=0;darkOpacity2=0;boundedLbl=1;verticalAlign=top;spacingTop=4;html=1;whiteSpace=wrap;fontSize=12;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="1180" y="160" width="260" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="out" value="&lt;b&gt;Services called by Edge Functions&lt;/b&gt;" style="shape=cube;size=12;darkOpacity=0;darkOpacity2=0;boundedLbl=1;verticalAlign=top;spacingTop=4;html=1;whiteSpace=wrap;fontSize=12;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="1180" y="235" width="260" height="205" as="geometry" />
+        </mxCell>
+        <mxCell id="fcm" value="&lt;b&gt;Firebase Cloud Messaging&lt;/b&gt;" style="rounded=0;spacingLeft=4;spacingRight=4;html=1;whiteSpace=wrap;fontSize=12;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="1206" y="275" width="220" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="split" value="&lt;b&gt;Splitwise&lt;/b&gt;" style="rounded=0;spacingLeft=4;spacingRight=4;html=1;whiteSpace=wrap;fontSize=12;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="1206" y="306" width="220" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="off" value="&lt;b&gt;Open Food Facts&lt;/b&gt;" style="rounded=0;spacingLeft=4;spacingRight=4;html=1;whiteSpace=wrap;fontSize=12;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="1206" y="337" width="220" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="turn" value="&lt;b&gt;Cloudflare Turnstile&lt;/b&gt;" style="rounded=0;spacingLeft=4;spacingRight=4;html=1;whiteSpace=wrap;fontSize=12;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="1206" y="368" width="220" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="ai" value="&lt;b&gt;AI provider&lt;/b&gt;, not chosen yet" style="rounded=0;spacingLeft=4;spacingRight=4;html=1;whiteSpace=wrap;fontSize=12;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;dashed=1;" parent="1" vertex="1">
+          <mxGeometry x="1206" y="399" width="220" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="cf" value="&lt;b&gt;Cloudflare&lt;/b&gt;" style="shape=cube;size=12;darkOpacity=0;darkOpacity2=0;boundedLbl=1;verticalAlign=top;spacingTop=4;html=1;whiteSpace=wrap;fontSize=12;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="20" y="600" width="420" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="pages" value="&lt;b&gt;Pages&lt;/b&gt;&lt;br&gt;Hosts the web build" style="rounded=0;spacingLeft=4;spacingRight=4;html=1;whiteSpace=wrap;fontSize=12;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="64" y="650" width="144" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="r2" value="&lt;b&gt;R2 bucket&lt;/b&gt;&lt;br&gt;EU jurisdiction&lt;br&gt;Encrypted backups" style="rounded=0;spacingLeft=4;spacingRight=4;html=1;whiteSpace=wrap;fontSize=12;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="259" y="650" width="144" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="gh" value="&lt;b&gt;GitHub&lt;/b&gt;" style="shape=cube;size=12;darkOpacity=0;darkOpacity2=0;boundedLbl=1;verticalAlign=top;spacingTop=4;html=1;whiteSpace=wrap;fontSize=12;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="600" y="600" width="400" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="rel" value="&lt;b&gt;Releases&lt;/b&gt;&lt;br&gt;Signed APK" style="rounded=0;spacingLeft=4;spacingRight=4;html=1;whiteSpace=wrap;fontSize=12;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="628" y="650" width="130" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="act" value="&lt;b&gt;Actions&lt;/b&gt;&lt;br&gt;Release workflow,&lt;br&gt;daily backup" style="rounded=0;spacingLeft=4;spacingRight=4;html=1;whiteSpace=wrap;fontSize=12;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="843" y="650" width="140" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="pc" value="&amp;laquo;device&amp;raquo;&lt;br&gt;&lt;b&gt;Maintainer&#x27;s computer&lt;/b&gt;" style="shape=cube;size=12;darkOpacity=0;darkOpacity2=0;boundedLbl=1;verticalAlign=top;spacingTop=4;html=1;whiteSpace=wrap;fontSize=12;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="1180" y="600" width="260" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="bo" value="&amp;laquo;artifact&amp;raquo;&lt;br&gt;&lt;b&gt;Backoffice&lt;/b&gt;&lt;br&gt;Flutter web, on localhost only" style="rounded=0;spacingLeft=4;spacingRight=4;html=1;whiteSpace=wrap;fontSize=12;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="1206" y="655" width="220" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="sentry" value="&lt;b&gt;Sentry&lt;/b&gt;, EU region&lt;br&gt;&lt;br&gt;Gets errors from the app, the Backoffice and Edge Functions. Checks that Hoppd is up and that backups ran." style="shape=cube;size=12;darkOpacity=0;darkOpacity2=0;boundedLbl=1;verticalAlign=top;spacingTop=4;html=1;whiteSpace=wrap;fontSize=12;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="1180" y="840" width="260" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="HTTPS, WebSocket" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=10;fontSize=11;fontColor=#000000;labelBackgroundColor=#FFFFFF;strokeColor=#000000;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" parent="1" source="devices" target="supa" edge="1">
+          <mxGeometry x="0" relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="e2" value="OAuth" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=10;fontSize=11;fontColor=#000000;labelBackgroundColor=#FFFFFF;strokeColor=#000000;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" parent="1" source="auth" target="google" edge="1">
+          <mxGeometry x="0.25" relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="e3" value="HTTPS" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=10;fontSize=11;fontColor=#000000;labelBackgroundColor=#FFFFFF;strokeColor=#000000;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.1098;entryDx=0;entryDy=0;entryPerimeter=0;" parent="1" source="fn" target="out" edge="1">
+          <mxGeometry x="0.25" relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="e4" value="Push, from Firebase Cloud Messaging" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=10;fontSize=11;fontColor=#000000;labelBackgroundColor=#FFFFFF;strokeColor=#000000;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;" parent="1" source="out" target="devices" edge="1">
+          <mxGeometry x="0" relative="1" as="geometry"><Array as="points"><mxPoint x="1480" y="337.5" /><mxPoint x="1480" y="65" /><mxPoint x="230" y="65" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e5" value="Web app" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=10;fontSize=11;fontColor=#000000;labelBackgroundColor=#FFFFFF;strokeColor=#000000;exitX=0.5;exitY=0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5333;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;" parent="1" source="pages" target="browser" edge="1">
+          <mxGeometry x="0.0" relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="e6" value="APK, installed by hand" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=10;fontSize=11;fontColor=#000000;labelBackgroundColor=#FFFFFF;strokeColor=#000000;exitX=0.5;exitY=0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5333;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;" parent="1" source="rel" target="phone" edge="1">
+          <mxGeometry x="0.0" relative="1" as="geometry"><Array as="points"><mxPoint x="693" y="540" /><mxPoint x="331" y="540" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e7" value="Migrations, functions;&lt;br&gt;reads data for the backup" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=10;fontSize=11;fontColor=#000000;labelBackgroundColor=#FFFFFF;strokeColor=#000000;exitX=0.4;exitY=0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.7475;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;" parent="1" source="act" target="supa" edge="1">
+          <mxGeometry x="0.05" relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="e8" value="Publishes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=10;fontSize=11;fontColor=#000000;labelBackgroundColor=#FFFFFF;strokeColor=#000000;exitX=0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" parent="1" source="act" target="rel" edge="1">
+          <mxGeometry x="0" relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="e9" value="Backup" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=10;fontSize=11;fontColor=#000000;labelBackgroundColor=#FFFFFF;strokeColor=#000000;exitX=0.35;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;" parent="1" source="act" target="r2" edge="1">
+          <mxGeometry x="0" relative="1" as="geometry"><Array as="points"><mxPoint x="892" y="785" /><mxPoint x="331" y="785" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e10" value="Web build" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=10;fontSize=11;fontColor=#000000;labelBackgroundColor=#FFFFFF;strokeColor=#000000;exitX=0.65;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;" parent="1" source="act" target="pages" edge="1">
+          <mxGeometry x="0" relative="1" as="geometry"><Array as="points"><mxPoint x="934" y="825" /><mxPoint x="136" y="825" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e11" value="HTTPS" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=10;fontSize=11;fontColor=#000000;labelBackgroundColor=#FFFFFF;strokeColor=#000000;exitX=0.5;exitY=0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.95;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;" parent="1" source="pc" target="supa" edge="1">
+          <mxGeometry x="0" relative="1" as="geometry"><Array as="points"><mxPoint x="1310" y="540" /><mxPoint x="980" y="540" /></Array></mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

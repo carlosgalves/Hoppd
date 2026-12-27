@@ -1,0 +1,7 @@
+# Changelog
+
+What changed for people who use Hoppd. Também [em português](CHANGELOG.pt.md).
+
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]

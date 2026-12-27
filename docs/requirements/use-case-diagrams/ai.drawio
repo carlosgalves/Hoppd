@@ -1,0 +1,96 @@
+<mxfile host="drawio-plugin" modified="2026-12-25T17:40:39.188Z" agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36" version="22.1.22" etag="DUW70g_b637ikvHh2D2K" type="embed">
+  <diagram id="ai" name="AI and images">
+    <mxGraphModel dx="753" dy="610" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="850" pageHeight="1100" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="&lt;b&gt;AI catalog help and image clean-up&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=20;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="386" y="10" width="600" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="system-1" value="&lt;b&gt;Hoppd Backoffice&lt;/b&gt;" style="rounded=0;html=1;container=1;collapsible=0;verticalAlign=top;spacingTop=8;fontSize=14;fillColor=none;strokeColor=#000000;strokeWidth=1.5;" parent="1" vertex="1">
+          <mxGeometry x="386" y="70" width="496" height="510" as="geometry" />
+        </mxCell>
+        <mxCell id="EDIT" value="Add, review or edit a beer or brewery&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;UC-BO-04, 05, 12, 13, 14&lt;/font&gt;" style="ellipse;html=1;whiteSpace=wrap;fontSize=12;spacingLeft=10;spacingRight=10;fillColor=#FFFFFF;strokeColor=#000000;" parent="system-1" vertex="1">
+          <mxGeometry x="54" y="44" width="230" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="package-1" value="&lt;b&gt;AI and images&lt;/b&gt;" style="rounded=0;html=1;container=1;collapsible=0;verticalAlign=top;spacingTop=6;fontSize=12;fillColor=#FFFFFF;strokeColor=#000000;" parent="system-1" vertex="1">
+          <mxGeometry x="24" y="140" width="448" height="350" as="geometry" />
+        </mxCell>
+        <mxCell id="AI04" value="&lt;b&gt;UC-AI-04&lt;/b&gt;&lt;br&gt;Clean up an image" style="ellipse;html=1;whiteSpace=wrap;fontSize=12;spacingLeft=10;spacingRight=10;fillColor=#FFFFFF;strokeColor=#000000;" parent="package-1" vertex="1">
+          <mxGeometry x="30" y="36" width="230" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="AI01" value="&lt;b&gt;UC-AI-01&lt;/b&gt;&lt;br&gt;Fill in details from the web" style="ellipse;html=1;whiteSpace=wrap;fontSize=12;spacingLeft=10;spacingRight=10;fillColor=#FFFFFF;strokeColor=#000000;" parent="package-1" vertex="1">
+          <mxGeometry x="30" y="114" width="230" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="AI02" value="&lt;b&gt;UC-AI-02&lt;/b&gt;&lt;br&gt;Read a beer&#39;s label" style="ellipse;html=1;whiteSpace=wrap;fontSize=12;spacingLeft=10;spacingRight=10;fillColor=#FFFFFF;strokeColor=#000000;" parent="package-1" vertex="1">
+          <mxGeometry x="30" y="192" width="230" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="AI03" value="&lt;b&gt;UC-AI-03&lt;/b&gt;&lt;br&gt;Draft a missing description" style="ellipse;html=1;whiteSpace=wrap;fontSize=12;spacingLeft=10;spacingRight=10;fillColor=#FFFFFF;strokeColor=#000000;" parent="package-1" vertex="1">
+          <mxGeometry x="30" y="270" width="230" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="Admin" value="&lt;b&gt;Admin&lt;/b&gt;" style="shape=umlActor;html=1;verticalLabelPosition=bottom;verticalAlign=top;outlineConnect=0;fontSize=12;strokeColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="120" y="315" width="32" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="AIP" value="&amp;lt;&amp;lt;service&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;AI provider&lt;/b&gt;" style="shape=umlActor;html=1;verticalLabelPosition=bottom;verticalAlign=top;outlineConnect=0;fontSize=12;strokeColor=#000000;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="1012" y="404" width="32" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="AI01-AIP" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=0.9891;exitY=0.6040;exitPerimeter=0;entryX=0;entryY=0.3333;entryPerimeter=0;" parent="1" source="AI01" target="AIP" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="AI02-AIP" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=0.9891;exitY=0.6040;exitPerimeter=0;entryX=0;entryY=0.3333;entryPerimeter=0;" parent="1" source="AI02" target="AIP" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="AI03-AIP" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=0.9891;exitY=0.6040;exitPerimeter=0;entryX=0;entryY=0.3333;entryPerimeter=0;" parent="1" source="AI03" target="AIP" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Admin-EDIT" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.3333;exitPerimeter=0;entryX=0;entryY=0.5;" parent="1" source="Admin" target="EDIT" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Admin-AI01" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.3333;exitPerimeter=0;entryX=0;entryY=0.5;" parent="1" source="Admin" target="AI01" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Admin-AI02" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.3333;exitPerimeter=0;entryX=0;entryY=0.5;" parent="1" source="Admin" target="AI02" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Admin-AI03" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.3333;exitPerimeter=0;entryX=0;entryY=0.5;" parent="1" source="Admin" target="AI03" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Admin-AI04" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.3333;exitPerimeter=0;entryX=0;entryY=0.5;" parent="1" source="Admin" target="AI04" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="extend-AI04-EDIT" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;dashed=1;endArrow=open;endSize=9;html=1;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=1.0000;exitY=0.5000;exitPerimeter=0;entryX=0.9045;entryY=0.7939;entryPerimeter=0;" parent="1" source="AI04" target="EDIT" edge="1">
+          <mxGeometry x="-0.421" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="706" y="278" />
+              <mxPoint x="706" y="165" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="extend-AI01-EDIT" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;dashed=1;endArrow=open;endSize=9;html=1;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=0.9891;exitY=0.3960;exitPerimeter=0;entryX=0.9891;entryY=0.6040;entryPerimeter=0;" parent="1" source="AI01" target="EDIT" edge="1">
+          <mxGeometry x="-0.43" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="742" y="349" />
+              <mxPoint x="742" y="153" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="extend-AI02-EDIT" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;dashed=1;endArrow=open;endSize=9;html=1;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=0.9891;exitY=0.3960;exitPerimeter=0;entryX=0.9891;entryY=0.3960;entryPerimeter=0;" parent="1" source="AI02" target="EDIT" edge="1">
+          <mxGeometry x="-0.471" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="778" y="427" />
+              <mxPoint x="778" y="139" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="extend-AI03-EDIT" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;dashed=1;endArrow=open;endSize=9;html=1;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=0.9891;exitY=0.3960;exitPerimeter=0;entryX=0.9045;entryY=0.2061;entryPerimeter=0;" parent="1" source="AI03" target="EDIT" edge="1">
+          <mxGeometry x="-0.506" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="814" y="505" />
+              <mxPoint x="814" y="127" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
