@@ -765,6 +765,8 @@ Its own app, only in English and only on a computer ([ADR 0006](../adr/0006-admi
 
 ## Not drawn yet
 
+- Verifying the email address: the page for the code, and the reminder ([UC-ACC-19](../requirements/accounts/use-cases/UC-ACC-19-verify-email.md))
+- What opens from an invite link: confirming, already friends, one's own link and a link that isn't valid ([UC-SOC-10](../requirements/social/use-cases/UC-SOC-10-accept-invite-link.md))
 - A collection's own image, and choosing it (R-COL-41)
 - A group Shelf's own image, and choosing it (R-SHF-56)
 - The filter by brewery, and sorting by ABV and brewery (R-CAT-58, R-CAT-37)
