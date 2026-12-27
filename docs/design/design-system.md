@@ -1,10 +1,10 @@
 # Design system
 
-Status: Draft (2026-12-26). No code exists yet.
+Status: Draft (2026-12-27). The theme, first widgets and app icon are in code.
 
 How Hoppd looks: colours, themes, type, shapes and the first shared widgets. How screens change with the window is in [responsive and adaptive](responsive-and-adaptive.md), and the drawn screens are in [mockups](mockups.md).
 
-Once `packages/design_system` exists, its theme is the source of truth for every value here ([ADR 0008](../adr/0008-documentation-strategy.md)). The tables of values are then replaced by links to it.
+The theme in [`packages/design_system`](../../packages/design_system/) is the source of truth for every value here ([ADR 0008](../adr/0008-documentation-strategy.md)).
 
 ## Principles
 
@@ -16,50 +16,10 @@ Once `packages/design_system` exists, its theme is the source of truth for every
 
 ## Colours
 
-Named by use, not by shade, so that a screen never needs to know which theme is on.
-
-| Name | Light | Dark | Use |
-|---|---|---|---|
-| `background` | `#FFFFFF` | `#1D130D` | The screen |
-| `surface` | `#F6F3EE` | `#2A1D15` | Fields, cards, what stands apart from the screen |
-| `text` | `#2A1A10` | `#F7EDE2` | Text and icons |
-| `textMuted` | `#6B5646` | `#C7B3A0` | Hints and secondary text |
-| `divider` | `#E3DBD0` | `#443227` | Lines that only separate |
-| `outline` | `#8C7765` | `#9C8571` | Borders of fields and checkboxes |
-| `primary` | `#F5AE1B` | `#F5AE1B` | The main button, what is chosen |
-| `primaryPressed` | `#D89A1D` | `#D89A1D` | The main button while pressed |
-| `onPrimary` | `#2A1A10` | `#2A1A10` | Text and icons on `primary` |
-| `link` | `#8A5100` | `#F9C04D` | Links, and the ring around what has focus |
-| `error` | `#B42318` | `#FF9C8F` | Errors, and actions that destroy |
-| `errorSurface` | `#FDECE9` | `#43201A` | Behind an error about the whole form |
-| `success` | `#2F6B2F` | `#9CCB8E` | What is right or saved |
-| `picture` | `#F1ECE4` | `#BFA583` | Behind a photo. Tan in dark, because brown bottles vanish on brown. |
-| `onPicture` | `#2A1A10` | `#2A1A10` | Icons on `picture` |
-
-Only for the pour:
-
-| Name | Light | Dark | Use |
-|---|---|---|---|
-| `glass` | `#FBE6B8` | `#3A281C` | The empty part |
-| `beer` | `#F5AE1B` | `#0E0704` | The beer |
-| `bubble` | `#FFD477` | `#3A2212` | Bubbles |
-| `foam` | `#FFFFFF` | `#DDBF96` | The foam |
-| `onBeer` | `#2A1A10` | `#F0D9B8` | The name on the beer |
+Named by use, not by shade, so that a screen never needs to know which theme is on. The values of both themes, including those only for the pour, are in [`hoppd_colors.dart`](../../packages/design_system/lib/src/theme/hoppd_colors.dart).
 
 ### Contrast
-Hoppd aims for WCAG AA (NFR-25): [4.5 to 1 for text](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html), and [3 to 1 for borders and icons](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) needed to recognise a control. [`contrast.py`](../../tool/contrast.py) calculated these on 2026-12-26, and every pair passes in both themes.
-
-| Pair | Light | Dark |
-|---|---:|---:|
-| `text` on `background` | 16.75 | 15.78 |
-| `textMuted` on `surface` | 6.23 | 8.08 |
-| `link` on `surface` | 5.82 | 9.86 |
-| `error` on `errorSurface` | 5.75 | 7.13 |
-| `success` on `surface` | 5.81 | 8.83 |
-| `onPrimary` on `primary` | 8.74 | 8.74 |
-| `onPrimary` on `primaryPressed` | 6.83 | 6.83 |
-| `onPicture` on `picture` | 14.24 | 7.12 |
-| `outline` on `surface` | 3.84 | 4.67 |
+Hoppd aims for WCAG AA (NFR-25): [4.5 to 1 for text](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html), and [3 to 1 for borders and icons](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) needed to recognise a control. The unit test [`contrast_test.dart`](../../packages/design_system/test/theme/contrast_test.dart) checks the pairs in both themes. [`contrast.py`](../../tool/contrast.py) still checks [`tokens.css`](../../tool/tokens.css), which [`icon.py`](../../tool/icon.py) reads.
 
 **Amber on white is only 1.92 to 1.** So in the light theme, amber is never used for text, thin icons or the only border of a control. `link` is the darker amber for those, including the edge of a ticked checkbox. The amber button is recognised by its label.
 
@@ -75,18 +35,9 @@ Hoppd aims for WCAG AA (NFR-25): [4.5 to 1 for text](https://www.w3.org/WAI/WCAG
 | [Sansita](https://fonts.google.com/specimen/Sansita), 700 and 800 | The name Hoppd, and titles of 20 px or more | Heavy and rounded, like lettering on a label |
 | [Figtree](https://fonts.google.com/specimen/Figtree), 400 to 600 | Everything else | Clear at small sizes, and has digits of equal width |
 
-Both have the [Open Font License](https://openfontlicense.org/) and every letter that Portuguese needs. They are bundled with the app, so they work offline and nothing is asked from Google Fonts. Their licences are included in the app.
+Both have the [Open Font License](https://openfontlicense.org/) and every letter that Portuguese needs. They are bundled with the app, in [`packages/design_system/fonts`](../../packages/design_system/fonts/), so they work offline and nothing is asked from Google Fonts. Their licences are included in the app.
 
-| Style | Font | Size / line, px | Weight |
-|---|---|---|---:|
-| `displayTitle` | Sansita | 36 / 44, for titles in wide windows | 700 |
-| `screenTitle` | Sansita | 28 / 34 | 700 |
-| `sectionTitle` | Sansita | 20 / 26 | 700 |
-| `body` | Figtree | 16 / 24 | 400 |
-| `bodyStrong` | Figtree | 16 / 24 | 600 |
-| `button` | Figtree | 16 / 21 | 600 |
-| `label` | Figtree | 14 / 20 | 600 |
-| `note` | Figtree | 14 / 20 | 400 |
+The text styles are in [`hoppd_typography.dart`](../../packages/design_system/lib/src/theme/hoppd_typography.dart).
 
 - `displayTitle` and `screenTitle` have letters 1% closer together, because large text looks loose.
 - Nothing is smaller than 14.
@@ -97,26 +48,20 @@ Both have the [Open Font License](https://openfontlicense.org/) and every letter
 
 ## Space, shape and size
 
-| What | Values |
-|---|---|
-| Space | 4, 8, 12, 16, 24, 32, 48, 64 |
-| Corners | 4 for small marks · 6 for checkboxes · 12 for buttons, fields, messages and cards · 20 for sheets and dialogs. Around something with corners, add the distance: a focus ring 4 away from a button has 16. |
-| Gaps in a form | 6 between a field and its label or note · 12 to 16 within a group · 24 between groups. At least twice as much between groups as inside a field. |
-| Buttons and fields | 52 high, and higher if the text needs it |
-| Touch areas | At least 48 × 48, above the [24 that WCAG AA asks](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) |
-| Icons | 24, or 18 beside a note. Line icons with round ends, as heavy as the text beside them: 1.5 thick next to normal text, 2 when alone or next to a title. |
+The values are in [`hoppd_spacing.dart`](../../packages/design_system/lib/src/theme/hoppd_spacing.dart).
+
+- Space is 4, 8, 12, 16, 24, 32, 48 and 64.
+- Corners are 4 for small marks, 6 for checkboxes, 12 for buttons, fields, messages and cards, and 20 for sheets and dialogs. Around something with corners, add the distance: a focus ring 4 away from a button has 16.
+- In a form, 6 between a field and its label or note, 12 to 16 within a group, and 24 between groups. At least twice as much between groups as inside a field.
+- Buttons and fields are 52 high, and higher if the text needs it.
+- Touch areas are at least 48 × 48, above the [24 that WCAG AA asks](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html).
+- Icons are 24, or 18 beside a note. Line icons with round ends, as heavy as the text beside them: 1.5 thick next to normal text, 2 when alone or next to a title.
 
 There are no shadows, except under what floats over the screen: menus, sheets and dialogs.
 
 ## Motion
 
-| What | Time |
-|---|---|
-| Answer to a tap | 100 ms |
-| Opening a menu | 250 ms |
-| Opening a sheet, dialog or panel | 350 to 450 ms |
-| Closing anything | 150 ms |
-| The pour reaching a new level | 500 ms |
+The times are in [`hoppd_motion.dart`](../../packages/design_system/lib/src/theme/hoppd_motion.dart): 100 ms for a tap, 250 ms to open a menu, 350 to 450 ms to open a sheet, dialog or panel, 150 ms to close anything, and 500 ms for the pour to reach a new level.
 
 If the device asks for [less motion](https://api.flutter.dev/flutter/widgets/MediaQueryData/disableAnimations.html), things fade instead of moving, and the pour changes at once. Everything starts fast and slows down (`Curves.easeOut`), without bouncing. Switching the theme isn't animated. Nothing moves by itself, not even bubbles.
 
@@ -156,6 +101,7 @@ Added with the Catalog screens:
 | **Icon button** | 48 × 48 around an icon of 24, with a name for screen readers. The one that switches views is named for what it does: "Show as grid" or "Show as list". |
 | **Loading** | Shapes in the place of what is coming, which don't move |
 | **Nothing to show** | An empty glass, what happened, and one button that helps |
+| **Failed** | Like nothing to show, with what happened, a Try again button and, for unexpected errors, the reference |
 
 <img src="mockups/beer-card.png" width="520" alt="The four forms of the beer card, light and dark: low, chosen, tall and small, each with everyone's rating and the User's own">
 
