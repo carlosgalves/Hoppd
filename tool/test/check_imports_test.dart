@@ -1,0 +1,191 @@
+import 'dart:io';
+
+import 'package:test/test.dart';
+
+import '../check_imports.dart';
+
+void main() {
+  late Directory root;
+
+  setUp(() {
+    root = Directory.systemTemp.createTempSync('check_imports_');
+  });
+
+  tearDown(() {
+    if (root.existsSync()) {
+      root.deleteSync(recursive: true);
+    }
+  });
+
+  test('NFR-32: domain importing Flutter is forbidden', () {
+    _write(
+      root,
+      'packages/domain/lib/src/catalog/beer.dart',
+      "import 'package:flutter/material.dart';\n",
+    );
+
+    expect(_uris(root), contains('package:flutter/material.dart'));
+  });
+
+  test('NFR-32: domain importing Supabase is forbidden', () {
+    _write(
+      root,
+      'packages/domain/lib/src/catalog/beer.dart',
+      "import 'package:supabase/supabase.dart';\n",
+    );
+
+    expect(_uris(root), contains('package:supabase/supabase.dart'));
+  });
+
+  test('NFR-32: domain importing drift is forbidden', () {
+    _write(
+      root,
+      'packages/domain/lib/src/catalog/beer.dart',
+      "import 'package:drift/drift.dart';\n",
+    );
+
+    expect(_uris(root), contains('package:drift/drift.dart'));
+  });
+
+  test('NFR-32: domain importing JSON code is forbidden', () {
+    _write(
+      root,
+      'packages/domain/lib/src/catalog/beer.dart',
+      "import 'dart:convert';\n"
+          "import 'package:json_annotation/json_annotation.dart';\n",
+    );
+
+    expect(
+      _uris(root),
+      containsAll([
+        'dart:convert',
+        'package:json_annotation/json_annotation.dart',
+      ]),
+    );
+  });
+
+  test("NFR-32: a capability may not import another capability's files", () {
+    _write(
+      root,
+      'packages/domain/lib/src/catalog/beer.dart',
+      "import '../ratings/rating.dart';\n",
+    );
+    _write(
+      root,
+      'packages/domain/lib/src/ratings/rating.dart',
+      'class Rating {}\n',
+    );
+
+    expect(_uris(root), contains('../ratings/rating.dart'));
+  });
+
+  test("NFR-32: a capability may import another's public contract", () {
+    _write(
+      root,
+      'packages/domain/lib/src/catalog/beer.dart',
+      "import 'package:domain/ratings.dart';\n",
+    );
+    _write(
+      root,
+      'packages/domain/lib/ratings.dart',
+      "export 'src/ratings/rating.dart';\n",
+    );
+
+    expect(findForbiddenImports(root), isEmpty);
+  });
+
+  test('NFR-32: only dependencies_android.dart may import data_local', () {
+    _write(
+      root,
+      'apps/hoppd/lib/main_web.dart',
+      "import 'package:data_local/data_local.dart';\n",
+    );
+
+    expect(_uris(root), contains('package:data_local/data_local.dart'));
+  });
+
+  test('NFR-32: dependencies_android.dart may import data_local', () {
+    _write(
+      root,
+      'apps/hoppd/lib/app/dependencies_android.dart',
+      "import 'package:data_local/data_local.dart';\n",
+    );
+
+    expect(findForbiddenImports(root), isEmpty);
+  });
+
+  test('NFR-32: a screen may not import the Data layer', () {
+    _write(
+      root,
+      'apps/hoppd/lib/presentation/ratings/rate_beer_screen.dart',
+      "import 'package:data_remote/data_remote.dart';\n",
+    );
+
+    expect(_uris(root), contains('package:data_remote/data_remote.dart'));
+  });
+
+  test('NFR-32: a Bloc may not import another Bloc', () {
+    _write(
+      root,
+      'apps/hoppd/lib/presentation/ratings/rate_beer_bloc.dart',
+      "import '../catalog/find_beers_bloc.dart';\n",
+    );
+    _write(
+      root,
+      'apps/hoppd/lib/presentation/catalog/find_beers_bloc.dart',
+      'class FindBeersBloc {}\n',
+    );
+
+    expect(_uris(root), contains('../catalog/find_beers_bloc.dart'));
+  });
+
+  test('NFR-32: a Bloc may not import Flutter', () {
+    _write(
+      root,
+      'apps/hoppd/lib/presentation/ratings/rate_beer_bloc.dart',
+      "import 'package:flutter/material.dart';\n",
+    );
+
+    expect(_uris(root), contains('package:flutter/material.dart'));
+  });
+
+  test(
+    'NFR-32: a screen may import its Bloc, Domain types and design_system',
+    () {
+      _write(
+        root,
+        'apps/hoppd/lib/presentation/ratings/rate_beer_screen.dart',
+        "import 'package:design_system/design_system.dart';\n"
+            "import 'package:domain/ratings.dart';\n"
+            "import 'rate_beer_bloc.dart';\n",
+      );
+      _write(
+        root,
+        'apps/hoppd/lib/presentation/ratings/rate_beer_bloc.dart',
+        "import 'package:domain/ratings.dart';\n",
+      );
+
+      expect(findForbiddenImports(root), isEmpty);
+    },
+  );
+
+  test("NFR-32: another package may not import a package's src files", () {
+    _write(
+      root,
+      'packages/data/remote/lib/src/catalog/remote_beer_repository.dart',
+      "import 'package:domain/src/catalog/beer.dart';\n",
+    );
+
+    expect(_uris(root), contains('package:domain/src/catalog/beer.dart'));
+  });
+}
+
+List<String> _uris(Directory root) {
+  return [for (final finding in findForbiddenImports(root)) finding.importUri];
+}
+
+void _write(Directory root, String relativePath, String contents) {
+  final file = File('${root.path}/$relativePath');
+  file.parent.createSync(recursive: true);
+  file.writeAsStringSync(contents);
+}

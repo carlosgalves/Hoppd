@@ -55,7 +55,7 @@ Status: ✅ written · 🟡 in progress (in `.scratch/`) · ⬜ not yet
 | Doc | Status |
 |---|---|
 | [engineering/conventions.md](engineering/conventions.md): how code is named and written | 🟡 draft; no code yet |
-| [engineering/linting.md](engineering/linting.md): lint rules and code analysis | 🟡 draft; nothing set up yet |
+| [engineering/linting.md](engineering/linting.md): lint rules and code analysis | 🟡 draft; `tool/check.sh` runs the checks |
 | [engineering/testing-strategy.md](engineering/testing-strategy.md): kinds of test, what each proves, and when it runs | 🟡 draft; database tests for the empty schema exist |
 
 ## Operations

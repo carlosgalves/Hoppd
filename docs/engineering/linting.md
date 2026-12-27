@@ -1,6 +1,6 @@
 # Linting and code analysis
 
-Status: Draft (2026-12-26). `analysis_options.yaml` is in place. `tool/check.sh` is not.
+Status: Draft (2026-12-27). `analysis_options.yaml` and `tool/check.sh` are in place. GitHub Actions are not.
 
 The tools and why they were chosen are in [ADR 0023](../adr/0023-code-analysis.md). When they run is in [CI/CD](../operations/ci-cd.md).
 
