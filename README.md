@@ -42,7 +42,7 @@ The app in Chrome:
 
 ```bash
 cd apps/hoppd
-flutter run -d chrome -t lib/main_web.dart
+flutter run -d chrome --web-port 3000 -t lib/main_web.dart
 ```
 
 The Backoffice in Chrome:
@@ -81,6 +81,10 @@ supabase stop
 ```
 
 `supabase start` prints the local URL and keys. They stay on this computer.
+
+After a change to `supabase/config.toml`, stop it and start it again. After a change to `supabase/seed.sql`, reset it.
+
+The local Admin is `admin@example.com`, with the password `local-admin-only`. Emails are never sent: read them at `http://127.0.0.1:54324`.
 
 Database tests and linters, with the stack running:
 
