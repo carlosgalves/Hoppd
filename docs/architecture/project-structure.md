@@ -1,6 +1,6 @@
 # Project structure
 
-Status: Draft (2026-12-25). Nothing here exists yet except `docs/`, `.scratch/`, `AGENTS.md`, `GLOSSARY.md` and the two changelogs.
+Status: Draft (2026-12-25). The workspace, both apps and the packages exist. Most files listed below are still to be written.
 
 Where every kind of file goes. Why it is divided this way is in [client architecture](client.md) and [ADR 0019](../adr/0019-client-building-blocks.md). File names are examples, except those a tool requires.
 

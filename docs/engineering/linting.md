@@ -1,6 +1,6 @@
 # Linting and code analysis
 
-Status: Draft (2026-12-26). Nothing here is set up yet. Once it is, the configuration files are right, and this explains them.
+Status: Draft (2026-12-26). `analysis_options.yaml` is in place. `tool/check.sh` is not.
 
 The tools and why they were chosen are in [ADR 0023](../adr/0023-code-analysis.md). When they run is in [CI/CD](../operations/ci-cd.md).
 
