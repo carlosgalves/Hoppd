@@ -42,13 +42,14 @@ One `analysis_options.yaml` at the root applies to every app and package. It sta
 - `domain` imports Flutter, Supabase, drift or JSON code
 - a capability imports another's files instead of its public contract
 - any file except `dependencies_android.dart` imports `data_local`
-- a screen imports the Data layer, or a Bloc imports another Bloc
+- presentation code imports the Data layer, or a Bloc imports another Bloc
+- a package imports another by its path, or imports files in its `src/`
 
 The full table of what each part may use is in [client architecture](../architecture/client.md#calls-between-components).
 
 ## The database
 
-Both linters need local Supabase running with every migration applied.
+Both linters need local Supabase running with every migration applied. `tool/check.sh` fails if the local database has other migrations than the branch, and never applies them itself.
 
 - **`supabase db lint`** finds mistakes inside database functions, such as a column that doesn't exist.
 - **`supabase db advisors`** finds tables without Row Level Security, functions without a fixed `search_path`, foreign keys without an index, and similar.

@@ -250,6 +250,59 @@ void main() {
 
     expect(findForbiddenImports(root), isEmpty);
   });
+
+  test("NFR-32: another package's files may not be imported by path", () {
+    _write(
+      root,
+      'apps/hoppd/lib/app/router.dart',
+      "import '../../../../packages/domain/lib/src/catalog/beer.dart';\n",
+    );
+
+    expect(_uris(root), [
+      '../../../../packages/domain/lib/src/catalog/beer.dart',
+    ]);
+  });
+
+  test('NFR-32: a widget of a screen may not import the Data layer', () {
+    _write(
+      root,
+      'apps/hoppd/lib/presentation/ratings/widgets/stars.dart',
+      "import 'package:data_remote/data_remote.dart';\n",
+    );
+
+    expect(_uris(root), ['package:data_remote/data_remote.dart']);
+  });
+
+  test('NFR-32: domain importing design_system is forbidden', () {
+    _write(
+      root,
+      'packages/domain/lib/src/catalog/beer.dart',
+      "import 'package:design_system/design_system.dart';\n",
+    );
+
+    expect(_uris(root), ['package:design_system/design_system.dart']);
+  });
+
+  test('NFR-32: domain importing an app is forbidden', () {
+    _write(
+      root,
+      'packages/domain/lib/src/catalog/beer.dart',
+      "import 'package:hoppd/app/app.dart';\n",
+    );
+
+    expect(_uris(root), ['package:hoppd/app/app.dart']);
+  });
+
+  test('NFR-32: a repository in a folder named build is read', () {
+    final nested = Directory('${root.path}/build/Hoppd');
+    _write(
+      nested,
+      'packages/domain/lib/src/catalog/beer.dart',
+      "import 'dart:ui';\n",
+    );
+
+    expect(_uris(nested), ['dart:ui']);
+  });
 }
 
 List<String> _uris(Directory root) {

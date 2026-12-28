@@ -71,7 +71,8 @@ Iterable<File> _testFiles(Directory root) {
     }
     files.addAll(
       directory.listSync(recursive: true).whereType<File>().where((file) {
-        final path = file.path;
+        // Not the full path: a folder above the repository may be named build.
+        final path = file.path.substring(root.path.length);
         if (path.contains('/.dart_tool/') || path.contains('/build/')) {
           return false;
         }

@@ -118,6 +118,22 @@ void main() {
 
     expect(rulesWithoutTests(root), isEmpty);
   });
+
+  test('NFR-33: tests in a repository in a folder named build count', () {
+    final nested = Directory('${root.path}/build/Hoppd');
+    _write(
+      nested,
+      'docs/requirements/catalog/README.md',
+      '- **R-CAT-01** Beers are classified in two levels.\n',
+    );
+    _write(
+      nested,
+      'packages/domain/test/catalog/beer_test.dart',
+      "void main() => test('R-CAT-01: beers have a family', () {});\n",
+    );
+
+    expect(rulesWithoutTests(nested), isEmpty);
+  });
 }
 
 void _write(Directory root, String relativePath, String contents) {

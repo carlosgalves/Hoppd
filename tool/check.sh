@@ -141,10 +141,26 @@ if ! dart tool/check_imports.dart; then
 fi
 
 echo "Generated files"
-if grep -R --include=pubspec.yaml -l "build_runner" apps packages >/dev/null 2>&1; then
-  if ! dart run build_runner build --delete-conflicting-outputs; then
-    fail "Generating files"
-  else
+generating=()
+while IFS= read -r -d '' pubspec; do
+  if grep -qE '^ +build_runner:' "${pubspec}"; then
+    generating+=("$(dirname "${pubspec}")")
+  fi
+done < <(git ls-files -z -co --exclude-standard -- 'apps/*pubspec.yaml' 'packages/*pubspec.yaml')
+if (( ${#generating[@]} > 0 )); then
+  generated=1
+  # From the root, build_runner builds only the root package.
+  for package_dir in "${generating[@]}"; do
+    echo "  ${package_dir}"
+    if ! (
+      cd "${package_dir}"
+      dart run build_runner build --delete-conflicting-outputs
+    ); then
+      fail "Generating files in ${package_dir}"
+      generated=0
+    fi
+  done
+  if (( generated == 1 )); then
     if ! git diff --exit-code -- '*.g.dart' '*.freezed.dart'; then
       fail "Generated files are out of date"
     fi
@@ -245,6 +261,11 @@ echo "Database"
 if ! supabase status >/dev/null 2>&1; then
   echo "Local Supabase is not running. Start it with supabase start." >&2
   fail "Database checks need local Supabase"
+elif ! supabase migration list --output-format json >"${coverage_dir}/migrations.json"; then
+  fail "Migrations could not be listed"
+elif ! dart tool/check_migrations.dart "${coverage_dir}/migrations.json"; then
+  # The checks below would run on another schema than the one in this change.
+  fail "Local database doesn't have this branch's migrations"
 else
   if ! supabase test db; then
     fail "Database tests"

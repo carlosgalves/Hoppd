@@ -89,12 +89,16 @@ void _readPackage(
     }
     final id = ids.first.toString();
     final severity = _severityOf(group['max_severity']);
+    // Some advisories have a level, such as HIGH, but no score.
+    final isSerious = severity != null
+        ? severity >= 7
+        : ids.any((id) => _hasSeriousLevel(vulnerabilities[id.toString()]));
     final hasFix = ids.any((groupId) {
       final vuln = vulnerabilities[groupId.toString()];
       return vuln != null && _hasFix(vuln);
     });
     final line = '$id in $name $version';
-    if (severity != null && severity >= 7 && hasFix) {
+    if (isSerious && hasFix) {
       blocking.add('$line (high or critical, and a fix exists)');
     } else {
       warnings.add(line);
@@ -110,6 +114,13 @@ double? _severityOf(Object? value) {
     return double.tryParse(value);
   }
   return null;
+}
+
+bool _hasSeriousLevel(Map<String, dynamic>? vulnerability) {
+  final details = vulnerability?['database_specific'];
+  final level = details is Map<String, dynamic> ? details['severity'] : null;
+  return level is String &&
+      const {'HIGH', 'CRITICAL'}.contains(level.toUpperCase());
 }
 
 bool _hasFix(Map<String, dynamic> vulnerability) {

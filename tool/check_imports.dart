@@ -84,10 +84,9 @@ String? _reasonIfForbidden(String fromPath, String importUri) {
     if (_isDataLayer(importUri, fromPath)) {
       return 'Domain code depends on no Data layer';
     }
-  }
-
-  if (_isScreen(fromPath) && _isDataLayer(importUri, fromPath)) {
-    return 'A screen may not import the Data layer';
+    if (_importTargetPath(fromPath, importUri)?.startsWith('apps/') ?? false) {
+      return 'Domain code depends on no app';
+    }
   }
 
   if (_isBloc(fromPath)) {
@@ -103,6 +102,10 @@ String? _reasonIfForbidden(String fromPath, String importUri) {
     if (_importsAnotherBloc(fromPath, importUri)) {
       return 'A Bloc or Cubit may not import another Bloc';
     }
+  }
+
+  if (_isPresentation(fromPath) && _isDataLayer(importUri, fromPath)) {
+    return 'Presentation code may not import the Data layer';
   }
 
   final foreignSrc = _foreignPackageSrc(fromPath, importUri);
@@ -129,13 +132,15 @@ bool _importsDataLocal(String importUri, String fromPath) {
 
 bool _isDomain(String path) => path.startsWith('packages/domain/lib/');
 
-bool _isScreen(String path) =>
-    path.contains('/presentation/') && path.endsWith('_screen.dart');
+bool _isPresentation(String path) =>
+    RegExp('^apps/[^/]+/lib/presentation/').hasMatch(path);
 
 bool _isBloc(String path) =>
     path.endsWith('_bloc.dart') || path.endsWith('_cubit.dart');
 
+/// Hoppd's `design_system` counts too, because it is Flutter code.
 bool _isFlutter(String importUri) =>
+    importUri.startsWith('package:design_system/') ||
     RegExp('^package:flutter(_[^/]+)?/').hasMatch(importUri) ||
     importUri == 'dart:ui';
 
@@ -175,6 +180,11 @@ bool _importsAnotherBloc(String fromPath, String importUri) {
 String? _foreignPackageSrc(String fromPath, String importUri) {
   final match = RegExp('^package:([^/]+)/src/').firstMatch(importUri);
   if (match == null) {
+    final target = _resolveRelative(fromPath, importUri);
+    final targetPackage = target == null ? null : _packageName(target);
+    if (targetPackage != null && targetPackage != _packageName(fromPath)) {
+      return 'Another package is imported with package:, not by its path';
+    }
     return null;
   }
   final importedPackage = match.group(1)!;
@@ -322,7 +332,8 @@ Iterable<File> _dartFiles(Directory root) {
       .expand((folder) => folder.listSync(recursive: true))
       .whereType<File>()
       .where((file) {
-        final path = file.path;
+        // Not the full path: a folder above the repository may be named build.
+        final path = _relativePath(root, file);
         return path.endsWith('.dart') &&
             !path.contains('/.dart_tool/') &&
             !path.contains('/build/');

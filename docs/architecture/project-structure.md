@@ -224,6 +224,7 @@ tool/
 ├── bump_version.dart               the next version, in the apps and both changelogs
 ├── backup.sh                       makes a backup, daily and in a release
 ├── check_imports.dart              layers and public contracts (NFR-32)
+├── check_migrations.dart           the local database has the branch's migrations
 ├── check_rule_tests.dart           rules without a test (NFR-33)
 ├── check_links.dart                links between files in the repository
 ├── check_coverage.dart             line coverage against NFR-39 and NFR-40
