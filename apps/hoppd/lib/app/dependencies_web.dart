@@ -14,6 +14,7 @@ Future<Dependencies> createDependencies(Config config) async {
       wait: Future<void>.delayed,
       newReference: () => '0000-00',
     ),
+    accounts: RemoteAccountRepository(remoteClient),
   );
 }
 

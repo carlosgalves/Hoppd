@@ -94,6 +94,111 @@ class AppLocalizationsPt extends AppLocalizations {
   String get failureUnexpected => 'O Hoppd encontrou um problema.';
 
   @override
+  String get commonShowPassword => 'Mostrar palavra-passe';
+
+  @override
+  String get commonHidePassword => 'Ocultar palavra-passe';
+
+  @override
+  String get signInTitle => 'Iniciar sessão';
+
+  @override
+  String get signInEmailLabel => 'Endereço de email';
+
+  @override
+  String get signInPasswordLabel => 'Palavra-passe';
+
+  @override
+  String get signInSubmitButton => 'Iniciar sessão';
+
+  @override
+  String get signInNeedAccount => 'Novo no Hoppd? Criar uma conta';
+
+  @override
+  String get signInWrongCredentials =>
+      'Esse endereço de email ou palavra-passe está errado.';
+
+  @override
+  String get signInAdminOnly => 'Esta conta só funciona no Backoffice.';
+
+  @override
+  String get signUpTitle => 'Criar a sua conta';
+
+  @override
+  String get signUpEmailLabel => 'Endereço de email';
+
+  @override
+  String get signUpPasswordLabel => 'Palavra-passe';
+
+  @override
+  String get signUpPasswordRule => '8 a 64 caracteres';
+
+  @override
+  String get signUpPasswordTooShort => 'Use pelo menos 8 caracteres.';
+
+  @override
+  String get signUpUsernameLabel => 'Nome de utilizador';
+
+  @override
+  String get signUpUsernameRule => '5 a 20 caracteres: letras, números, _ e .';
+
+  @override
+  String get signUpUsernameFree => 'Este nome de utilizador está disponível';
+
+  @override
+  String get signUpAdultLabel => 'Tenho 18 anos ou mais';
+
+  @override
+  String get signUpAdultNeeded =>
+      'Confirme que tem 18 anos ou mais para criar uma conta.';
+
+  @override
+  String get signUpSubmitButton => 'Criar conta';
+
+  @override
+  String get signUpPrivacyLink =>
+      'Veja como o Hoppd usa os seus dados na política de privacidade.';
+
+  @override
+  String get signUpHaveAccount => 'Já tem uma conta? Iniciar sessão';
+
+  @override
+  String get signUpEmailTaken =>
+      'Este endereço já tem uma conta. Inicie sessão.';
+
+  @override
+  String get signUpCaptchaButton => 'Confirme que é uma pessoa';
+
+  @override
+  String get signUpCaptchaPassed => 'Verificação concluída';
+
+  @override
+  String get signOutTitle => 'Terminar sessão';
+
+  @override
+  String get signOutMessage =>
+      'As suas classificações e coleções ficam na conta. Todos os dispositivos significa cada telemóvel e browser, no prazo de uma hora.';
+
+  @override
+  String get signOutThisDevice => 'Terminar sessão neste dispositivo';
+
+  @override
+  String get signOutAllDevices => 'Terminar sessão em todos os dispositivos';
+
+  @override
+  String get signOutStay => 'Manter sessão iniciada';
+
+  @override
+  String get signOutOthersStay =>
+      'Este dispositivo terminou a sessão. Os outros continuam com sessão iniciada.';
+
+  @override
+  String get signOutStillSignedIn => 'A sessão continua iniciada.';
+
+  @override
+  String get privacyPlaceholder => 'A política de privacidade ficará aqui.';
+
+  @override
   String get navigationHome => 'Início';
 
   @override

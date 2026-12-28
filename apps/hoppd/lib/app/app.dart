@@ -1,6 +1,8 @@
 import 'package:design_system/design_system.dart';
+import 'package:domain/accounts.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hoppd/app/config.dart';
@@ -17,6 +19,7 @@ class HoppdApp extends StatefulWidget {
     this.onTryAgain,
     this.newReference,
     this.startFailed = false,
+    this.accounts,
     this.canAdd,
     this.canScan,
     super.key,
@@ -27,6 +30,7 @@ class HoppdApp extends StatefulWidget {
   final VoidCallback? onTryAgain;
   final String Function()? newReference;
   final bool startFailed;
+  final AccountRepository? accounts;
   final bool? canAdd;
   final bool? canScan;
 
@@ -128,15 +132,31 @@ class _HoppdAppState extends State<HoppdApp> {
       return const Locale('en');
     }
 
+    Widget wrap(Widget child) {
+      final accounts = widget.accounts;
+      final settings = widget.settings;
+      return MultiRepositoryProvider(
+        providers: [
+          if (accounts != null)
+            RepositoryProvider<AccountRepository>.value(value: accounts),
+          if (settings is ConfigReady)
+            RepositoryProvider<Config>.value(value: settings.config),
+        ],
+        child: child,
+      );
+    }
+
     if (router != null) {
-      return MaterialApp.router(
-        theme: HoppdTheme.light(),
-        darkTheme: HoppdTheme.dark(),
-        routerConfig: router,
-        localizationsDelegates: localizations,
-        supportedLocales: supported,
-        localeListResolutionCallback: (locales, _) =>
-            resolve(locales?.firstOrNull, supported),
+      return wrap(
+        MaterialApp.router(
+          theme: HoppdTheme.light(),
+          darkTheme: HoppdTheme.dark(),
+          routerConfig: router,
+          localizationsDelegates: localizations,
+          supportedLocales: supported,
+          localeListResolutionCallback: (locales, _) =>
+              resolve(locales?.firstOrNull, supported),
+        ),
       );
     }
 

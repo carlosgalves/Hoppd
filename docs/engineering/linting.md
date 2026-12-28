@@ -65,7 +65,7 @@ Both linters need local Supabase running with every migration applied. `tool/che
 2. For one place, ignore it on that line, with the reason beside it. In Dart, the `document_ignores` rule requires the reason.
 3. If the same rule is ignored often, turn it off for everything and add it to the table above.
 
-Never ignore a whole folder. The one exception is the secret scan, which leaves out the test folders (`tool/betterleaks.toml`), because tests hold made-up passwords. Never put a real secret in a test: nothing would find it. An ignored vulnerability also needs a date to look at it again.
+Never ignore a whole folder. The one exception is the secret scan, which leaves out the test folders and Edge Function tests (`tool/betterleaks.toml`), because tests hold made-up passwords. Never put a real secret in a test: nothing would find it. An ignored vulnerability also needs a date to look at it again.
 
 ## Changing versions
 

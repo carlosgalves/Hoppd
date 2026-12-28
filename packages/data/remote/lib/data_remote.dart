@@ -1,6 +1,7 @@
 /// Supabase adapters for Hoppd.
 library;
 
+export 'src/accounts/remote_account_repository.dart';
 export 'src/api/api_client.dart';
 export 'src/api/failure_mapping.dart';
 export 'src/api/start_remote.dart';

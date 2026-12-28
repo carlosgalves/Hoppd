@@ -2,6 +2,7 @@ import 'package:design_system/design_system.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hoppd/l10n/generated/app_localizations.dart';
+import 'package:hoppd/presentation/start/account_session_actions.dart';
 
 /// Placeholder at `/` until Home exists.
 class HomeScreen extends StatefulWidget {
@@ -50,6 +51,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 onPressed: () => context.go('/beers/placeholder'),
                 expand: false,
               ),
+              const AccountSessionActions(),
             ],
           ),
         ),
