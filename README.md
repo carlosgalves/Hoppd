@@ -31,18 +31,24 @@ Needs Flutter 3.47.5.
 flutter pub get
 ```
 
+Copy the app's settings, then fill `SUPABASE_PUBLISHABLE_KEY` from `supabase status`:
+
+```bash
+cp apps/hoppd/.env.example apps/hoppd/.env
+```
+
 The app on Android, as the local install:
 
 ```bash
 cd apps/hoppd
-flutter run --flavor local -t lib/main_android.dart
+flutter run --flavor local -t lib/main_android.dart --dart-define-from-file=.env
 ```
 
 The app in Chrome:
 
 ```bash
 cd apps/hoppd
-flutter run -d chrome --web-port 3000 -t lib/main_web.dart
+flutter run -d chrome --web-port 3000 -t lib/main_web.dart --dart-define-from-file=.env
 ```
 
 The Backoffice in Chrome:
@@ -51,6 +57,8 @@ The Backoffice in Chrome:
 cd apps/backoffice
 flutter run -d chrome
 ```
+
+In Android Studio, open the repository root. The run configurations **Hoppd on Android**, **Hoppd in Chrome** and **Backoffice in Chrome** start the same three launches. Copy `apps/hoppd/.env` first. Choose an Android device or Chrome, then Run.
 
 The production Android app uses `--flavor production`. Its application ID is temporary: `app.hoppd.hoppd`. The local app is `app.hoppd.hoppd.local`, so both can be installed together.
 
@@ -62,9 +70,9 @@ On Linux x86-64:
 
 ```bash
 curl -sSfL -o supabase.tgz https://github.com/supabase/cli/releases/download/v3.8.0/supabase_3.8.0_linux_amd64.tar.gz
-echo "2400039a779e802bd6b347e153162b6bc22e9961d160e3fabe14d032a9dffc96  supabase.tgz" | sha256sum -c
-tar -xzf supabase.tgz supabase
-mkdir -p ~/.local/bin
+echo "2400039a779e802bd6b347e153162b6bc22e9961d160e3fabe14d032a9dffc96  supabase.tgz" | sha256sum -c &&
+tar -xzf supabase.tgz supabase &&
+mkdir -p ~/.local/bin &&
 install -m 755 supabase ~/.local/bin/supabase
 ```
 
@@ -96,17 +104,47 @@ supabase db advisors --fail-on error
 
 `supabase db lint` without `--schema public` also inspects Supabase's `extensions` schema. CLI 3.8.0 currently reports an error there in `extensions.apply_pg_net_grants`, which is not Hoppd code.
 
+## Check a change
+
+`tool/check.sh` runs every check that a change must pass. `tool/check.sh --fix` first applies the fixes that tools can make, and then formats the code.
+
+Needs Flutter 3.47.5, the Supabase CLI 3.8.0, Betterleaks 2.0.3, [OSV-Scanner](https://github.com/google/osv-scanner) 2.7.1, [ShellCheck](https://www.shellcheck.net/) 0.12.0, and Bloc's tools 0.1.0-dev.26. Local Supabase must be running.
+
+On Linux x86-64, after Flutter, Supabase and Betterleaks:
+
+```bash
+curl -sSfL -o osv-scanner https://github.com/google/osv-scanner/releases/download/v2.7.1/osv-scanner_linux_amd64
+echo "fb7dab19a8bd9bbe5c3189f09d4b7ee1820c9553a23bac202648a56efd2f6ee8  osv-scanner" | sha256sum -c &&
+chmod +x osv-scanner &&
+mkdir -p ~/.local/bin &&
+install -m 755 osv-scanner ~/.local/bin/osv-scanner
+
+curl -sSfL -o shellcheck.tar.xz https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.linux.x86_64.tar.xz
+echo "28827970d4166f58329182a0593f506ea54b40e34f18414ff43392baff9dc754  shellcheck.tar.xz" | sha256sum -c &&
+tar -xf shellcheck.tar.xz &&
+install -m 755 shellcheck-v0.12.0/shellcheck ~/.local/bin/shellcheck
+
+dart pub global activate bloc_tools 0.1.0-dev.26
+```
+
+`~/.local/bin` and the Dart pub cache `bin` directory must be on `PATH`. Then, from the repository root:
+
+```bash
+supabase start
+tool/check.sh
+```
+
 ## Secret scan
 
-`tool/scan_secrets.sh` looks for secrets in the files Git would publish and in the Git history. It needs [Betterleaks](https://github.com/betterleaks/betterleaks) 2.0.3.
+`tool/scan_secrets.sh` looks for secrets in the files Git would publish and in the Git history, except in tests. It needs [Betterleaks](https://github.com/betterleaks/betterleaks) 2.0.3.
 
 On Linux x86-64:
 
 ```bash
 curl -sSfL -o betterleaks.tgz https://github.com/betterleaks/betterleaks/releases/download/v2.0.3/betterleaks_2.0.3_linux_x64.tar.gz
-echo "08300905d9c526a19712779ba05084a734ed9fdcc633da72a8ec4a708a6ba2ac  betterleaks.tgz" | sha256sum -c
-tar -xzf betterleaks.tgz betterleaks
-mkdir -p ~/.local/bin
+echo "08300905d9c526a19712779ba05084a734ed9fdcc633da72a8ec4a708a6ba2ac  betterleaks.tgz" | sha256sum -c &&
+tar -xzf betterleaks.tgz betterleaks &&
+mkdir -p ~/.local/bin &&
 install -m 755 betterleaks ~/.local/bin/betterleaks
 ```
 

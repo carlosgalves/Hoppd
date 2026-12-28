@@ -22,7 +22,7 @@
 1. The visitor chooses whose score, which score and a comparison. "Friends" and "mine" are offered only to signed-in Users.
 2. Hoppd leaves out beers without that score. Continue at step 2.
 
-**1c. The User filters by "rated by friends" or "friends' favourites"**
+**1c. The User filters by "rated by friends" or "friends' favorites"**
 1. Hoppd offers these only to signed-in Users, and ignores friends whose profile is private. Continue at step 2.
 
 **1d. The visitor chooses a beer from a highlight or from all beers**

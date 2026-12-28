@@ -1,8 +1,23 @@
 import 'package:design_system/design_system.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:hoppd/app/app.dart';
+import 'package:hoppd/app/config.dart';
+import 'package:hoppd/app/dependencies_web.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  // NFR-26: screen readers work on the web without turning anything on.
+  SemanticsBinding.instance.ensureSemantics();
   HoppdTheme.registerLicenses();
-  runApp(const HoppdApp());
+  final settings = Config.fromEnvironment();
+  var startFailed = false;
+  if (settings is ConfigReady) {
+    try {
+      await createDependencies(settings.config);
+    } on Exception {
+      startFailed = true;
+    }
+  }
+  runApp(HoppdApp(settings: settings, startFailed: startFailed));
 }

@@ -1,0 +1,32 @@
+{
+  "@@locale": "en",
+  "appTitle": "Hoppd",
+  "commonTryAgain": "Try again",
+  "missingSettingsTitle": "Hoppd can't start",
+  "missingSettingsMessage": "The setting {name} is missing.",
+  "@missingSettingsMessage": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "unexpectedErrorTitle": "Hoppd ran into a problem",
+  "unexpectedErrorMessage": "Try again. If it keeps happening, report it with this reference:",
+  "failureNoConnection": "No connection. Try again.",
+  "failureSignedOut": "Sign in, then return to where you were.",
+  "failureNotFound": "This isn't available.",
+  "failureChanged": "Someone else changed this. Look at the new version before choosing again.",
+  "failureBreaksRule": "This can't be saved.",
+  "failureUsernameTaken": "That username is taken.",
+  "failureEmailTaken": "That email address is taken.",
+  "failureUsernameNotAllowed": "That username isn't allowed.",
+  "failurePasswordNotAllowed": "That password isn't allowed.",
+  "failureNotAdult": "You need to be 18 or older.",
+  "failureCaptchaFailed": "The check that you are a person failed. Try again.",
+  "failureInvalidBarcode": "That barcode isn't valid.",
+  "failureLimitReached": "The limit is reached.",
+  "failureTooManyAttempts": "Too many attempts. Try again later.",
+  "failureAllowanceUsed": "The allowance is used up.",
+  "failureOutsideServiceFailed": "This part isn't available. The rest of Hoppd keeps working.",
+  "failureTemporarilyUnavailable": "This is temporarily unavailable.",
+  "failureUnexpected": "Hoppd ran into a problem."
+}

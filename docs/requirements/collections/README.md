@@ -16,7 +16,7 @@ How Users keep, share and build collections of beers, alone or with friends. Sup
 
 | Field | Required | Notes |
 |---|:---:|---|
-| Kind | ✓ | Rated Beers, Wishlist, Favourites or custom. Can't be changed. |
+| Kind | ✓ | Rated Beers, Wishlist, Favorites or custom. Can't be changed. |
 | Owner | ✓ | One User |
 | Name | ✓ | Up to 50 characters. Fixed for built-in collections. |
 | Description | | Up to 500 characters. Custom collections only. |
@@ -37,11 +37,11 @@ Not included: notes on beers, arranging beers by hand, searching or filtering in
 ## Rules
 
 ### Built-in collections
-- **R-COL-01** Every User has one Rated Beers, one Wishlist and one Favourites from the moment they have an account. These can't be renamed, described or deleted, and can't have members.
+- **R-COL-01** Every User has one Rated Beers, one Wishlist and one Favorites from the moment they have an account. These can't be renamed, described or deleted, and can't have members.
 - **R-COL-02** Rated Beers holds exactly the beers the User has rated. It changes only when ratings are added or deleted, never by hand.
 - **R-COL-03** The Wishlist can hold any number of beers, including ones the User has already rated. Rating a beer takes it off the Wishlist (R-RAT-16) but not out of custom collections. Undoing that restores its original date added.
-- **R-COL-04** Favourites holds at most 5 beers. Only beers the User has rated can be chosen. A beer leaves it when the User's last rating of it is deleted (R-RAT-17).
-- **R-COL-40** Favourites isn't shown as a collection. It is a section of the User's profile with each of its beers, newest added first, for whoever sees the full profile (R-SOC-03). It isn't in lists of collections, and has no page, link or sorting of its own.
+- **R-COL-04** Favorites holds at most 5 beers. Only beers the User has rated can be chosen. A beer leaves it when the User's last rating of it is deleted (R-RAT-17).
+- **R-COL-40** Favorites isn't shown as a collection. It is a section of the User's profile with each of its beers, newest added first, for whoever sees the full profile (R-SOC-03). It isn't in lists of collections, and has no page, link or sorting of its own.
 
 ### Custom collections
 - **R-COL-05** A User can own any number of custom collections, each with any number of beers. An empty one is allowed.
@@ -83,7 +83,7 @@ Not included: notes on beers, arranging beers by hand, searching or filtering in
   | Public | Everyone, with or without an account |
 
 - **R-COL-21** The owner's profile shows the collections the viewer may see, even if the rest of the profile is hidden from them. A collection never appears on the profiles of its other members.
-- **R-COL-22** Every collection except Favourites has one link, which stays the same if the collection is renamed or its visibility changes. It opens only for people who may see the collection, so knowing the link gives no extra access.
+- **R-COL-22** Every collection except Favorites has one link, which stays the same if the collection is renamed or its visibility changes. It opens only for people who may see the collection, so knowing the link gives no extra access.
 - **R-COL-23** Someone who opens a collection they may not see gets the same message as if it didn't exist.
 
 ### Members and invitations
@@ -178,16 +178,16 @@ As a User, I want to save beers to my Wishlist, so that I remember them when I'm
 
 Rules: R-COL-03, 08, 09, 14 · Use cases: [UC-COL-07](use-cases/UC-COL-07-add-beer.md), [UC-COL-08](use-cases/UC-COL-08-remove-beer.md)
 
-### US-COL-03: Show my favourites
-As a User, I want to pick my five favourite beers, so that friends can see at a glance what I like most.
+### US-COL-03: Show my favorites
+As a User, I want to pick my five favorite beers, so that friends can see at a glance what I like most.
 
-- **03.1** Given I haven't rated a beer, when I try to add it to Favourites, then it isn't added and I'm offered to rate it first.
-- **03.2** Given I have 4 favourites, when I add a beer I rated, then I have 5.
-- **03.3** Given I have 5 favourites, when I add another, then I'm asked which one to replace; and if I choose none, nothing changes.
-- **03.4** Given a favourite, when I delete my last rating of it, then it leaves Favourites.
-- **03.5** Given I have 3 favourites, when a friend opens my profile, then they see each of the 3 beers there, without opening anything.
-- **03.6** Given I edit my favourites, when I look for a beer I haven't rated, then it isn't among the ones to choose from.
-- **03.7** Given I have favourites, when I open my collections, then Favourites isn't in the list.
+- **03.1** Given I haven't rated a beer, when I try to add it to Favorites, then it isn't added and I'm offered to rate it first.
+- **03.2** Given I have 4 favorites, when I add a beer I rated, then I have 5.
+- **03.3** Given I have 5 favorites, when I add another, then I'm asked which one to replace; and if I choose none, nothing changes.
+- **03.4** Given a favorite, when I delete my last rating of it, then it leaves Favorites.
+- **03.5** Given I have 3 favorites, when a friend opens my profile, then they see each of the 3 beers there, without opening anything.
+- **03.6** Given I edit my favorites, when I look for a beer I haven't rated, then it isn't among the ones to choose from.
+- **03.7** Given I have favorites, when I open my collections, then Favorites isn't in the list.
 
 Rules: R-COL-01, 04, 40 · Use cases: [UC-COL-16](use-cases/UC-COL-16-choose-favourites.md), [UC-SOC-02](../social/use-cases/UC-SOC-02-view-profile.md)
 
@@ -312,7 +312,7 @@ How to read it: [requirements overview](../overview.md#reading-the-diagrams).
 | [UC-COL-13](use-cases/UC-COL-13-remove-member.md) | Remove a member | User (owner) |
 | [UC-COL-14](use-cases/UC-COL-14-leave-collection.md) | Leave a collection | User (member) |
 | [UC-COL-15](use-cases/UC-COL-15-hand-over-collection.md) | Hand over a collection and leave | User (owner) |
-| [UC-COL-16](use-cases/UC-COL-16-choose-favourites.md) | Choose my favourites | User |
+| [UC-COL-16](use-cases/UC-COL-16-choose-favourites.md) | Choose my favorites | User |
 
 **In every use case,** if something that needs a connection fails, Hoppd says so, keeps what the person entered and offers to try again. What works offline on Android, and how changes made there are sent later, is in [ADR 0009](../../adr/0009-offline-first-and-realtime.md).
 

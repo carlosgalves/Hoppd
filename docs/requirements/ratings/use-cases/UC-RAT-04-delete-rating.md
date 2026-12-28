@@ -13,7 +13,7 @@
 ## Alternative flows
 
 **1a. It is the User's last rating of the beer**
-1. Hoppd adds that the beer will leave Rated Beers and, if it is there, Favourites. Continue at step 2.
+1. Hoppd adds that the beer will leave Rated Beers and, if it is there, Favorites. Continue at step 2.
 2. When the User confirms, Hoppd also removes the beer from both.
 
 **2a. The User doesn't confirm**

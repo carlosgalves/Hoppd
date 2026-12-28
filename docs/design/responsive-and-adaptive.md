@@ -67,7 +67,7 @@ In `large` the places are in the top bar, because a wide bar at the side would t
 | `compact`, `medium` | One column. Friends, each collection and each setting are pages of their own, with an arrow back. |
 | `expanded`, `large` | The person, the collection or the list of settings is at the side, 400 wide. What is open is beside it, and its row at the side is marked. |
 
-- **Favourites** are 3 in a row on a phone and 5 in a wide window. Choosing them fills the screen on a phone, and is a dialog, 448 wide, from `medium`.
+- **Favorites** are 3 in a row on a phone and 5 in a wide window. Choosing them fills the screen on a phone, and is a dialog, 448 wide, from `medium`.
 
 ### Shelves
 

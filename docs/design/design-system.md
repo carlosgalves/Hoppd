@@ -92,7 +92,7 @@ Added with the Catalog screens:
 | **Flag** | Round, 20 px, before the name of a country or city, which is always written too. Screen readers skip it. A country whose flag is missing gets the grey question mark (`xx`). From [circle-flags](https://github.com/HatScripts/circle-flags) (MIT licence). |
 | **Beer without a photo** | The same [brown bottle](https://gallery.yopriceville.com/Free-Clipart-Pictures/Drinks-PNG/Beer_Bottle_PNG_Clip_Art) without a label, for every beer |
 | **Search field** | A text field with a magnifying glass, and a cross once something is typed. On phones and tablets, in Search and when choosing a beer to rate, an icon at the end scans a barcode. It stays when something is typed, with the cross before it, and their touch areas don't overlap. |
-| **Small button** | 40 high, with an icon, for filters, styles, sorting, Favourite, Wishlist and adding to a Shelf. 8 between them, so each has 48 to touch. |
+| **Small button** | 40 high, with an icon, for filters, styles, sorting, Favorite, Wishlist and adding to a Shelf. 8 between them, so each has 48 to touch. |
 | **Choice** | One option in a filter. Chosen: `primary`, a `link` edge and a tick. In use above the results: a cross to remove it. |
 | **Range slider** | For a lowest and a highest value, such as ABV. Two 24 px handles in `primary` with a `link` edge, each with 48 to touch. Between them the line is thicker and in `link`; the rest is in `outline`. Below it are two text fields, From and To, where the exact value can be typed. Slider and fields always show the same values. |
 | **Choice field** | Opens a long list, such as countries |
@@ -163,13 +163,13 @@ Added for Shelves. They are used in [these mockups](mockups.md#shelves):
 
 <img src="mockups/shelf-parts.png" width="520" alt="A Shelf card, a purchase and a stepper, light and dark">
 
-### Favourites
+### Favorites
 | Widget | Looks and behaviour |
 |---|---|
-| **Favourite** | The beer on `picture`, 96 high, with its name below in up to 2 lines. Phones have 3 in a row, and wide windows 5. With fewer than 5, the User's own profile ends with a dashed "Add". |
+| **Favorite** | The beer on `picture`, 96 high, with its name below in up to 2 lines. Phones have 3 in a row, and wide windows 5. With fewer than 5, the User's own profile ends with a dashed "Add". |
 | **Choose a beer** | A rated beer with its picture, the User's score and a box at the end. The whole row can be pressed. Once 5 are chosen, the others lose their box and turn `textMuted`. |
 
-<img src="mockups/favourite-parts.png" width="520" alt="A favourite, the place to add one, and a rated beer to choose: chosen, not chosen and unavailable, light and dark">
+<img src="mockups/favourite-parts.png" width="520" alt="A favorite, the place to add one, and a rated beer to choose: chosen, not chosen and unavailable, light and dark">
 
 ### Backoffice
 | Widget | Looks and behaviour |

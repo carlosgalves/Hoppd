@@ -1,0 +1,7 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Hoppd in Chrome" type="FlutterRunConfigurationType" factoryName="Flutter">
+    <option name="additionalArgs" value="--web-port 3000 --dart-define-from-file=.env" />
+    <option name="filePath" value="$PROJECT_DIR$/apps/hoppd/lib/main_web.dart" />
+    <method v="2" />
+  </configuration>
+</component>

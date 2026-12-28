@@ -1,0 +1,32 @@
+{
+  "@@locale": "pt",
+  "appTitle": "Hoppd",
+  "commonTryAgain": "Tentar novamente",
+  "missingSettingsTitle": "O Hoppd não consegue iniciar",
+  "missingSettingsMessage": "Falta a definição {name}.",
+  "@missingSettingsMessage": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "unexpectedErrorTitle": "O Hoppd encontrou um problema",
+  "unexpectedErrorMessage": "Tente novamente. Se continuar a acontecer, indique esta referência:",
+  "failureNoConnection": "Sem ligação. Tente novamente.",
+  "failureSignedOut": "Inicie sessão e volte ao sítio onde estava.",
+  "failureNotFound": "Isto não está disponível.",
+  "failureChanged": "Outra pessoa alterou isto. Veja a nova versão antes de escolher de novo.",
+  "failureBreaksRule": "Isto não pode ser guardado.",
+  "failureUsernameTaken": "Esse nome de utilizador já existe.",
+  "failureEmailTaken": "Esse endereço de email já existe.",
+  "failureUsernameNotAllowed": "Esse nome de utilizador não é permitido.",
+  "failurePasswordNotAllowed": "Essa palavra-passe não é permitida.",
+  "failureNotAdult": "Precisa de ter 18 anos ou mais.",
+  "failureCaptchaFailed": "A verificação de que é uma pessoa falhou. Tente novamente.",
+  "failureInvalidBarcode": "Esse código de barras não é válido.",
+  "failureLimitReached": "O limite foi atingido.",
+  "failureTooManyAttempts": "Demasiadas tentativas. Tente novamente mais tarde.",
+  "failureAllowanceUsed": "O limite disponível esgotou-se.",
+  "failureOutsideServiceFailed": "Esta parte não está disponível. O resto do Hoppd continua a funcionar.",
+  "failureTemporarilyUnavailable": "Isto está temporariamente indisponível.",
+  "failureUnexpected": "O Hoppd encontrou um problema."
+}

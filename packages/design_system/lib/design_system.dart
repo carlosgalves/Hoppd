@@ -6,6 +6,7 @@ export 'src/theme/hoppd_motion.dart';
 export 'src/theme/hoppd_spacing.dart';
 export 'src/theme/hoppd_theme.dart';
 export 'src/theme/hoppd_typography.dart';
+export 'src/theme/hoppd_window.dart';
 export 'src/widgets/hoppd_button.dart';
 export 'src/widgets/hoppd_checkbox.dart';
 export 'src/widgets/hoppd_empty_glass.dart';

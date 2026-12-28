@@ -1,13 +1,13 @@
 # Linting and code analysis
 
-Status: Draft (2026-12-26). `analysis_options.yaml` is in place. `tool/check.sh` is not.
+Status: Draft (2026-12-27). `analysis_options.yaml` and `tool/check.sh` are in place. GitHub Actions are not.
 
 The tools and why they were chosen are in [ADR 0023](../adr/0023-code-analysis.md). When they run is in [CI/CD](../operations/ci-cd.md).
 
 ## Running it
 
 - **`tool/check.sh`** runs everything that CI requires before a merge.
-- **`tool/check.sh --fix`** first formats the code and applies the fixes that tools can make by themselves.
+- **`tool/check.sh --fix`** first applies the fixes that tools can make by themselves, and then formats the code.
 - The editor shows the Dart rules while typing, because it reads the same `analysis_options.yaml`.
 
 ## What blocks a merge
@@ -42,13 +42,17 @@ One `analysis_options.yaml` at the root applies to every app and package. It sta
 - `domain` imports Flutter, Supabase, drift or JSON code
 - a capability imports another's files instead of its public contract
 - any file except `dependencies_android.dart` imports `data_local`
-- a screen imports the Data layer, or a Bloc imports another Bloc
+- the Domain layer imports any other layer
+- the Presentation layer, which includes `design_system`, imports the Data layer, Supabase or drift
+- the Data layer imports the Presentation layer, an app or Bloc
+- a Bloc imports another Bloc
+- a package imports another by its path, or imports files in its `src/`
 
 The full table of what each part may use is in [client architecture](../architecture/client.md#calls-between-components).
 
 ## The database
 
-Both linters need local Supabase running with every migration applied.
+Both linters need local Supabase running with every migration applied. `tool/check.sh` fails if the local database has other migrations than the branch, and never applies them itself.
 
 - **`supabase db lint`** finds mistakes inside database functions, such as a column that doesn't exist.
 - **`supabase db advisors`** finds tables without Row Level Security, functions without a fixed `search_path`, foreign keys without an index, and similar.
@@ -61,7 +65,7 @@ Both linters need local Supabase running with every migration applied.
 2. For one place, ignore it on that line, with the reason beside it. In Dart, the `document_ignores` rule requires the reason.
 3. If the same rule is ignored often, turn it off for everything and add it to the table above.
 
-Never ignore a whole folder. An ignored vulnerability also needs a date to look at it again.
+Never ignore a whole folder. The one exception is the secret scan, which leaves out the test folders (`tool/betterleaks.toml`), because tests hold made-up passwords. Never put a real secret in a test: nothing would find it. An ignored vulnerability also needs a date to look at it again.
 
 ## Changing versions
 

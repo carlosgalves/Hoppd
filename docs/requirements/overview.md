@@ -77,7 +77,7 @@ Some use cases reach into several features. **An option that leads to something 
 | Finding and viewing beers (UC-CAT-01, 03) | Ratings, submissions, friends, Shelves |
 | Rating a beer (UC-RAT-01, 06) | Built-in collections, friends, Shelves, reviews |
 | Collections (UC-COL-01, 02, 07, 08) | Profiles of others, collections people make |
-| Profiles (UC-ACC-09, UC-SOC-02) | Favourites, reviews, collections |
+| Profiles (UC-ACC-09, UC-SOC-02) | Favorites, reviews, collections |
 | Merging duplicates (UC-BO-15) | Everything that refers to a beer |
 
 **Accounts that already exist** get what R-ACC-31 gives new ones when it ships: the built-in collections, an invite link and a personal Shelf. When push arrives, they are asked about it as in R-ACC-42.

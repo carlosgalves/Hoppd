@@ -37,11 +37,11 @@ Blocking was removed on 2026-12-25. Its IDs (UC-SOC-12, UC-SOC-13, US-SOC-09, R-
   | Another User | ✓ | | |
   | Someone without an account | ✓ | | |
 
-- **R-SOC-03** The full profile shows the username, avatar, bio, country, each of the favourite beers (R-COL-40), ratings and reviews of verified beers (newest added first), Rated Beers, the Wishlist, and the custom collections the viewer may see.
+- **R-SOC-03** The full profile shows the username, avatar, bio, country, each of the favorite beers (R-COL-40), ratings and reviews of verified beers (newest added first), Rated Beers, the Wishlist, and the custom collections the viewer may see.
 - **R-SOC-04** Anyone else sees only the username, the avatar and the custom collections they may see (R-COL-21). Hoppd says that the rest is hidden, but not whether the profile is friends only or private.
 - **R-SOC-05** A change of visibility applies at once to the profile, existing ratings and reviews (R-RAT-25), and built-in collections (R-COL-17). Custom collections keep their own visibility.
 - **R-SOC-06** A private profile keeps its friendships. The User still sees their friends' profiles, and can send and receive friend requests.
-- **R-SOC-07** Friends' averages and the Catalog's friend filters ("rated by friends", "friends' favourites") use only friends whose profile is public or friends only. All scores still count, unnamed, in everyone's averages (R-RAT-24).
+- **R-SOC-07** Friends' averages and the Catalog's friend filters ("rated by friends", "friends' favorites") use only friends whose profile is public or friends only. All scores still count, unnamed, in everyone's averages (R-RAT-24).
 - **R-SOC-08** Each profile has one link, which stays the same when the username changes. Knowing it gives no extra access.
 
 ### Finding people
@@ -121,7 +121,7 @@ Rules: R-SOC-04, 09, 10 · Use case: [UC-SOC-01](use-cases/UC-SOC-01-find-user.m
 ### US-SOC-02: See what someone drinks
 As a visitor, I want to open a person's profile, so that I can see which beers they like.
 
-- **02.1** Given a public profile, when I open it without an account, then I see its bio, country, favourite beers, ratings, reviews, Rated Beers and Wishlist.
+- **02.1** Given a public profile, when I open it without an account, then I see its bio, country, favorite beers, ratings, reviews, Rated Beers and Wishlist.
 - **02.2** Given a friends-only profile of someone who isn't my friend, when I open it, then I see their username and avatar, and that the rest is hidden.
 - **02.3** Given a friend's profile is private, when I open it, then I see the same as a stranger would, and that we are friends.
 - **02.4** Given a private profile with one public custom collection, when I open the profile, then I see that collection.

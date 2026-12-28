@@ -1,0 +1,8 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Hoppd on Android" type="FlutterRunConfigurationType" factoryName="Flutter">
+    <option name="additionalArgs" value="--dart-define-from-file=.env" />
+    <option name="buildFlavor" value="local" />
+    <option name="filePath" value="$PROJECT_DIR$/apps/hoppd/lib/main_android.dart" />
+    <method v="2" />
+  </configuration>
+</component>
