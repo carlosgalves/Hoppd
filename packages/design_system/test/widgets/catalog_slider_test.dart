@@ -9,7 +9,7 @@ void main() {
   setUpAll(loadHoppdFonts);
 
   testWidgets(
-    'The range slider never lets the lower limit pass the upper one, by dragging, keyboard or typing (R-CAT-35)',
+    'R-CAT-35: the range slider never lets the lower limit pass the upper one, by dragging, keyboard or typing',
     (tester) async {
       var from = 0.0;
       var to = 15.0;
