@@ -124,7 +124,7 @@ tool/check.sh
 
 ## Secret scan
 
-`tool/scan_secrets.sh` looks for secrets in the files Git would publish and in the Git history. It needs [Betterleaks](https://github.com/betterleaks/betterleaks) 2.0.3.
+`tool/scan_secrets.sh` looks for secrets in the files Git would publish and in the Git history, except in tests. It needs [Betterleaks](https://github.com/betterleaks/betterleaks) 2.0.3.
 
 On Linux x86-64:
 

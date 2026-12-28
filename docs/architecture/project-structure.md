@@ -221,6 +221,7 @@ Each function has an `index.ts` and an `index.test.ts`. What each one does is in
 
 tool/
 ├── check.sh                        the same checks, on the maintainer's computer
+├── betterleaks.toml                what the secret scan leaves out
 ├── bump_version.dart               the next version, in the apps and both changelogs
 ├── backup.sh                       makes a backup, daily and in a release
 ├── check_imports.dart              layers and public contracts (NFR-32)
