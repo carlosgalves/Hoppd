@@ -1,10 +1,17 @@
 import { assertEquals } from "@std/assert";
-import { readBody, signUp, type SignUpServices } from "./sign_up.ts";
+import {
+  allowAttemptFromResponse,
+  createAccountOutcome,
+  readBody,
+  signUp,
+  type SignUpServices,
+  usernameCheckFromResponse,
+} from "./sign_up.ts";
 
 function fake(overrides: Partial<SignUpServices> = {}): SignUpServices {
   return {
     emailIsTaken: () => Promise.resolve(false),
-    usernameIsFree: () => Promise.resolve(true),
+    usernameIsFree: () => Promise.resolve("free"),
     createAccount: () => Promise.resolve("created"),
     sendVerification: () => Promise.resolve(),
     checkCaptcha: () => Promise.resolve("passed"),
@@ -95,3 +102,49 @@ Deno.test("unknown fields are refused", () => {
   const result = readBody({ ...valid, extra: true });
   assertEquals(result, { status: 400, code: "invalid_request" });
 });
+
+Deno.test("R-ACC-10: a failed hourly limit check refuses the attempt", () => {
+  assertEquals(allowAttemptFromResponse(false, true), false);
+  assertEquals(allowAttemptFromResponse(true, false), false);
+  assertEquals(allowAttemptFromResponse(true, true), true);
+});
+
+Deno.test("R-ACC-05: a failed username check is not treated as taken", () => {
+  assertEquals(usernameCheckFromResponse(false, 500, "busy"), "failed");
+  assertEquals(
+    usernameCheckFromResponse(false, 400, { message: "too_many_attempts" }),
+    "too_many_attempts",
+  );
+  assertEquals(usernameCheckFromResponse(true, 200, true), "free");
+  assertEquals(usernameCheckFromResponse(true, 200, false), "taken");
+});
+
+Deno.test("UC-ACC-01 4b: only a username conflict is username_taken", () => {
+  assertEquals(
+    createAccountOutcome(false, {
+      msg: "duplicate key value violates unique constraint profiles_username_lower_idx",
+    }),
+    "username_taken",
+  );
+  assertEquals(
+    createAccountOutcome(false, {
+      msg: "A user with this email address has already been registered",
+    }),
+    "email_taken",
+  );
+  assertEquals(
+    createAccountOutcome(false, { msg: "Database error creating new user" }),
+    "failed",
+  );
+  assertEquals(createAccountOutcome(true, {}), "created");
+});
+
+Deno.test("R-ACC-05: signing up stops when the username check fails", async () => {
+  const result = await signUp(
+    valid,
+    "1.1.1.1",
+    fake({ usernameIsFree: () => Promise.resolve("failed") }),
+  );
+  assertEquals(result, { status: 500, code: "unexpected" });
+});
+

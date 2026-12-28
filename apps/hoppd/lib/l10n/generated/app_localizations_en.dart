@@ -145,6 +145,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get signUpAdultLabel => 'I am 18 or older';
 
   @override
+  String get signUpAdultNeeded =>
+      'Confirm that you are 18 or older to create an account.';
+
+  @override
   String get signUpSubmitButton => 'Create account';
 
   @override
@@ -183,6 +187,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get signOutOthersStay =>
       'This device is signed out. The others are still signed in.';
+
+  @override
+  String get signOutStillSignedIn => 'You are still signed in.';
 
   @override
   String get privacyPlaceholder => 'The privacy policy will be here.';

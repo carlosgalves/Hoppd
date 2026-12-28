@@ -126,6 +126,9 @@ class RemoteAccountRepository implements AccountRepository {
       } on Exception {
         // Local sign-out is best effort when there is no connection.
       }
+      if (_client.auth.currentSession != null) {
+        return const Failed(Unexpected(reference: ''));
+      }
       return const Ok(null);
     }
   }

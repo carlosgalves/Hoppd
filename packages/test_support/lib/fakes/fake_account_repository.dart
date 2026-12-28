@@ -102,6 +102,9 @@ class FakeAccountRepository implements AccountRepository {
       setSession(null);
       return Failed(nextFailure!);
     }
+    if (nextFailure != null) {
+      return Failed(nextFailure!);
+    }
     setSession(null);
     return const Ok(null);
   }

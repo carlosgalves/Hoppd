@@ -22,6 +22,7 @@ class SignUpBloc extends Bloc<SignUpEvent, SignUpState> {
     on<SignUpAdultToggled>(_onAdult);
     on<SignUpCaptchaPassed>(_onCaptcha);
     on<SignUpCaptchaFailed>(_onCaptchaFailed);
+    on<SignUpCaptchaRetried>(_onCaptchaRetried);
     on<SignUpSubmitted>(_onSubmitted);
   }
 
@@ -92,10 +93,28 @@ class SignUpBloc extends Bloc<SignUpEvent, SignUpState> {
     );
   }
 
+  void _onCaptchaRetried(
+    SignUpCaptchaRetried event,
+    Emitter<SignUpState> emit,
+  ) {
+    emit(
+      state.copyWith(
+        clearTurnstileToken: true,
+        status: SignUpStatus.editing,
+        clearFailure: true,
+        captchaAttempt: state.captchaAttempt + 1,
+      ),
+    );
+  }
+
   Future<void> _onSubmitted(
     SignUpSubmitted event,
     Emitter<SignUpState> emit,
   ) async {
+    if (!state.passwordAllowed(needsCaptcha: needsCaptcha)) {
+      emit(state.copyWith(showErrors: true, status: SignUpStatus.editing));
+      return;
+    }
     emit(state.copyWith(status: SignUpStatus.working, clearFailure: true));
     final result = await _signUp(
       email: state.email,
@@ -115,7 +134,8 @@ class SignUpBloc extends Bloc<SignUpEvent, SignUpState> {
             failure: failure,
             password: failure is NoConnection ? '' : state.password,
             clearTurnstileToken:
-                failure is BreaksRule && failure.code == 'captcha_failed',
+                failure is OutsideServiceFailed ||
+                (failure is BreaksRule && failure.code == 'captcha_failed'),
           ),
         );
     }

@@ -47,6 +47,7 @@
   "signUpUsernameRule": "5 a 20 caracteres: letras, números, _ e .",
   "signUpUsernameFree": "Este nome de utilizador está disponível",
   "signUpAdultLabel": "Tenho 18 anos ou mais",
+  "signUpAdultNeeded": "Confirme que tem 18 anos ou mais para criar uma conta.",
   "signUpSubmitButton": "Criar conta",
   "signUpPrivacyLink": "Veja como o Hoppd usa os seus dados na política de privacidade.",
   "signUpHaveAccount": "Já tem uma conta? Iniciar sessão",
@@ -59,5 +60,6 @@
   "signOutAllDevices": "Terminar sessão em todos os dispositivos",
   "signOutStay": "Manter sessão iniciada",
   "signOutOthersStay": "Este dispositivo terminou a sessão. Os outros continuam com sessão iniciada.",
+  "signOutStillSignedIn": "A sessão continua iniciada.",
   "privacyPlaceholder": "A política de privacidade ficará aqui."
 }

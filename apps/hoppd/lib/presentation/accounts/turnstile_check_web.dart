@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:js_interop';
 import 'dart:ui_web' as ui_web;
 
@@ -30,33 +31,38 @@ class _TurnstileCheckState extends State<TurnstileCheck> {
     super.initState();
     ui_web.platformViewRegistry.registerViewFactory(_viewType, (int _) {
       final host = web.HTMLDivElement();
-      _render(host);
+      unawaited(_renderWhenReady(host));
       return host;
     });
   }
 
-  void _render(web.HTMLDivElement host) {
+  Future<void> _renderWhenReady(web.HTMLDivElement host) async {
     if (widget.siteKey.isEmpty) {
       widget.onFailed();
       return;
     }
-    final turnstile = _turnstile;
-    if (turnstile == null) {
-      widget.onFailed();
-      return;
+    // The script is async, so the first paint may run before Turnstile exists.
+    for (var attempt = 0; attempt < 50; attempt++) {
+      if (!mounted) return;
+      final turnstile = _turnstile;
+      if (turnstile != null) {
+        turnstile.render(
+          host,
+          _TurnstileOptions(
+            sitekey: widget.siteKey,
+            callback: (JSString token) {
+              widget.onPassed(token.toDart);
+            }.toJS,
+            errorCallback: () {
+              widget.onFailed();
+            }.toJS,
+          ),
+        );
+        return;
+      }
+      await Future<void>.delayed(const Duration(milliseconds: 100));
     }
-    turnstile.render(
-      host,
-      _TurnstileOptions(
-        sitekey: widget.siteKey,
-        callback: (JSString token) {
-          widget.onPassed(token.toDart);
-        }.toJS,
-        errorCallback: () {
-          widget.onFailed();
-        }.toJS,
-      ),
-    );
+    if (mounted) widget.onFailed();
   }
 
   @override

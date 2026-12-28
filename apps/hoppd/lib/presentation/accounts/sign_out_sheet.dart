@@ -13,8 +13,15 @@ Future<void> showSignOutSheet(BuildContext context) {
   );
 }
 
-class SignOutSheet extends StatelessWidget {
+class SignOutSheet extends StatefulWidget {
   const new({super.key});
+
+  @override
+  State<SignOutSheet> createState() => _SignOutSheetState();
+}
+
+class _SignOutSheetState extends State<SignOutSheet> {
+  var _stillSignedIn = false;
 
   @override
   Widget build(BuildContext context) {
@@ -32,6 +39,10 @@ class SignOutSheet extends StatelessWidget {
           ),
           SizedBox(height: spacing.space12),
           Text(l10n.signOutMessage, style: HoppdTypography.of(context).body),
+          if (_stillSignedIn) ...[
+            SizedBox(height: spacing.space12),
+            HoppdMessage(text: l10n.signOutStillSignedIn),
+          ],
           SizedBox(height: spacing.space24),
           HoppdMainButton(
             label: l10n.signOutThisDevice,
@@ -60,13 +71,19 @@ class SignOutSheet extends StatelessWidget {
       allDevices: allDevices,
     );
     if (!context.mounted) return;
-    Navigator.of(context).pop();
     if (result is Failed<void> &&
         result.failure is BreaksRule &&
         (result.failure as BreaksRule).code == 'others_still_signed_in') {
+      Navigator.of(context).pop();
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(AppLocalizations.of(context).signOutOthersStay)),
       );
+      return;
     }
+    if (result is Failed<void>) {
+      setState(() => _stillSignedIn = true);
+      return;
+    }
+    Navigator.of(context).pop();
   }
 }

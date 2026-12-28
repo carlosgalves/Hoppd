@@ -16,12 +16,18 @@ export type SignUpFailure = {
 
 export type CaptchaResult = "passed" | "failed" | "unavailable";
 
+export type UsernameCheck = "free" | "taken" | "too_many_attempts" | "failed";
+
+export type CreateAccountResult =
+  | "created"
+  | "email_taken"
+  | "username_taken"
+  | "failed";
+
 export interface SignUpServices {
   emailIsTaken(email: string): Promise<boolean>;
-  usernameIsFree(username: string): Promise<boolean>;
-  createAccount(
-    body: SignUpBody,
-  ): Promise<"created" | "email_taken" | "username_taken">;
+  usernameIsFree(username: string): Promise<UsernameCheck>;
+  createAccount(body: SignUpBody): Promise<CreateAccountResult>;
   sendVerification(email: string): Promise<void>;
   checkCaptcha(token: string): Promise<CaptchaResult>;
   allowAttempt(address: string): Promise<boolean>;
@@ -71,6 +77,54 @@ export function readBody(value: unknown): SignUpBody | SignUpFailure {
   };
 }
 
+export function allowAttemptFromResponse(
+  ok: boolean,
+  allowed: unknown,
+): boolean {
+  return ok && allowed === true;
+}
+
+export function usernameCheckFromResponse(
+  ok: boolean,
+  status: number,
+  body: unknown,
+): UsernameCheck {
+  if (!ok) {
+    const text = typeof body === "string" ? body : JSON.stringify(body ?? "");
+    if (status === 429 || text.includes("too_many_attempts")) {
+      return "too_many_attempts";
+    }
+    return "failed";
+  }
+  if (body === true) return "free";
+  if (body === false) return "taken";
+  return "failed";
+}
+
+export function createAccountOutcome(
+  ok: boolean,
+  error: unknown,
+): CreateAccountResult {
+  if (ok) return "created";
+  const record = error !== null && typeof error === "object"
+    ? error as Record<string, unknown>
+    : {};
+  const text = [
+    record.msg,
+    record.message,
+    record.error,
+    record.error_description,
+    record.error_code,
+  ].map((part) => typeof part === "string" ? part : "").join(" ").toLowerCase();
+  if (text.includes("already") || text.includes("registered")) {
+    return "email_taken";
+  }
+  if (text.includes("username") || text.includes("profiles_username")) {
+    return "username_taken";
+  }
+  return "failed";
+}
+
 export async function signUp(
   body: SignUpBody,
   address: string,
@@ -107,14 +161,25 @@ export async function signUp(
   if (await services.emailIsTaken(body.email)) {
     return { status: 422, code: "email_taken" };
   }
-  if (!(await services.usernameIsFree(body.username))) {
-    return { status: 422, code: "username_taken" };
+  const username = await services.usernameIsFree(body.username);
+  if (username === "too_many_attempts") {
+    return { status: 429, code: "too_many_attempts" };
   }
+  if (username === "failed") return { status: 500, code: "unexpected" };
+  if (username === "taken") return { status: 422, code: "username_taken" };
 
   const created = await services.createAccount(body);
   if (created === "email_taken") return { status: 422, code: "email_taken" };
   if (created === "username_taken") {
     return { status: 422, code: "username_taken" };
+  }
+  if (created === "failed") {
+    if (await services.emailIsTaken(body.email)) {
+      return { status: 422, code: "email_taken" };
+    }
+    const again = await services.usernameIsFree(body.username);
+    if (again === "taken") return { status: 422, code: "username_taken" };
+    return { status: 500, code: "unexpected" };
   }
 
   try {

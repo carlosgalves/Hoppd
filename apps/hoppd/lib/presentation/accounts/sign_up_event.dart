@@ -38,6 +38,12 @@ final class SignUpCaptchaFailed extends SignUpEvent {
   List<Object?> get props => [];
 }
 
+final class SignUpCaptchaRetried extends SignUpEvent {
+  const new();
+  @override
+  List<Object?> get props => [];
+}
+
 final class SignUpCaptchaPassed extends SignUpEvent {
   const new(this.token);
   final String token;

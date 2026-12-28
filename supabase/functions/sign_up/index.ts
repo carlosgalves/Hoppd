@@ -1,4 +1,11 @@
-import { readBody, signUp, type SignUpServices } from "./sign_up.ts";
+import {
+  allowAttemptFromResponse,
+  createAccountOutcome,
+  readBody,
+  signUp,
+  type SignUpServices,
+  usernameCheckFromResponse,
+} from "./sign_up.ts";
 
 const cors = {
   "Access-Control-Allow-Origin": Deno.env.get("WEB_APP_URL") ?? "*",
@@ -33,7 +40,8 @@ function services(): SignUpServices {
         body: JSON.stringify({ p_email: email }),
       });
       if (!response.ok) return false;
-      return await response.json() as boolean;
+      const taken: unknown = await response.json();
+      return taken === true;
     },
     async usernameIsFree(username) {
       const response = await fetch(`${url}/rest/v1/rpc/username_is_free`, {
@@ -41,8 +49,8 @@ function services(): SignUpServices {
         headers: adminHeaders,
         body: JSON.stringify({ p_username: username }),
       });
-      if (!response.ok) return false;
-      return await response.json() as boolean;
+      const body: unknown = await response.json().catch(() => null);
+      return usernameCheckFromResponse(response.ok, response.status, body);
     },
     async createAccount(body) {
       const response = await fetch(`${url}/auth/v1/admin/users`, {
@@ -56,13 +64,10 @@ function services(): SignUpServices {
           user_metadata: { username: body.username, is_adult: body.is_adult },
         }),
       });
-      if (response.ok) return "created";
-      const error = await response.json() as { msg?: string; message?: string };
-      const text = `${error.msg ?? ""} ${error.message ?? ""}`.toLowerCase();
-      if (text.includes("already") || text.includes("registered")) {
-        return "email_taken";
-      }
-      return "username_taken";
+      const error: unknown = response.ok
+        ? {}
+        : await response.json().catch(() => null);
+      return createAccountOutcome(response.ok, error);
     },
     async sendVerification(email) {
       const response = await fetch(`${url}/auth/v1/otp`, {
@@ -89,8 +94,11 @@ function services(): SignUpServices {
           },
         );
         if (!response.ok) return "unavailable";
-        const data = await response.json() as { success?: boolean };
-        return data.success ? "passed" : "failed";
+        const data: unknown = await response.json();
+        return data !== null && typeof data === "object" &&
+            "success" in data && data.success === true
+          ? "passed"
+          : "failed";
       } catch {
         return "unavailable";
       }
@@ -105,8 +113,10 @@ function services(): SignUpServices {
           p_limit: 10,
         }),
       });
-      if (!response.ok) return true;
-      return await response.json() as boolean;
+      const allowed: unknown = response.ok
+        ? await response.json().catch(() => null)
+        : null;
+      return allowAttemptFromResponse(response.ok, allowed);
     },
   };
 }

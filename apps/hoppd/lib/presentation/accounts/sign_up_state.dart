@@ -13,6 +13,8 @@ final class SignUpState extends Equatable {
     this.turnstileToken,
     this.status = SignUpStatus.editing,
     this.failure,
+    this.showErrors = false,
+    this.captchaAttempt = 0,
   });
 
   final String email;
@@ -24,6 +26,8 @@ final class SignUpState extends Equatable {
   final String? turnstileToken;
   final SignUpStatus status;
   final Failure? failure;
+  final bool showErrors;
+  final int captchaAttempt;
 
   bool passwordAllowed({required bool needsCaptcha}) {
     return Password.check(password) is Password &&
@@ -44,6 +48,8 @@ final class SignUpState extends Equatable {
     String? turnstileToken,
     SignUpStatus? status,
     Failure? failure,
+    bool? showErrors,
+    int? captchaAttempt,
     bool clearFailure = false,
     bool clearUsernameFree = false,
     bool clearTurnstileToken = false,
@@ -62,6 +68,8 @@ final class SignUpState extends Equatable {
           : turnstileToken ?? this.turnstileToken,
       status: status ?? this.status,
       failure: clearFailure ? null : failure ?? this.failure,
+      showErrors: showErrors ?? this.showErrors,
+      captchaAttempt: captchaAttempt ?? this.captchaAttempt,
     );
   }
 
@@ -76,5 +84,7 @@ final class SignUpState extends Equatable {
     turnstileToken,
     status,
     failure,
+    showErrors,
+    captchaAttempt,
   ];
 }

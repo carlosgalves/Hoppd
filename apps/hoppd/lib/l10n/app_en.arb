@@ -47,6 +47,7 @@
   "signUpUsernameRule": "5 to 20 characters: letters, numbers, _ and .",
   "signUpUsernameFree": "This username is available",
   "signUpAdultLabel": "I am 18 or older",
+  "signUpAdultNeeded": "Confirm that you are 18 or older to create an account.",
   "signUpSubmitButton": "Create account",
   "signUpPrivacyLink": "See how Hoppd uses your data in the privacy policy.",
   "signUpHaveAccount": "Already have an account? Sign in",
@@ -59,5 +60,6 @@
   "signOutAllDevices": "Sign out of all devices",
   "signOutStay": "Stay signed in",
   "signOutOthersStay": "This device is signed out. The others are still signed in.",
+  "signOutStillSignedIn": "You are still signed in.",
   "privacyPlaceholder": "The privacy policy will be here."
 }

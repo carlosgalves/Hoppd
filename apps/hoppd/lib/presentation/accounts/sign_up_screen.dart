@@ -104,11 +104,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     showPasswordLabel: l10n.commonShowPassword,
                     hidePasswordLabel: l10n.commonHidePassword,
                     note: HoppdNote.hint(l10n.signUpPasswordRule),
-                    errorText:
-                        state.password.isNotEmpty &&
-                            Password.check(state.password) is PasswordNotAllowed
-                        ? l10n.failurePasswordNotAllowed
-                        : null,
+                    errorText: _passwordError(state, l10n),
                     onChanged: (value) =>
                         bloc.add(SignUpPasswordChanged(value)),
                   ),
@@ -130,30 +126,33 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   HoppdCheckbox(
                     label: l10n.signUpAdultLabel,
                     value: state.isAdult,
+                    note: state.showErrors && !state.isAdult
+                        ? HoppdNote.error(l10n.signUpAdultNeeded)
+                        : null,
                     onChanged: (value) =>
                         bloc.add(SignUpAdultToggled(isAdult: value)),
                   ),
                   if (needsCaptcha) ...[
                     SizedBox(height: HoppdSpacing.of(context).formGroupGap),
                     TurnstileCheck(
+                      key: ValueKey(state.captchaAttempt),
                       siteKey: siteKey,
                       onPassed: (token) => bloc.add(SignUpCaptchaPassed(token)),
                       onFailed: () => bloc.add(const SignUpCaptchaFailed()),
                     ),
-                    if (state.failure is BreaksRule &&
-                        (state.failure! as BreaksRule).code == 'captcha_failed')
+                    if (_captchaNeedsRetry(state.failure))
                       HoppdSecondButton(
                         label: l10n.commonTryAgain,
-                        onPressed: () => bloc.add(const SignUpCaptchaFailed()),
+                        onPressed: () => bloc.add(const SignUpCaptchaRetried()),
                       ),
                   ],
                   SizedBox(height: HoppdSpacing.of(context).formSectionGap),
                   HoppdMainButton(
                     label: l10n.signUpSubmitButton,
                     isWorking: state.status == SignUpStatus.working,
-                    onPressed: state.passwordAllowed(needsCaptcha: needsCaptcha)
-                        ? () => bloc.add(const SignUpSubmitted())
-                        : null,
+                    onPressed: state.status == SignUpStatus.working
+                        ? null
+                        : () => bloc.add(const SignUpSubmitted()),
                   ),
                   SizedBox(height: HoppdSpacing.of(context).space16),
                   TextButton(
@@ -185,6 +184,19 @@ HoppdNote? _usernameNote(SignUpState state, AppLocalizations l10n) {
     return HoppdNote.success(l10n.signUpUsernameFree);
   }
   return HoppdNote.hint(l10n.signUpUsernameRule);
+}
+
+String? _passwordError(SignUpState state, AppLocalizations l10n) {
+  final checked = Password.check(state.password);
+  if (checked is! PasswordNotAllowed) return null;
+  if (state.password.isEmpty && !state.showErrors) return null;
+  if (state.password.length < 8) return l10n.signUpPasswordTooShort;
+  return l10n.failurePasswordNotAllowed;
+}
+
+bool _captchaNeedsRetry(Failure? failure) {
+  if (failure is OutsideServiceFailed) return true;
+  return failure is BreaksRule && failure.code == 'captcha_failed';
 }
 
 String _signUpFailure(Failure failure, AppLocalizations l10n) {

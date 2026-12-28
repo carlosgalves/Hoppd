@@ -350,6 +350,12 @@ abstract class AppLocalizations {
   /// **'I am 18 or older'**
   String get signUpAdultLabel;
 
+  /// No description provided for @signUpAdultNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm that you are 18 or older to create an account.'**
+  String get signUpAdultNeeded;
+
   /// No description provided for @signUpSubmitButton.
   ///
   /// In en, this message translates to:
@@ -421,6 +427,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This device is signed out. The others are still signed in.'**
   String get signOutOthersStay;
+
+  /// No description provided for @signOutStillSignedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'You are still signed in.'**
+  String get signOutStillSignedIn;
 
   /// No description provided for @privacyPlaceholder.
   ///
