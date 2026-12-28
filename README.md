@@ -108,6 +108,7 @@ mkdir -p ~/.local/bin
 install -m 755 osv-scanner ~/.local/bin/osv-scanner
 
 curl -sSfL -o shellcheck.tar.xz https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.linux.x86_64.tar.xz
+echo "28827970d4166f58329182a0593f506ea54b40e34f18414ff43392baff9dc754  shellcheck.tar.xz" | sha256sum -c
 tar -xf shellcheck.tar.xz
 install -m 755 shellcheck-v0.12.0/shellcheck ~/.local/bin/shellcheck
 

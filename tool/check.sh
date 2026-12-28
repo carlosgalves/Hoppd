@@ -29,6 +29,10 @@ osv_scanner_version="2.7.1"
 shellcheck_version="0.12.0"
 bloc_tools_version="0.1.0-dev.26"
 
+# The folders with Hoppd's Dart code. The root can also hold clones of other
+# repositories, which Git ignores and these checks must not read or change.
+dart_folders=(apps packages tool)
+
 fail() {
   failed+=("$1")
 }
@@ -105,28 +109,29 @@ fi
 
 if (( fix == 1 )); then
   echo "Formatting and applying fixes"
-  dart format .
-  dart fix --apply
+  dart format "${dart_folders[@]}"
+  for folder in "${dart_folders[@]}"; do
+    dart fix --apply "${folder}"
+  done
 fi
 
 echo "Formatting"
-if ! dart format --set-exit-if-changed --output=none .; then
+if ! dart format --set-exit-if-changed --output=none "${dart_folders[@]}"; then
   warn "Formatting"
 fi
 
 echo "Dart analyzer"
-analyze_output="$(dart analyze --no-fatal-warnings 2>&1 || true)"
+analyze_status=0
+analyze_output="$(dart analyze --no-fatal-warnings "${dart_folders[@]}" 2>&1)" || analyze_status=$?
 echo "${analyze_output}"
-if [[ "${analyze_output}" == *"error -"* ]]; then
-  fail "Dart analyzer errors"
+if (( analyze_status != 0 )); then
+  fail "Dart analyzer"
 elif [[ "${analyze_output}" == *"warning -"* || "${analyze_output}" == *"info -"* ]]; then
   warn "Dart analyzer lints"
 fi
 
 echo "Bloc linter"
-bloc_output="$(bloc lint . 2>&1 || true)"
-echo "${bloc_output}"
-if [[ "${bloc_output}" != *"0 issues found"* ]]; then
+if ! bloc lint "${dart_folders[@]}"; then
   warn "Bloc linter"
 fi
 
@@ -137,9 +142,18 @@ fi
 
 echo "Generated files"
 if grep -R --include=pubspec.yaml -l "build_runner" apps packages >/dev/null 2>&1; then
-  dart run build_runner build --delete-conflicting-outputs
-  if ! git diff --exit-code -- '*.g.dart' '*.freezed.dart'; then
-    fail "Generated files are out of date"
+  if ! dart run build_runner build --delete-conflicting-outputs; then
+    fail "Generating files"
+  else
+    if ! git diff --exit-code -- '*.g.dart' '*.freezed.dart'; then
+      fail "Generated files are out of date"
+    fi
+    # git diff leaves out files that were never added.
+    untracked_generated="$(git ls-files --others --exclude-standard -- '*.g.dart' '*.freezed.dart')"
+    if [[ -n "${untracked_generated}" ]]; then
+      echo "${untracked_generated}"
+      fail "Generated files are not in Git"
+    fi
   fi
 else
   echo "No generated Dart files to check"
@@ -161,13 +175,16 @@ run_dart_tests() {
     fail "Tests in ${name}"
     return
   fi
-  dart run coverage:format_coverage \
+  if ! dart run coverage:format_coverage \
     --packages="${root}/.dart_tool/package_config.json" \
     --report-on="${package_dir}/lib" \
     --lcov \
     --in="${coverage_dir}/${name}-json" \
     --out="${coverage_dir}/${name}.info" \
-    --check-ignore
+    --check-ignore; then
+    fail "Coverage of ${name}"
+    return
+  fi
   if [[ -f "${coverage_dir}/${name}.info" ]]; then
     sed -i "s|^SF:${package_dir}/|SF:${package_dir#"${root}/"}/|" \
       "${coverage_dir}/${name}.info"
@@ -207,14 +224,18 @@ for info in "${coverage_dir}"/*.info; do
     lcov_files+=("${info}")
   fi
 done
-coverage_output="$(dart tool/check_coverage.dart "${lcov_files[@]}" || true)"
+if ! coverage_output="$(dart tool/check_coverage.dart "${lcov_files[@]}")"; then
+  fail "Coverage could not be read"
+fi
 echo "${coverage_output}"
 if [[ "${coverage_output}" == *"warning:"* ]]; then
   warn "Coverage"
 fi
 
 echo "Rule tests"
-rule_output="$(dart tool/check_rule_tests.dart || true)"
+if ! rule_output="$(dart tool/check_rule_tests.dart)"; then
+  fail "Rule tests could not be read"
+fi
 echo "${rule_output}"
 if [[ "${rule_output}" == *"Rules without a test:"* ]]; then
   warn "Rules without a test"
@@ -252,10 +273,13 @@ osv-scanner scan source -L pubspec.lock --format json >"${osv_json}" || osv_stat
 if (( osv_status > 1 )); then
   fail "OSV-Scanner failed"
 else
-  vuln_output="$(dart tool/check_vulnerabilities.dart "${osv_json}" || true)"
+  vuln_status=0
+  vuln_output="$(dart tool/check_vulnerabilities.dart "${osv_json}" 2>&1)" || vuln_status=$?
   echo "${vuln_output}"
-  if [[ "${vuln_output}" == *"high or critical, and a fix exists"* ]]; then
+  if (( vuln_status == 1 )); then
     fail "Critical or high vulnerabilities with a fix"
+  elif (( vuln_status != 0 )); then
+    fail "Vulnerabilities could not be read"
   fi
   if [[ "${vuln_output}" == *"warning:"* ]]; then
     warn "Other vulnerabilities"

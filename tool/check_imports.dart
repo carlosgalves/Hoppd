@@ -63,7 +63,8 @@ void main(List<String> args) {
 
 String? _reasonIfForbidden(String fromPath, String importUri) {
   if (_importsDataLocal(importUri, fromPath) &&
-      fromPath != _androidDependencies) {
+      fromPath != _androidDependencies &&
+      !fromPath.startsWith('packages/data/local/')) {
     return 'Only dependencies_android.dart may import data_local';
   }
 
@@ -135,13 +136,17 @@ bool _isBloc(String path) =>
     path.endsWith('_bloc.dart') || path.endsWith('_cubit.dart');
 
 bool _isFlutter(String importUri) =>
-    importUri.startsWith('package:flutter/') || importUri == 'dart:ui';
+    RegExp('^package:flutter(_[^/]+)?/').hasMatch(importUri) ||
+    importUri == 'dart:ui';
 
-bool _isSupabase(String importUri) =>
-    importUri.startsWith('package:supabase/') ||
-    importUri.startsWith('package:supabase_flutter/');
+/// Matches Supabase's own packages and the clients they are made of.
+bool _isSupabase(String importUri) => RegExp(
+  '^package:(supabase(_[^/]+)?|postgrest|gotrue|realtime_client|'
+  'storage_client|functions_client)/',
+).hasMatch(importUri);
 
-bool _isDrift(String importUri) => importUri.startsWith('package:drift/');
+bool _isDrift(String importUri) =>
+    RegExp('^package:drift(_[^/]+)?/').hasMatch(importUri);
 
 bool _isJson(String importUri) =>
     importUri == 'dart:convert' ||
@@ -193,7 +198,8 @@ String? _otherCapabilitySrc(String fromPath, String importUri) {
   if (targetCapability == null || targetCapability == fromCapability) {
     return null;
   }
-  if (target.contains('/lib/src/')) {
+  // Presentation has no public contract: its files belong to one capability.
+  if (target.contains('/lib/src/') || target.contains('/lib/presentation/')) {
     return "A capability uses another only through that capability's "
         'public contract';
   }
@@ -205,6 +211,11 @@ String? _capabilityOf(String path) {
       .firstMatch(path);
   if (domain != null && _capabilities.contains(domain.group(1))) {
     return domain.group(1);
+  }
+  final data = RegExp('^packages/data/(?:local|remote)/lib/src/([^/]+)/')
+      .firstMatch(path);
+  if (data != null && _capabilities.contains(data.group(1))) {
+    return data.group(1);
   }
   final presentation = RegExp('/presentation/([^/]+)/').firstMatch(path);
   if (presentation != null && _capabilities.contains(presentation.group(1))) {
@@ -303,28 +314,33 @@ String _normalize(String path) {
   return parts.join('/');
 }
 
+/// Only Hoppd's folders: the root can also hold clones of other repositories.
 Iterable<File> _dartFiles(Directory root) {
-  if (!root.existsSync()) {
-    return const [];
-  }
-  return root.listSync(recursive: true).whereType<File>().where((file) {
-    final path = file.path;
-    return path.endsWith('.dart') &&
-        !path.contains('/.dart_tool/') &&
-        !path.contains('/build/');
-  });
+  return ['apps', 'packages', 'tool']
+      .map((folder) => Directory('${root.path}/$folder'))
+      .where((folder) => folder.existsSync())
+      .expand((folder) => folder.listSync(recursive: true))
+      .whereType<File>()
+      .where((file) {
+        final path = file.path;
+        return path.endsWith('.dart') &&
+            !path.contains('/.dart_tool/') &&
+            !path.contains('/build/');
+      });
 }
 
 Iterable<String> _importsOf(File file) {
-  final imports = <String>[];
-  final pattern = RegExp(
-    r'''^\s*(?:import|export)\s+['"]([^'"]+)['"]''',
+  final directive = RegExp(
+    r'''^\s*(?:import|export)\s*(['"][^;]*);''',
     multiLine: true,
   );
-  for (final match in pattern.allMatches(file.readAsStringSync())) {
-    imports.add(match.group(1)!);
-  }
-  return imports;
+  // The first URI, and the one after each `if (...)` of a conditional import.
+  final uri = RegExp(r'''(?:^|\))\s*['"]([^'"]+)['"]''');
+  return [
+    for (final match in directive.allMatches(file.readAsStringSync()))
+      for (final uriMatch in uri.allMatches(match.group(1)!))
+        uriMatch.group(1)!,
+  ];
 }
 
 String _relativePath(Directory root, File file) {

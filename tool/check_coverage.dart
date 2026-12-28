@@ -28,9 +28,13 @@ class CoverageReport {
 }
 
 /// Reads lcov files and, if [changedLines] is given, new-code coverage.
+///
+/// Files in [sourceFiles] that no lcov file lists get a warning: no test loads
+/// them, so the percentages leave them out.
 CoverageReport readCoverage(
   List<File> lcovFiles, {
   Map<String, Set<int>> changedLines = const {},
+  Iterable<String> sourceFiles = const [],
 }) {
   final hits = <String, Map<int, int>>{};
   for (final file in lcovFiles) {
@@ -52,6 +56,13 @@ CoverageReport readCoverage(
     _warn(warnings, 'New Domain coverage', newDomain.percent, 90);
     _warn(warnings, 'New other coverage', newOther.percent, 80);
   }
+  for (final path in sourceFiles) {
+    final isCounted =
+        (_isDomain(path) || _isOther(path)) && !_isEntryPoint(path);
+    if (isCounted && !_isGenerated(path) && _hitsOf(hits, path) == null) {
+      warnings.add('$path is left out of the coverage: no test loads it');
+    }
+  }
 
   return CoverageReport(
     domainPercent: domain.percent,
@@ -68,7 +79,11 @@ void main(List<String> args) {
       if (!path.startsWith('--')) File(path),
   ];
   final changed = _changedLinesFromGit();
-  final report = readCoverage(files, changedLines: changed);
+  final report = readCoverage(
+    files,
+    changedLines: changed,
+    sourceFiles: _sourceFilesFromGit(),
+  );
   stdout
     ..writeln(
       'Domain coverage: ${_format(report.domainPercent)} '
@@ -154,10 +169,18 @@ void _readLcov(File file, Map<String, Map<int, int>> hits) {
     if (!include(path) || _isGenerated(path)) {
       continue;
     }
-    final fileHits = hits[path] ?? _hitsEndingWith(hits, path);
+    final fileHits = _hitsOf(hits, path);
+    if (fileHits == null) {
+      continue;
+    }
     for (final line in entry.value) {
+      final count = fileHits[line];
+      // Not listed: a comment, an import or another line that can't run.
+      if (count == null) {
+        continue;
+      }
       total += 1;
-      if ((fileHits[line] ?? 0) > 0) {
+      if (count > 0) {
         hit += 1;
       }
     }
@@ -169,13 +192,17 @@ void _readLcov(File file, Map<String, Map<int, int>> hits) {
   );
 }
 
-Map<int, int> _hitsEndingWith(Map<String, Map<int, int>> hits, String path) {
+Map<int, int>? _hitsOf(Map<String, Map<int, int>> hits, String path) {
+  final exact = hits[path];
+  if (exact != null) {
+    return exact;
+  }
   for (final entry in hits.entries) {
     if (entry.key.endsWith(path) || path.endsWith(entry.key)) {
       return entry.value;
     }
   }
-  return const {};
+  return null;
 }
 
 bool _isDomain(String path) => path.contains('packages/domain/lib/');
@@ -189,6 +216,10 @@ bool _isOther(String path) {
       path.contains('apps/hoppd/lib/') ||
       path.contains('apps/backoffice/lib/');
 }
+
+/// An app's `main` file. It only starts the app, so no test loads it.
+bool _isEntryPoint(String path) =>
+    RegExp(r'^apps/[^/]+/lib/main(_[^/]+)?\.dart$').hasMatch(path);
 
 bool _isGenerated(String path) {
   return path.endsWith('.g.dart') ||
@@ -245,6 +276,40 @@ Map<String, Set<int>> _changedLinesFromGit() {
     }
   }
   return changed;
+}
+
+/// The Dart files with code that can run. A file with only exports, constants
+/// or declarations never appears in lcov, even when a test loads it.
+List<String> _sourceFilesFromGit() {
+  final result = Process.runSync('git', [
+    'ls-files',
+    '--cached',
+    '--others',
+    '--exclude-standard',
+    '--',
+    '*.dart',
+  ]);
+  if (result.exitCode != 0) {
+    throw ProcessException(
+      'git',
+      const ['ls-files'],
+      result.stderr as String,
+      result.exitCode,
+    );
+  }
+  return [
+    for (final path in (result.stdout as String).split('\n'))
+      if (path.isNotEmpty && File(path).existsSync() && _canRun(File(path)))
+        path,
+  ];
+}
+
+bool _canRun(File file) {
+  final code = file.readAsStringSync().replaceAll(
+    RegExp(r'^\s*//.*$', multiLine: true),
+    '',
+  );
+  return RegExp(r'=>|\)\s*(?:async\*?|sync\*)?\s*\{').hasMatch(code);
 }
 
 String? _mergeBase() {

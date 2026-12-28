@@ -178,6 +178,78 @@ void main() {
 
     expect(_uris(root), contains('package:domain/src/catalog/beer.dart'));
   });
+
+  test('NFR-32: data_local may import its own files', () {
+    _write(
+      root,
+      'packages/data/local/lib/data_local.dart',
+      "export 'src/database.dart';\n",
+    );
+    _write(
+      root,
+      'packages/data/local/test/data_local_test.dart',
+      "import 'package:data_local/data_local.dart';\n",
+    );
+
+    expect(findForbiddenImports(root), isEmpty);
+  });
+
+  test('NFR-32: a conditional import of data_local is forbidden', () {
+    _write(
+      root,
+      'apps/hoppd/lib/app/dependencies.dart',
+      "import 'dependencies_stub.dart'\n"
+          "    if (dart.library.io) 'package:data_local/data_local.dart';\n",
+    );
+
+    expect(_uris(root), ['package:data_local/data_local.dart']);
+  });
+
+  test("NFR-32: a screen may not import another capability's screen", () {
+    _write(
+      root,
+      'apps/hoppd/lib/presentation/ratings/rate_beer_screen.dart',
+      "import '../catalog/find_screen.dart';\n",
+    );
+
+    expect(_uris(root), contains('../catalog/find_screen.dart'));
+  });
+
+  test("NFR-32: an adapter may not import another capability's adapter", () {
+    _write(
+      root,
+      'packages/data/remote/lib/src/ratings/remote_rating_repository.dart',
+      "import '../catalog/beer_dto.dart';\n",
+    );
+
+    expect(_uris(root), contains('../catalog/beer_dto.dart'));
+  });
+
+  for (final uri in [
+    'package:flutter_bloc/flutter_bloc.dart',
+    'package:postgrest/postgrest.dart',
+    'package:drift_flutter/drift_flutter.dart',
+  ]) {
+    test('NFR-32: domain importing $uri is forbidden', () {
+      _write(
+        root,
+        'packages/domain/lib/src/catalog/beer.dart',
+        "import '$uri';\n",
+      );
+
+      expect(_uris(root), contains(uri));
+    });
+  }
+
+  test("NFR-32: folders that aren't Hoppd's are left out", () {
+    _write(
+      root,
+      'RE-Skills/lib/a.dart',
+      "import 'package:other/src/b.dart';\n",
+    );
+
+    expect(findForbiddenImports(root), isEmpty);
+  });
 }
 
 List<String> _uris(Directory root) {
