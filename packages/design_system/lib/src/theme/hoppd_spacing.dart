@@ -39,6 +39,11 @@ class HoppdSpacing extends ThemeExtension<HoppdSpacing> {
   double get addButtonRise => 20;
   double get addMenuWidth => 256;
   double get addMenuRowHeight => 52;
+  double get flag => 20;
+  double get breweryLogo => 96;
+  double get smallCardWidth => 160;
+  double get breweryCardImage => 80;
+  double get smallButtonHeight => 40;
 
   /// A ring 4 away from a control with corners of 12 has corners of 16.
   double focusRingCorner(double controlCorner) => controlCorner + focusRingGap;
