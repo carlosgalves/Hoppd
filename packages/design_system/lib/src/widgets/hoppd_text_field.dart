@@ -19,6 +19,7 @@ class HoppdTextField extends StatefulWidget {
     this.keyboardType,
     this.textInputAction,
     this.autofillHints,
+    this.leading,
     this.trailing,
     this.enabled = true,
     super.key,
@@ -35,6 +36,7 @@ class HoppdTextField extends StatefulWidget {
   final TextInputType? keyboardType;
   final TextInputAction? textInputAction;
   final Iterable<String>? autofillHints;
+  final Widget? leading;
   final Widget? trailing;
   final bool enabled;
 
@@ -96,6 +98,11 @@ class _HoppdTextFieldState extends State<HoppdTextField> {
             ),
             child: Row(
               children: [
+                if (widget.leading != null)
+                  Padding(
+                    padding: EdgeInsets.only(left: spacing.space12),
+                    child: widget.leading,
+                  ),
                 Expanded(
                   child: TextField(
                     controller: widget.controller,
@@ -122,7 +129,13 @@ class _HoppdTextFieldState extends State<HoppdTextField> {
                     ),
                   ),
                 ),
-                if (widget.trailing != null) widget.trailing!,
+                if (widget.trailing != null)
+                  Padding(
+                    padding: EdgeInsets.only(
+                      right: HoppdSpacing.of(context).space4,
+                    ),
+                    child: widget.trailing,
+                  ),
               ],
             ),
           ),

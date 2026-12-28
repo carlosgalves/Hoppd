@@ -1,0 +1,63 @@
+import 'package:design_system/design_system.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../theme/theme_helper.dart';
+
+void main() {
+  setUpAll(loadHoppdFonts);
+
+  testWidgets(
+    'The search field shows a cross once something is typed. Pressing it empties the field and keeps the focus there.',
+    (tester) async {
+      final controller = TextEditingController();
+      final focus = FocusNode();
+      addTearDown(controller.dispose);
+      addTearDown(focus.dispose);
+
+      await tester.pumpWidget(
+        hoppdApp(
+          child: HoppdSearchField(
+            label: 'Search',
+            clearLabel: 'Clear search',
+            controller: controller,
+            focusNode: focus,
+          ),
+        ),
+      );
+
+      expect(find.byIcon(Icons.close), findsNothing);
+
+      await tester.enterText(find.byType(TextField), 'bock');
+      await tester.pump();
+      expect(find.byIcon(Icons.close), findsOneWidget);
+
+      await tester.tap(find.byIcon(Icons.close));
+      await tester.pump();
+      expect(controller.text, isEmpty);
+      expect(focus.hasFocus, isTrue);
+      expect(find.byIcon(Icons.close), findsNothing);
+    },
+  );
+
+  testWidgets('The choice field shows its value and reacts to a tap', (
+    tester,
+  ) async {
+    var opened = 0;
+    await tester.pumpWidget(
+      hoppdApp(
+        child: HoppdChoiceField(
+          label: 'Country',
+          value: 'Portugal',
+          countryCode: 'pt',
+          onPressed: () => opened++,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Portugal'), findsOneWidget);
+    await tester.tap(find.text('Portugal'));
+    expect(opened, 1);
+  });
+}
