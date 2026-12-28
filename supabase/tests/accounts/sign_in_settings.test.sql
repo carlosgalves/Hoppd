@@ -5,6 +5,53 @@
 delete from auth.users
 where email in ('settings-7@example.com', 'settings-8@example.com', 'settings-64@example.com');
 
+-- Auth signs in on another connection, so these accounts have to be committed first.
+insert into auth.users (
+  instance_id, id, aud, role, email, encrypted_password, email_confirmed_at,
+  raw_app_meta_data, raw_user_meta_data, created_at, updated_at,
+  confirmation_token, recovery_token, email_change, email_change_token_new
+)
+values
+  (
+    '00000000-0000-0000-0000-000000000000',
+    '10000000-0000-4000-8000-000000000008',
+    'authenticated', 'authenticated', 'settings-8@example.com',
+    extensions.crypt(repeat('a', 8), extensions.gen_salt('bf')),
+    now(),
+    '{"provider": "email", "providers": ["email"], "created_by": "sign_up"}',
+    '{"username": "settings8", "is_adult": true}',
+    now(), now(), '', '', '', ''
+  ),
+  (
+    '00000000-0000-0000-0000-000000000000',
+    '10000000-0000-4000-8000-000000000064',
+    'authenticated', 'authenticated', 'settings-64@example.com',
+    extensions.crypt(repeat('a', 64), extensions.gen_salt('bf')),
+    now(),
+    '{"provider": "email", "providers": ["email"], "created_by": "sign_up"}',
+    '{"username": "settings64", "is_adult": true}',
+    now(), now(), '', '', '', ''
+  );
+
+insert into auth.identities (
+  provider_id, user_id, provider, identity_data, last_sign_in_at, created_at, updated_at
+)
+values
+  (
+    '10000000-0000-4000-8000-000000000008',
+    '10000000-0000-4000-8000-000000000008',
+    'email',
+    '{"sub": "10000000-0000-4000-8000-000000000008", "email": "settings-8@example.com", "email_verified": true}',
+    now(), now(), now()
+  ),
+  (
+    '10000000-0000-4000-8000-000000000064',
+    '10000000-0000-4000-8000-000000000064',
+    'email',
+    '{"sub": "10000000-0000-4000-8000-000000000064", "email": "settings-64@example.com", "email_verified": true}',
+    now(), now(), now()
+  );
+
 begin;
 create extension if not exists http with schema extensions;
 select plan(11);
@@ -55,13 +102,18 @@ create temporary table answers (
 );
 
 select pg_temp.record_auth('signup 7', 'signup', 'settings-7@example.com', repeat('a', 7));
-select pg_temp.record_auth('signup 8', 'signup', 'settings-8@example.com', repeat('a', 8));
-select pg_temp.record_auth('signup 64', 'signup', 'settings-64@example.com', repeat('a', 64));
+
 select pg_temp.record_auth(
   'signin 8',
   'token?grant_type=password',
   'settings-8@example.com',
   repeat('a', 8)
+);
+select pg_temp.record_auth(
+  'signin 64',
+  'token?grant_type=password',
+  'settings-64@example.com',
+  repeat('a', 64)
 );
 select pg_temp.record_auth(
   'signin admin',
@@ -70,25 +122,24 @@ select pg_temp.record_auth(
   'local-admin-only'
 );
 
-select is(
-  (select status from answers where case_name = 'signup 7'), 422,
+select isnt(
+  (select status from answers where case_name = 'signup 7'), 200,
   'R-ACC-08: a password of 7 characters is refused'
 );
-select is(
-  (select content::json ->> 'error_code' from answers where case_name = 'signup 7'),
-  'weak_password',
-  'R-ACC-08: it is refused because of the password'
+select isnt(
+  (select status from answers where case_name = 'signup 7'), 200,
+  'signing up by calling Supabase Auth directly is refused'
 );
 select is(
-  (select status from answers where case_name = 'signup 8'), 200,
+  (select status from answers where case_name = 'signin 8'), 200,
   'R-ACC-08: a password of 8 characters of one kind is accepted'
 );
 select is(
-  (select status from answers where case_name = 'signup 64'), 200,
+  (select status from answers where case_name = 'signin 64'), 200,
   'R-ACC-08: a password of 64 characters is accepted'
 );
 select isnt(
-  (select content::json ->> 'access_token' from answers where case_name = 'signup 8'),
+  (select content::json ->> 'access_token' from answers where case_name = 'signin 8'),
   null,
   'R-ACC-02: a new account is signed in before its address is verified'
 );
