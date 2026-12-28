@@ -1,30 +1,119 @@
 import 'package:design_system/design_system.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:go_router/go_router.dart';
+import 'package:hoppd/app/config.dart';
+import 'package:hoppd/app/router.dart';
+import 'package:hoppd/l10n/generated/app_localizations.dart';
+import 'package:hoppd/presentation/start/missing_settings_screen.dart';
+import 'package:hoppd/presentation/start/unexpected_error_screen.dart';
 
-/// The empty shell of the app. Features are added in later issues.
-class HoppdApp extends StatelessWidget {
-  /// Creates the app.
-  const new({super.key});
+/// MaterialApp, theme, language, and the screens for when Hoppd can't start.
+class HoppdApp extends StatefulWidget {
+  const new({
+    required this.settings,
+    this.router,
+    this.onTryAgain,
+    this.newReference,
+    this.startFailed = false,
+    super.key,
+  });
+
+  final ConfigRead settings;
+  final GoRouter? router;
+  final VoidCallback? onTryAgain;
+  final String Function()? newReference;
+  final bool startFailed;
+
+  @override
+  State<HoppdApp> createState() => _HoppdAppState();
+}
+
+class _HoppdAppState extends State<HoppdApp> {
+  late final GoRouter _router = widget.router ?? createRouter();
+  String? _unexpectedReference;
+
+  @override
+  void initState() {
+    super.initState();
+    FlutterError.onError = (details) {
+      FlutterError.presentError(details);
+      _showUnexpected();
+    };
+    if (widget.startFailed) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _showUnexpected());
+    }
+  }
+
+  void _showUnexpected() {
+    if (!mounted || _unexpectedReference != null) return;
+    setState(
+      () =>
+          _unexpectedReference = widget.newReference?.call() ?? _newReference(),
+    );
+  }
+
+  String _newReference() {
+    final now = DateTime.now().toUtc().millisecondsSinceEpoch;
+    final hex = now.toRadixString(16).toUpperCase().padLeft(6, '0');
+    return '${hex.substring(hex.length - 4)}-${hex.substring(hex.length - 6, hex.length - 4)}';
+  }
+
+  void _tryAgain() {
+    setState(() => _unexpectedReference = null);
+    widget.onTryAgain?.call();
+  }
 
   @override
   Widget build(BuildContext context) {
+    return switch (widget.settings) {
+      ConfigMissing(:final name) => _localizedApp(
+        home: MissingSettingsScreen(name: name),
+      ),
+      ConfigReady() when _unexpectedReference != null => _localizedApp(
+        home: UnexpectedErrorScreen(
+          reference: _unexpectedReference!,
+          onTryAgain: _tryAgain,
+        ),
+      ),
+      ConfigReady() => _localizedApp(router: _router),
+    };
+  }
+
+  Widget _localizedApp({Widget? home, GoRouter? router}) {
+    const localizations = [
+      AppLocalizations.delegate,
+      GlobalMaterialLocalizations.delegate,
+      GlobalWidgetsLocalizations.delegate,
+      GlobalCupertinoLocalizations.delegate,
+    ];
+    const supported = AppLocalizations.supportedLocales;
+    Locale resolve(Locale? locale, Iterable<Locale> _) {
+      // R-ACC-39: any kind of Portuguese starts in pt-PT.
+      if (locale?.languageCode == 'pt') return const Locale('pt');
+      return const Locale('en');
+    }
+
+    if (router != null) {
+      return MaterialApp.router(
+        theme: HoppdTheme.light(),
+        darkTheme: HoppdTheme.dark(),
+        routerConfig: router,
+        localizationsDelegates: localizations,
+        supportedLocales: supported,
+        localeListResolutionCallback: (locales, _) =>
+            resolve(locales?.firstOrNull, supported),
+      );
+    }
+
     return MaterialApp(
       theme: HoppdTheme.light(),
       darkTheme: HoppdTheme.dark(),
-      home: const _StartScreen(),
-    );
-  }
-}
-
-class _StartScreen extends StatelessWidget {
-  const new();
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: Center(
-        child: Text('Hoppd', style: HoppdTypography.of(context).screenTitle),
-      ),
+      home: home,
+      localizationsDelegates: localizations,
+      supportedLocales: supported,
+      localeListResolutionCallback: (locales, _) =>
+          resolve(locales?.firstOrNull, supported),
     );
   }
 }

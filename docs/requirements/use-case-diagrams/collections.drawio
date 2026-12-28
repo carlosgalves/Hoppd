@@ -31,7 +31,7 @@
         <mxCell id="COL08" value="&lt;b&gt;UC-COL-08&lt;/b&gt;&lt;br&gt;Remove a beer from a collection" style="ellipse;html=1;whiteSpace=wrap;fontSize=12;spacingLeft=10;spacingRight=10;fillColor=#FFFFFF;strokeColor=#000000;" parent="package-2" vertex="1">
           <mxGeometry x="30" y="114" width="230" height="64" as="geometry" />
         </mxCell>
-        <mxCell id="COL16" value="&lt;b&gt;UC-COL-16&lt;/b&gt;&lt;br&gt;Choose my favourites" style="ellipse;html=1;whiteSpace=wrap;fontSize=12;spacingLeft=10;spacingRight=10;fillColor=#FFFFFF;strokeColor=#000000;" parent="package-2" vertex="1">
+        <mxCell id="COL16" value="&lt;b&gt;UC-COL-16&lt;/b&gt;&lt;br&gt;Choose my favorites" style="ellipse;html=1;whiteSpace=wrap;fontSize=12;spacingLeft=10;spacingRight=10;fillColor=#FFFFFF;strokeColor=#000000;" parent="package-2" vertex="1">
           <mxGeometry x="30" y="192" width="230" height="64" as="geometry" />
         </mxCell>
         <mxCell id="package-3" value="&lt;b&gt;Collection&lt;/b&gt;" style="rounded=0;html=1;container=1;collapsible=0;verticalAlign=top;spacingTop=6;fontSize=12;fillColor=#FFFFFF;strokeColor=#000000;" parent="system-1" vertex="1">

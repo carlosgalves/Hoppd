@@ -19,7 +19,7 @@ Terms settled in design decisions. Use these words exactly; the "avoid" column l
 | **Property tag** | A trait that cuts across styles, such as barrel-aged. Different from a **review tag**, which describes someone's impression. | Label |
 | **Rating** | A User's aroma, taste and aftertaste scores for a beer, and the overall score calculated from them, with a tasting date and an optional vessel. A User can have many per beer; their rating for the beer is the average of them. | Vote, check-in |
 | **Review** | Optional text attached to a Rating, which can come with tags. | Comment |
-| **Collection** | A list of beers belonging to a User. Rated Beers, Wishlist and Favourites are built in; Users create custom ones, which can have members. | List, folder |
+| **Collection** | A list of beers belonging to a User. Rated Beers, Wishlist and Favorites are built in; Users create custom ones, which can have members. | List, folder |
 | **Friend** | Another User with whom a User has agreed to be connected, by an accepted friend request or a confirmed invite link. Always mutual. | Follower, contact |
 | **Invite link** | A User's personal link, also shown as a QR code, that makes whoever confirms it their friend. Different from an invitation to a collection or Shelf. | Referral |
 | **Home** | The first screen: the highlights, then all beers with filters. Search is not part of it: it is a screen of its own. | Main screen, beer list |

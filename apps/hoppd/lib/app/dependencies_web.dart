@@ -1,0 +1,27 @@
+import 'package:data_remote/data_remote.dart';
+import 'package:hoppd/app/config.dart';
+import 'package:hoppd/app/dependencies.dart';
+
+/// Creates the web app's dependencies. Does not import `data_local`.
+Future<Dependencies> createDependencies(Config config) async {
+  await startRemote(
+    url: config.supabaseUrl,
+    publishableKey: config.supabasePublishableKey,
+  );
+  return Dependencies(
+    apiClient: ApiClient(
+      transport: const _UnimplementedTransport(),
+      wait: Future<void>.delayed,
+      newReference: () => '0000-00',
+    ),
+  );
+}
+
+class _UnimplementedTransport implements ApiTransport {
+  const new();
+
+  @override
+  Future<ApiResponse> send(ApiRequest request) {
+    throw UnimplementedError('No feature calls the API client yet');
+  }
+}

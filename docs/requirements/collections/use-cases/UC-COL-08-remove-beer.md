@@ -29,7 +29,7 @@
 **2b. The User may no longer remove it, or the collection was deleted**
 1. Hoppd removes nothing and says so.
 
-**3c. The undo is no longer possible, because the collection was deleted, Favourites is full again or the User left the collection**
+**3c. The undo is no longer possible, because the collection was deleted, Favorites is full again or the User left the collection**
 1. Hoppd says the beer couldn't be put back, and why.
 
 ## Postconditions

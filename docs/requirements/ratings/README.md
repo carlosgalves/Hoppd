@@ -7,7 +7,7 @@ How Users score and review the beers they drink, how averages are calculated, an
 **Covered elsewhere:**
 - What an Admin does in the Backoffice with suggested tags and reported reviews: [backoffice spec](../backoffice/README.md). The rules those actions must follow are here.
 - Finding, filtering and sorting beers by score: [Catalog spec](../catalog/README.md), R-CAT-35 to R-CAT-37.
-- Rated Beers, Wishlist and Favourites: [collections spec](../collections/README.md).
+- Rated Beers, Wishlist and Favorites: [collections spec](../collections/README.md).
 - Visibility levels and friendships: [social spec](../social/README.md).
 - Recording drinks: [shelves spec](../shelves/README.md).
 - Ratings from the existing app: [migration spec](../../../.scratch/migration/spec.md).
@@ -61,7 +61,7 @@ Not included: photos, venue, price, check-ins and comments.
 
 ### Effects on collections and Shelves
 - **R-RAT-16** Adding a rating puts the beer in Rated Beers and takes it off the Wishlist. Hoppd offers to undo the Wishlist removal, which leaves the rating in place. Editing a rating doesn't affect the Wishlist.
-- **R-RAT-17** When a User deletes their last rating of a beer, the beer leaves their Rated Beers and Favourites.
+- **R-RAT-17** When a User deletes their last rating of a beer, the beer leaves their Rated Beers and Favorites.
 - **R-RAT-18** After a User adds a rating of a beer that is on a Shelf where they may record drinks, Hoppd offers to record it as drunk there. It doesn't if they came from recording that drink.
 - **R-RAT-19** After a User records that they drank a beer they haven't rated, Hoppd offers to rate it, if they may (R-RAT-14).
 
@@ -207,8 +207,8 @@ Rules: R-RAT-20, 21, 23, 28 · Use case: [UC-RAT-02](use-cases/UC-RAT-02-write-r
 As a User, I want to change or delete my ratings, so that my history stays right.
 
 - **04.1** Given I change a rating's scores, when I save, then its overall score and the beer's averages change to match.
-- **04.2** Given a beer is in my Favourites and I have one rating of it, when I choose to delete the rating, then I'm told the beer will leave Rated Beers and Favourites; and when I confirm, it does.
-- **04.3** Given I have two ratings of a beer, when I delete one, then the beer stays in Rated Beers and Favourites.
+- **04.2** Given a beer is in my Favorites and I have one rating of it, when I choose to delete the rating, then I'm told the beer will leave Rated Beers and Favorites; and when I confirm, it does.
+- **04.3** Given I have two ratings of a beer, when I delete one, then the beer stays in Rated Beers and Favorites.
 - **04.4** Given a rating isn't mine, when I look at it, then I have no option to edit or delete it.
 
 Rules: R-RAT-12, 13, 17 · Use cases: [UC-RAT-03](use-cases/UC-RAT-03-edit-rating.md), [UC-RAT-04](use-cases/UC-RAT-04-delete-rating.md)

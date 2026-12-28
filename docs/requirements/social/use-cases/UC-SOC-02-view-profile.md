@@ -8,7 +8,7 @@
 ## Main flow
 1. Hoppd checks what the visitor may see.
 2. Hoppd shows the username, avatar, bio and country.
-3. Hoppd shows each of the person's favourite beers, their ratings and reviews, newest added first, and the collections the visitor may see.
+3. Hoppd shows each of the person's favorite beers, their ratings and reviews, newest added first, and the collections the visitor may see.
 4. The visitor opens a beer or a collection.
 5. Hoppd opens it ([UC-CAT-03](../../catalog/use-cases/UC-CAT-03-view-beer.md) or [UC-COL-01](../../collections/use-cases/UC-COL-01-view-collection.md)).
 
@@ -18,7 +18,7 @@
 1. Hoppd shows only the username, the avatar and the custom collections the visitor may see. It says that the rest is hidden, but not whether the profile is friends only or private.
 
 **2b. It is the User's own profile**
-1. Hoppd shows it in full, with its current visibility, and offers to change that ([UC-SOC-03](UC-SOC-03-change-visibility.md)) edit the profile ([accounts spec](../../accounts/README.md)) or choose favourites ([UC-COL-16](../../collections/use-cases/UC-COL-16-choose-favourites.md)).
+1. Hoppd shows it in full, with its current visibility, and offers to change that ([UC-SOC-03](UC-SOC-03-change-visibility.md)) edit the profile ([accounts spec](../../accounts/README.md)) or choose favorites ([UC-COL-16](../../collections/use-cases/UC-COL-16-choose-favourites.md)).
 
 **2c. The visitor is signed in, and it is someone else's profile**
 1. Hoppd shows how the two are connected and offers what applies:
@@ -30,7 +30,7 @@
 **3a. The person has no ratings yet**
 1. Hoppd says so.
 
-**3b. The person has no favourites**
+**3b. The person has no favorites**
 1. Hoppd leaves that part out. On the User's own profile, it offers to choose some.
 
 ## Exception flows
