@@ -26,6 +26,16 @@ void main() {
     expect(report.warnings, hasLength(1));
   });
 
+  test('NFR-04: a fix for another package only warns', () {
+    for (final report in [
+      _report(score: '9.8', fixedEcosystem: 'npm'),
+      _report(score: '9.8', fixedName: 'bar'),
+    ]) {
+      expect(report.blocking, isEmpty);
+      expect(report.warnings, hasLength(1));
+    }
+  });
+
   test('NFR-04: a high score blocks if a fix exists', () {
     expect(_report(score: '9.8').blocking, hasLength(1));
   });
@@ -35,6 +45,8 @@ VulnerabilityReport _report({
   required String score,
   String? level,
   bool hasFix = true,
+  String fixedName = 'foo',
+  String fixedEcosystem = 'Pub',
 }) {
   return readVulnerabilityReport(
     jsonEncode({
@@ -42,13 +54,21 @@ VulnerabilityReport _report({
         {
           'packages': [
             {
-              'package': {'name': 'foo', 'version': '1.0.0'},
+              'package': {
+                'name': 'foo',
+                'version': '1.0.0',
+                'ecosystem': 'Pub',
+              },
               'vulnerabilities': [
                 {
                   'id': 'GHSA-1',
                   'database_specific': {'severity': ?level},
                   'affected': [
                     {
+                      'package': {
+                        'name': fixedName,
+                        'ecosystem': fixedEcosystem,
+                      },
                       'ranges': [
                         {
                           'events': [

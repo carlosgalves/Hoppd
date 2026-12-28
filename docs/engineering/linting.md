@@ -7,7 +7,7 @@ The tools and why they were chosen are in [ADR 0023](../adr/0023-code-analysis.m
 ## Running it
 
 - **`tool/check.sh`** runs everything that CI requires before a merge.
-- **`tool/check.sh --fix`** first formats the code and applies the fixes that tools can make by themselves.
+- **`tool/check.sh --fix`** first applies the fixes that tools can make by themselves, and then formats the code.
 - The editor shows the Dart rules while typing, because it reads the same `analysis_options.yaml`.
 
 ## What blocks a merge

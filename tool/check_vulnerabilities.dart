@@ -95,7 +95,7 @@ void _readPackage(
         : ids.any((id) => _hasSeriousLevel(vulnerabilities[id.toString()]));
     final hasFix = ids.any((groupId) {
       final vuln = vulnerabilities[groupId.toString()];
-      return vuln != null && _hasFix(vuln);
+      return vuln != null && _hasFix(vuln, info);
     });
     final line = '$id in $name $version';
     if (isSerious && hasFix) {
@@ -123,13 +123,16 @@ bool _hasSeriousLevel(Map<String, dynamic>? vulnerability) {
       const {'HIGH', 'CRITICAL'}.contains(level.toUpperCase());
 }
 
-bool _hasFix(Map<String, dynamic> vulnerability) {
+/// Whether the advisory has a fix for [package]. It can list other packages too,
+/// and their fixes don't help.
+bool _hasFix(Map<String, dynamic> vulnerability, Object? package) {
   final affected = vulnerability['affected'];
   if (affected is! List<dynamic>) {
     return false;
   }
   for (final item in affected) {
-    if (item is! Map<String, dynamic>) {
+    if (item is! Map<String, dynamic> ||
+        !_isSamePackage(item['package'], package)) {
       continue;
     }
     final ranges = item['ranges'];
@@ -153,3 +156,9 @@ bool _hasFix(Map<String, dynamic> vulnerability) {
   }
   return false;
 }
+
+bool _isSamePackage(Object? affected, Object? package) =>
+    affected is Map<String, dynamic> &&
+    package is Map<String, dynamic> &&
+    affected['name'] == package['name'] &&
+    affected['ecosystem'] == package['ecosystem'];
