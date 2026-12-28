@@ -87,4 +87,103 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get failureUnexpected => 'Hoppd ran into a problem.';
+
+  @override
+  String get commonShowPassword => 'Show password';
+
+  @override
+  String get commonHidePassword => 'Hide password';
+
+  @override
+  String get signInTitle => 'Sign in';
+
+  @override
+  String get signInEmailLabel => 'Email address';
+
+  @override
+  String get signInPasswordLabel => 'Password';
+
+  @override
+  String get signInSubmitButton => 'Sign in';
+
+  @override
+  String get signInNeedAccount => 'New to Hoppd? Create an account';
+
+  @override
+  String get signInWrongCredentials =>
+      'That email address or password is wrong.';
+
+  @override
+  String get signInAdminOnly => 'This account works only in the Backoffice.';
+
+  @override
+  String get signUpTitle => 'Create your account';
+
+  @override
+  String get signUpEmailLabel => 'Email address';
+
+  @override
+  String get signUpPasswordLabel => 'Password';
+
+  @override
+  String get signUpPasswordRule => '8 to 64 characters';
+
+  @override
+  String get signUpPasswordTooShort => 'Use at least 8 characters.';
+
+  @override
+  String get signUpUsernameLabel => 'Username';
+
+  @override
+  String get signUpUsernameRule =>
+      '5 to 20 characters: letters, numbers, _ and .';
+
+  @override
+  String get signUpUsernameFree => 'This username is available';
+
+  @override
+  String get signUpAdultLabel => 'I am 18 or older';
+
+  @override
+  String get signUpSubmitButton => 'Create account';
+
+  @override
+  String get signUpPrivacyLink =>
+      'See how Hoppd uses your data in the privacy policy.';
+
+  @override
+  String get signUpHaveAccount => 'Already have an account? Sign in';
+
+  @override
+  String get signUpEmailTaken =>
+      'This address already has an account. Sign in.';
+
+  @override
+  String get signUpCaptchaButton => 'Confirm you are a person';
+
+  @override
+  String get signUpCaptchaPassed => 'Check passed';
+
+  @override
+  String get signOutTitle => 'Sign out';
+
+  @override
+  String get signOutMessage =>
+      'Your ratings and collections stay in your account. All devices means every phone and browser, within an hour.';
+
+  @override
+  String get signOutThisDevice => 'Sign out of this device';
+
+  @override
+  String get signOutAllDevices => 'Sign out of all devices';
+
+  @override
+  String get signOutStay => 'Stay signed in';
+
+  @override
+  String get signOutOthersStay =>
+      'This device is signed out. The others are still signed in.';
+
+  @override
+  String get privacyPlaceholder => 'The privacy policy will be here.';
 }

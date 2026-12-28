@@ -24,6 +24,9 @@ String _ruleMessage(String code, AppLocalizations l10n) {
     'password_not_allowed' => l10n.failurePasswordNotAllowed,
     'not_adult' => l10n.failureNotAdult,
     'captcha_failed' => l10n.failureCaptchaFailed,
+    'wrong_credentials' => l10n.signInWrongCredentials,
+    'admin_only_backoffice' => l10n.signInAdminOnly,
+    'others_still_signed_in' => l10n.signOutOthersStay,
     'invalid_barcode' => l10n.failureInvalidBarcode,
     _ => l10n.failureBreaksRule,
   };

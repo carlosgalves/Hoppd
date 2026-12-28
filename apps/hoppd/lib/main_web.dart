@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:hoppd/app/app.dart';
 import 'package:hoppd/app/config.dart';
+import 'package:hoppd/app/dependencies.dart';
 import 'package:hoppd/app/dependencies_web.dart';
 
 Future<void> main() async {
@@ -12,12 +13,19 @@ Future<void> main() async {
   HoppdTheme.registerLicenses();
   final settings = Config.fromEnvironment();
   var startFailed = false;
+  Dependencies? dependencies;
   if (settings is ConfigReady) {
     try {
-      await createDependencies(settings.config);
+      dependencies = await createDependencies(settings.config);
     } on Exception {
       startFailed = true;
     }
   }
-  runApp(HoppdApp(settings: settings, startFailed: startFailed));
+  runApp(
+    HoppdApp(
+      settings: settings,
+      startFailed: startFailed,
+      accounts: dependencies?.accounts,
+    ),
+  );
 }

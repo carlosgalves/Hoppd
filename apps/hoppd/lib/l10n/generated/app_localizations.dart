@@ -241,6 +241,192 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Hoppd ran into a problem.'**
   String get failureUnexpected;
+
+  /// No description provided for @commonShowPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get commonShowPassword;
+
+  /// No description provided for @commonHidePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get commonHidePassword;
+
+  /// No description provided for @signInTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get signInTitle;
+
+  /// No description provided for @signInEmailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Email address'**
+  String get signInEmailLabel;
+
+  /// No description provided for @signInPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get signInPasswordLabel;
+
+  /// No description provided for @signInSubmitButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get signInSubmitButton;
+
+  /// No description provided for @signInNeedAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'New to Hoppd? Create an account'**
+  String get signInNeedAccount;
+
+  /// No description provided for @signInWrongCredentials.
+  ///
+  /// In en, this message translates to:
+  /// **'That email address or password is wrong.'**
+  String get signInWrongCredentials;
+
+  /// No description provided for @signInAdminOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'This account works only in the Backoffice.'**
+  String get signInAdminOnly;
+
+  /// No description provided for @signUpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your account'**
+  String get signUpTitle;
+
+  /// No description provided for @signUpEmailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Email address'**
+  String get signUpEmailLabel;
+
+  /// No description provided for @signUpPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get signUpPasswordLabel;
+
+  /// No description provided for @signUpPasswordRule.
+  ///
+  /// In en, this message translates to:
+  /// **'8 to 64 characters'**
+  String get signUpPasswordRule;
+
+  /// No description provided for @signUpPasswordTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least 8 characters.'**
+  String get signUpPasswordTooShort;
+
+  /// No description provided for @signUpUsernameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Username'**
+  String get signUpUsernameLabel;
+
+  /// No description provided for @signUpUsernameRule.
+  ///
+  /// In en, this message translates to:
+  /// **'5 to 20 characters: letters, numbers, _ and .'**
+  String get signUpUsernameRule;
+
+  /// No description provided for @signUpUsernameFree.
+  ///
+  /// In en, this message translates to:
+  /// **'This username is available'**
+  String get signUpUsernameFree;
+
+  /// No description provided for @signUpAdultLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'I am 18 or older'**
+  String get signUpAdultLabel;
+
+  /// No description provided for @signUpSubmitButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get signUpSubmitButton;
+
+  /// No description provided for @signUpPrivacyLink.
+  ///
+  /// In en, this message translates to:
+  /// **'See how Hoppd uses your data in the privacy policy.'**
+  String get signUpPrivacyLink;
+
+  /// No description provided for @signUpHaveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account? Sign in'**
+  String get signUpHaveAccount;
+
+  /// No description provided for @signUpEmailTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'This address already has an account. Sign in.'**
+  String get signUpEmailTaken;
+
+  /// No description provided for @signUpCaptchaButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm you are a person'**
+  String get signUpCaptchaButton;
+
+  /// No description provided for @signUpCaptchaPassed.
+  ///
+  /// In en, this message translates to:
+  /// **'Check passed'**
+  String get signUpCaptchaPassed;
+
+  /// No description provided for @signOutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get signOutTitle;
+
+  /// No description provided for @signOutMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your ratings and collections stay in your account. All devices means every phone and browser, within an hour.'**
+  String get signOutMessage;
+
+  /// No description provided for @signOutThisDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out of this device'**
+  String get signOutThisDevice;
+
+  /// No description provided for @signOutAllDevices.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out of all devices'**
+  String get signOutAllDevices;
+
+  /// No description provided for @signOutStay.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay signed in'**
+  String get signOutStay;
+
+  /// No description provided for @signOutOthersStay.
+  ///
+  /// In en, this message translates to:
+  /// **'This device is signed out. The others are still signed in.'**
+  String get signOutOthersStay;
+
+  /// No description provided for @privacyPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'The privacy policy will be here.'**
+  String get privacyPlaceholder;
 }
 
 class _AppLocalizationsDelegate
