@@ -110,6 +110,12 @@ abstract class AppLocalizations {
   /// **'Try again'**
   String get commonTryAgain;
 
+  /// No description provided for @commonBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get commonBack;
+
   /// No description provided for @missingSettingsTitle.
   ///
   /// In en, this message translates to:
@@ -439,6 +445,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The privacy policy will be here.'**
   String get privacyPlaceholder;
+
+  /// No description provided for @navigationHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get navigationHome;
+
+  /// No description provided for @navigationSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get navigationSearch;
+
+  /// No description provided for @navigationShelves.
+  ///
+  /// In en, this message translates to:
+  /// **'Shelves'**
+  String get navigationShelves;
+
+  /// No description provided for @navigationProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get navigationProfile;
+
+  /// No description provided for @navigationAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get navigationAdd;
+
+  /// No description provided for @addMenuRateBeer.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate a beer'**
+  String get addMenuRateBeer;
+
+  /// No description provided for @addMenuAddBeer.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a missing beer'**
+  String get addMenuAddBeer;
+
+  /// No description provided for @addMenuScanBeer.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan a beer'**
+  String get addMenuScanBeer;
+
+  /// No description provided for @beerPlaceholderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Beer'**
+  String get beerPlaceholderTitle;
+
+  /// No description provided for @beerPlaceholderOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open a beer'**
+  String get beerPlaceholderOpen;
 }
 
 class _AppLocalizationsDelegate

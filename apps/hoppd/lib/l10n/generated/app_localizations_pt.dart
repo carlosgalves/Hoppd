@@ -16,6 +16,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get commonTryAgain => 'Tentar novamente';
 
   @override
+  String get commonBack => 'Voltar';
+
+  @override
   String get missingSettingsTitle => 'O Hoppd não consegue iniciar';
 
   @override
@@ -194,4 +197,34 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get privacyPlaceholder => 'A política de privacidade ficará aqui.';
+
+  @override
+  String get navigationHome => 'Início';
+
+  @override
+  String get navigationSearch => 'Pesquisar';
+
+  @override
+  String get navigationShelves => 'Prateleiras';
+
+  @override
+  String get navigationProfile => 'Perfil';
+
+  @override
+  String get navigationAdd => 'Adicionar';
+
+  @override
+  String get addMenuRateBeer => 'Classificar uma cerveja';
+
+  @override
+  String get addMenuAddBeer => 'Adicionar uma cerveja em falta';
+
+  @override
+  String get addMenuScanBeer => 'Ler um código de barras';
+
+  @override
+  String get beerPlaceholderTitle => 'Cerveja';
+
+  @override
+  String get beerPlaceholderOpen => 'Abrir uma cerveja';
 }

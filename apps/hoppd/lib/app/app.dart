@@ -1,5 +1,6 @@
 import 'package:design_system/design_system.dart';
 import 'package:domain/accounts.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -19,6 +20,8 @@ class HoppdApp extends StatefulWidget {
     this.newReference,
     this.startFailed = false,
     this.accounts,
+    this.canAdd,
+    this.canScan,
     super.key,
   });
 
@@ -28,25 +31,56 @@ class HoppdApp extends StatefulWidget {
   final String Function()? newReference;
   final bool startFailed;
   final AccountRepository? accounts;
+  final bool? canAdd;
+  final bool? canScan;
 
   @override
   State<HoppdApp> createState() => _HoppdAppState();
 }
 
 class _HoppdAppState extends State<HoppdApp> {
-  late final GoRouter _router = widget.router ?? createRouter();
+  late GoRouter _router;
+  late bool _ownsRouter;
+  FlutterExceptionHandler? _previousOnError;
   String? _unexpectedReference;
 
   @override
   void initState() {
     super.initState();
+    _ownsRouter = widget.router == null;
+    _router =
+        widget.router ??
+        createRouter(canAdd: widget.canAdd ?? false, canScan: widget.canScan);
+    _previousOnError = FlutterError.onError;
     FlutterError.onError = (details) {
-      FlutterError.presentError(details);
+      _previousOnError?.call(details);
       _showUnexpected();
     };
     if (widget.startFailed) {
       WidgetsBinding.instance.addPostFrameCallback((_) => _showUnexpected());
     }
+  }
+
+  @override
+  void didUpdateWidget(HoppdApp oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    final next = widget.router;
+    if (next != null && next != _router) {
+      if (_ownsRouter) {
+        _router.dispose();
+      }
+      _ownsRouter = false;
+      _router = next;
+    }
+  }
+
+  @override
+  void dispose() {
+    FlutterError.onError = _previousOnError;
+    if (_ownsRouter) {
+      _router.dispose();
+    }
+    super.dispose();
   }
 
   void _showUnexpected() {

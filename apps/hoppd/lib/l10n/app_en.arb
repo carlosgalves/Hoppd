@@ -2,6 +2,7 @@
   "@@locale": "en",
   "appTitle": "Hoppd",
   "commonTryAgain": "Try again",
+  "commonBack": "Back",
   "missingSettingsTitle": "Hoppd can't start",
   "missingSettingsMessage": "The setting {name} is missing.",
   "@missingSettingsMessage": {
@@ -61,5 +62,15 @@
   "signOutStay": "Stay signed in",
   "signOutOthersStay": "This device is signed out. The others are still signed in.",
   "signOutStillSignedIn": "You are still signed in.",
-  "privacyPlaceholder": "The privacy policy will be here."
+  "privacyPlaceholder": "The privacy policy will be here.",
+  "navigationHome": "Home",
+  "navigationSearch": "Search",
+  "navigationShelves": "Shelves",
+  "navigationProfile": "Profile",
+  "navigationAdd": "Add",
+  "addMenuRateBeer": "Rate a beer",
+  "addMenuAddBeer": "Add a missing beer",
+  "addMenuScanBeer": "Scan a beer",
+  "beerPlaceholderTitle": "Beer",
+  "beerPlaceholderOpen": "Open a beer"
 }

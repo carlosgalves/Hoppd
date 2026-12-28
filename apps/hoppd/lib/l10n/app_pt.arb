@@ -2,6 +2,7 @@
   "@@locale": "pt",
   "appTitle": "Hoppd",
   "commonTryAgain": "Tentar novamente",
+  "commonBack": "Voltar",
   "missingSettingsTitle": "O Hoppd não consegue iniciar",
   "missingSettingsMessage": "Falta a definição {name}.",
   "@missingSettingsMessage": {
@@ -61,5 +62,15 @@
   "signOutStay": "Manter sessão iniciada",
   "signOutOthersStay": "Este dispositivo terminou a sessão. Os outros continuam com sessão iniciada.",
   "signOutStillSignedIn": "A sessão continua iniciada.",
-  "privacyPlaceholder": "A política de privacidade ficará aqui."
+  "privacyPlaceholder": "A política de privacidade ficará aqui.",
+  "navigationHome": "Início",
+  "navigationSearch": "Pesquisar",
+  "navigationShelves": "Prateleiras",
+  "navigationProfile": "Perfil",
+  "navigationAdd": "Adicionar",
+  "addMenuRateBeer": "Classificar uma cerveja",
+  "addMenuAddBeer": "Adicionar uma cerveja em falta",
+  "addMenuScanBeer": "Ler um código de barras",
+  "beerPlaceholderTitle": "Cerveja",
+  "beerPlaceholderOpen": "Abrir uma cerveja"
 }

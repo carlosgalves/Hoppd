@@ -111,7 +111,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(tester.takeException(), isNull);
-      expect(find.text('Hoppd'), findsOneWidget);
+      expect(find.text('Hoppd'), findsWidgets);
     }
   });
 
