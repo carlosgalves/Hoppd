@@ -12,7 +12,7 @@ abstract final class HoppdTheme {
 
   static ThemeData dark() => _theme(HoppdColors.dark, Brightness.dark);
 
-  /// Registers the Open Font License texts of Sansita and Figtree.
+  /// Registers the font licences and the flags' MIT licence.
   static void registerLicenses() {
     LicenseRegistry.addLicense(() async* {
       yield LicenseEntryWithLineBreaks(
@@ -25,6 +25,12 @@ abstract final class HoppdTheme {
         ['Figtree'],
         await rootBundle.loadString(
           'packages/design_system/fonts/Figtree-OFL.txt',
+        ),
+      );
+      yield LicenseEntryWithLineBreaks(
+        ['circle-flags'],
+        await rootBundle.loadString(
+          'packages/design_system/assets/flags/LICENSE.md',
         ),
       );
     });

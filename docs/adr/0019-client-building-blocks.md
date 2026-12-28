@@ -2,7 +2,7 @@
 
 - **Status:** Accepted
 - **Date:** 2026-12-25
-- **Amended:** 2026-12-26 (one size of each image; country flags; `uuid`)
+- **Amended:** 2026-12-26 (one size of each image; country flags; `uuid`); 2026-12-28 (flags live in the design system)
 - **Decision owner:** Maintainer
 
 ## Context
@@ -45,7 +45,7 @@
 |---|---|---|
 | Translations | Flutter's own [`gen_l10n`](https://docs.flutter.dev/ui/internationalization), with [`intl`](https://pub.dev/packages/intl) | They work together: `gen_l10n` holds the texts, `intl` formats dates, numbers and prices |
 | Loading placeholders | [`skeletonizer`](https://pub.dev/packages/skeletonizer) | Makes the placeholder from the real layout, so the two can't drift apart |
-| Country flags | SVG files in the app, named by country code (`pt.svg`), shown with [`flutter_svg`](https://pub.dev/packages/flutter_svg) | They rarely change, work offline and use no traffic. The flag comes from the code ([Backoffice spec](../requirements/backoffice/README.md)), so the database holds nothing. |
+| Country flags | SVG files in `packages/design_system/assets/flags/country/`, named by country code (`pt.svg`), shown with [`flutter_svg`](https://pub.dev/packages/flutter_svg) | They rarely change, work offline and use no traffic. The flag comes from the code ([Backoffice spec](../requirements/backoffice/README.md)), so the database holds nothing. A package can only bundle its own files. |
 | Splash screen | [`flutter_native_splash`](https://pub.dev/packages/flutter_native_splash) | Android and web |
 | Animations | Flutter's [own animated widgets](https://docs.flutter.dev/ui/animations) | Enough for what the specs need. Shared ones go in `design_system`. |
 | Long lists | Flutter's own lists, with the Bloc asking for more near the end | On Android, lists are live queries on the device |

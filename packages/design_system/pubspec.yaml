@@ -11,6 +11,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_svg: 2.6.0
 
 dev_dependencies:
   flutter_test:
@@ -21,6 +22,9 @@ flutter:
   assets:
     - fonts/Sansita-OFL.txt
     - fonts/Figtree-OFL.txt
+    - assets/placeholder_beer.webp
+    - assets/flags/LICENSE.md
+    - assets/flags/country/
   fonts:
     - family: Sansita
       fonts:
