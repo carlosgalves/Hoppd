@@ -33,9 +33,18 @@ class StartScreen extends StatelessWidget {
               ),
               const Spacer(),
               if (accounts != null)
-                HoppdSecondButton(
-                  label: l10n.signUpTitle,
-                  onPressed: () => context.go('/sign-up?from=/'),
+                Column(
+                  children: [
+                    HoppdMainButton(
+                      label: l10n.signInTitle,
+                      onPressed: () => context.go('/sign-in?from=/'),
+                    ),
+                    SizedBox(height: HoppdSpacing.of(context).space12),
+                    HoppdSecondButton(
+                      label: l10n.signUpTitle,
+                      onPressed: () => context.go('/sign-up?from=/'),
+                    ),
+                  ],
                 ),
             ],
           ),
