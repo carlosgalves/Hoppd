@@ -2,7 +2,7 @@
 
 - **Status:** Accepted
 - **Date:** 2026-12-26
-- **Amended:** 2026-12-27 (a label on each pull request sets the version; CI creates the tags)
+- **Amended:** 2026-12-27 (a label on each pull request sets the version; CI creates the tags); 2026-12-28 (the repository is on GitHub)
 - **Decision owner:** Maintainer
 
 ## Context
@@ -21,7 +21,6 @@
 - **GitHub enforces this** with [rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets), which are free for public repositories:
   - `main`: a pull request, passing checks and an up-to-date branch are required. Only squashing is allowed. Force pushes and deletion are blocked. No approval is required, because nobody can approve their own pull request. Only the GitHub App that raises the version may [go around this](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository), to push its commit.
   - tags `v*`: can't be moved or deleted.
-- **Until the repository is on GitHub** ([0004](0004-free-personal-project-no-stores.md)), there are no pull requests. Code uses a branch, passes `tool/check.sh`, and is squashed into `main` locally. Documentation may still be committed straight to `main`.
 
 How to do it, step by step, is in [CI/CD](../operations/ci-cd.md#from-a-change-to-main).
 

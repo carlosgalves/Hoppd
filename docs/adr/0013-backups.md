@@ -2,11 +2,12 @@
 
 - **Status:** Accepted
 - **Date:** 2026-12-24
+- **Amended:** 2026-12-28 (the repository is on GitHub)
 - **Decision owner:** Maintainer
 
 ## Context
 
-The Supabase free plan has [no automatic backups](https://supabase.com/pricing). Even paid ones [don't include stored images](https://supabase.com/docs/guides/platform/backups). The repository will be public, so nothing personal can be kept in it or in its workflow files.
+The Supabase free plan has [no automatic backups](https://supabase.com/pricing). Even paid ones [don't include stored images](https://supabase.com/docs/guides/platform/backups). The repository is public, so nothing personal can be kept in it or in its workflow files.
 
 ## Decision
 
@@ -27,7 +28,7 @@ The Supabase free plan has [no automatic backups](https://supabase.com/pricing).
 - Losing the private key makes every backup useless.
 - Each copy of the database counts towards Supabase's traffic allowance. If the database passes 100 MB, thirty copies would use over half of it, so the schedule is reviewed then.
 - GitHub [stops scheduled jobs](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows) in a public repository after 60 days without activity. The monitor catches that.
-- Until the repository is on GitHub, there is no job. Backups must work before the first real User signs up.
+- The backup job is not set up yet. Backups must work before the first real User signs up.
 
 ## To check while building
 

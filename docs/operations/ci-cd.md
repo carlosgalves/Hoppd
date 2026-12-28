@@ -124,9 +124,9 @@ CI and the maintainer's computer use the same exact versions. Flutter's is in th
 
 [Standard runners are free](https://docs.github.com/en/billing/concepts/product-billing/github-actions) for public repositories, which keeps CI within NFR-11.
 
-## Before the repository is on GitHub
+## Until the checks run on GitHub
 
-`tool/check.sh` runs the same checks as a pull request, and CI calls the same commands, so the two can't drift apart. There are no releases, backups or real Users until it is published. Setting up starts with [what is done by hand](environments.md#set-up-by-hand).
+`tool/check.sh` runs the same checks as a pull request, and CI calls the same commands, so the two can't drift apart. There are no releases, backups or real Users yet. Setting up starts with [what is done by hand](environments.md#set-up-by-hand).
 
 ## Assumptions to confirm
 
