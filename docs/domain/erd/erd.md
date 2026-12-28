@@ -4,7 +4,7 @@ Status: Draft, 2026-12-26
 
 The tables Hoppd needs, their columns and how they refer to each other. It turns the [domain model](../domain-model/domain-model.md) into a design for the PostgreSQL database on [Supabase](https://supabase.com/docs/guides/database/overview).
 
-**There is no schema yet.** [ADR 0008](../../adr/0008-documentation-strategy.md) says that this file is generated from the real schema. Until the first migrations exist, it is the design they start from. After that, the migrations are right and the diagrams here are generated from them.
+The migrations in `supabase/migrations/` are the schema. [ADR 0008](../../adr/0008-documentation-strategy.md) says that this file is generated from the real schema. Until that generation is in place, the diagrams here stay the design, and a migration that differs from them is a mistake unless a spec says otherwise.
 
 The [specs](../../requirements/) win if they differ from this. Terms follow the [glossary](../../../GLOSSARY.md).
 
@@ -199,8 +199,7 @@ One function deletes an account, in one transaction (R-ACC-54). Before deleting 
 
 ## Open points
 
-- **Columns some readers may not see.** Row Level Security can't hide a single column. These need a [column privilege](https://supabase.com/docs/guides/database/postgres/column-level-security), a function or a table of their own:
-  - `submitted_by` on verified beers and breweries, and `linked_by` on approved barcodes
+- **Columns some readers may not see.** Row Level Security can't hide a single column. `submitted_by` and `linked_by` have no `select` grant, and a rule on rows can still use them. These still need a [column privilege](https://supabase.com/docs/guides/database/postgres/column-level-security), a function or a table of their own:
   - `added_by` in a collection, which only its owner and members see (R-COL-13)
   - a pending beer on a group Shelf, where members see only its name, brewery and ABV (R-CAT-24)
 - **Limits per hour** (NFR-06) may need a table. The numbers are set with each feature.

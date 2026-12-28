@@ -1,6 +1,6 @@
 # Backend
 
-Status: Draft (2026-12-27). Local Supabase runs with an empty schema and default privileges. Tables, functions and Edge Functions are still to be written. Once they exist, the code in `supabase/` is right, and this explains what it is meant to do.
+Status: Draft (2026-12-28). Local Supabase has profiles and the Catalog tables. Other tables, most functions and most Edge Functions are still to be written. Once they exist, the code in `supabase/` is right, and this explains what it is meant to do.
 
 How the apps use the server, who can read and change what, and what each Edge Function does. The server is one [Supabase](https://supabase.com/docs) project, shown in the [overview](overview.md). The tables are in the [ERD](../domain/erd/erd.md), and the [specs](../requirements/) win if they differ from this. Terms follow the [glossary](../../GLOSSARY.md).
 
@@ -387,7 +387,7 @@ The backup is not here: it runs in GitHub Actions ([ADR 0013](../adr/0013-backup
 
 - Whether the hook before a user is created also runs for accounts that `sign_up` makes, and how it recognises them.
 - Whether a database function may delete from `auth.users`. If not, deleting an account can't be one transaction, and R-ACC-54 needs another way.
-- Whether Row Level Security rules can use a column that the caller has no grant for, such as `submitted_by`. If not, the check goes in a function.
+- Row Level Security rules can use a column that the caller has no grant for, such as `submitted_by`. The Catalog tables grant `select` column by column, without that column.
 - Whether Splitwise tokens expire, and what `delete_expense` answers for an expense that is already deleted.
 - What the [Splitwise checks in the Shelves spec](../requirements/shelves/README.md#to-check-while-building) show.
 
