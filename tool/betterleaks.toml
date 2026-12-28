@@ -1,0 +1,7 @@
+# Tests are not scanned: they hold made-up passwords that look like real ones.
+prefilter = '''
+matchesAny(attributes["path"], [`(?:^|/)(?:tests?|integration_test)/`])
+'''
+
+[extend]
+useDefault = true

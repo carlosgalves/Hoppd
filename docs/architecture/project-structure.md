@@ -221,10 +221,15 @@ Each function has an `index.ts` and an `index.test.ts`. What each one does is in
 
 tool/
 ├── check.sh                        the same checks, on the maintainer's computer
+├── betterleaks.toml                what the secret scan leaves out
 ├── bump_version.dart               the next version, in the apps and both changelogs
 ├── backup.sh                       makes a backup, daily and in a release
 ├── check_imports.dart              layers and public contracts (NFR-32)
+├── check_migrations.dart           the local database has the branch's migrations
 ├── check_rule_tests.dart           rules without a test (NFR-33)
+├── check_links.dart                links between files in the repository
+├── check_coverage.dart             line coverage against NFR-39 and NFR-40
+├── check_vulnerabilities.dart      OSV-Scanner results against NFR-04
 ├── contrast.py                     contrast of the colours in tokens.css (NFR-25)
 ├── fill_database.dart              fills local Supabase to the size in NFR-10
 ├── icon.py                         draws the app icon into assets/icon/
