@@ -16,6 +16,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get commonTryAgain => 'Try again';
 
   @override
+  String get commonBack => 'Back';
+
+  @override
   String get missingSettingsTitle => 'Hoppd can\'t start';
 
   @override
@@ -87,4 +90,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get failureUnexpected => 'Hoppd ran into a problem.';
+
+  @override
+  String get navigationHome => 'Home';
+
+  @override
+  String get navigationSearch => 'Search';
+
+  @override
+  String get navigationShelves => 'Shelves';
+
+  @override
+  String get navigationProfile => 'Profile';
+
+  @override
+  String get navigationAdd => 'Add';
+
+  @override
+  String get addMenuRateBeer => 'Rate a beer';
+
+  @override
+  String get addMenuAddBeer => 'Add a missing beer';
+
+  @override
+  String get addMenuScanBeer => 'Scan a beer';
+
+  @override
+  String get beerPlaceholderTitle => 'Beer';
+
+  @override
+  String get beerPlaceholderOpen => 'Open a beer';
 }
