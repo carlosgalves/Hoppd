@@ -7,3 +7,6 @@ Future<void> startRemote({
 }) {
   return Supabase.initialize(url: url, publishableKey: publishableKey);
 }
+
+/// The client started by [startRemote].
+SupabaseClient get remoteClient => Supabase.instance.client;
