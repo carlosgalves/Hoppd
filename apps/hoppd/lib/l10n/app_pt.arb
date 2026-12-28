@@ -72,5 +72,35 @@
   "addMenuAddBeer": "Adicionar uma cerveja em falta",
   "addMenuScanBeer": "Ler um código de barras",
   "beerPlaceholderTitle": "Cerveja",
-  "beerPlaceholderOpen": "Abrir uma cerveja"
+  "beerPlaceholderOpen": "Abrir uma cerveja",
+  "ratingAroma": "Aroma",
+  "ratingTaste": "Sabor",
+  "ratingAftertaste": "Final de boca",
+  "ratingOverall": "Geral",
+  "ratingNoScore": "Sem pontuação",
+  "ratingGiveAllThreeScores": "Dê as três pontuações",
+  "ratingMissingScore": "Escolha uma pontuação para {name}",
+  "@ratingMissingScore": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "ratingOutOfFive": "{name}, {score} em 5",
+  "@ratingOutOfFive": {
+    "placeholders": {
+      "name": { "type": "String" },
+      "score": { "type": "String" }
+    }
+  },
+  "ratingCounts": "{ratingCount, plural, one{{ratingCount} classificação} other{{ratingCount} classificações}} de {peopleCount, plural, one{{peopleCount} pessoa} other{{peopleCount} pessoas}}",
+  "@ratingCounts": {
+    "placeholders": {
+      "ratingCount": { "type": "int" },
+      "peopleCount": { "type": "int" }
+    }
+  },
+  "ratingNoRatingsYet": "Ainda sem classificações",
+  "ratingBeFirstToRate": "Seja a primeira pessoa a classificar esta cerveja.",
+  "ratingEdit": "Editar",
+  "ratingNotSpecified": "Não especificado"
 }

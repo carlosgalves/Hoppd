@@ -226,4 +226,61 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get beerPlaceholderOpen => 'Open a beer';
+
+  @override
+  String get ratingAroma => 'Aroma';
+
+  @override
+  String get ratingTaste => 'Taste';
+
+  @override
+  String get ratingAftertaste => 'Aftertaste';
+
+  @override
+  String get ratingOverall => 'Overall';
+
+  @override
+  String get ratingNoScore => 'No score';
+
+  @override
+  String get ratingGiveAllThreeScores => 'Give all three scores';
+
+  @override
+  String ratingMissingScore(String name) {
+    return 'Choose a score for $name';
+  }
+
+  @override
+  String ratingOutOfFive(String name, String score) {
+    return '$name, $score out of 5';
+  }
+
+  @override
+  String ratingCounts(int ratingCount, int peopleCount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      ratingCount,
+      locale: localeName,
+      other: '$ratingCount ratings',
+      one: '$ratingCount rating',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      peopleCount,
+      locale: localeName,
+      other: '$peopleCount people',
+      one: '$peopleCount person',
+    );
+    return '$_temp0 from $_temp1';
+  }
+
+  @override
+  String get ratingNoRatingsYet => 'No ratings yet';
+
+  @override
+  String get ratingBeFirstToRate => 'Be the first to rate this beer.';
+
+  @override
+  String get ratingEdit => 'Edit';
+
+  @override
+  String get ratingNotSpecified => 'Not specified';
 }

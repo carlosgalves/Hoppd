@@ -227,4 +227,62 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get beerPlaceholderOpen => 'Abrir uma cerveja';
+
+  @override
+  String get ratingAroma => 'Aroma';
+
+  @override
+  String get ratingTaste => 'Sabor';
+
+  @override
+  String get ratingAftertaste => 'Final de boca';
+
+  @override
+  String get ratingOverall => 'Geral';
+
+  @override
+  String get ratingNoScore => 'Sem pontuação';
+
+  @override
+  String get ratingGiveAllThreeScores => 'Dê as três pontuações';
+
+  @override
+  String ratingMissingScore(String name) {
+    return 'Escolha uma pontuação para $name';
+  }
+
+  @override
+  String ratingOutOfFive(String name, String score) {
+    return '$name, $score em 5';
+  }
+
+  @override
+  String ratingCounts(int ratingCount, int peopleCount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      ratingCount,
+      locale: localeName,
+      other: '$ratingCount classificações',
+      one: '$ratingCount classificação',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      peopleCount,
+      locale: localeName,
+      other: '$peopleCount pessoas',
+      one: '$peopleCount pessoa',
+    );
+    return '$_temp0 de $_temp1';
+  }
+
+  @override
+  String get ratingNoRatingsYet => 'Ainda sem classificações';
+
+  @override
+  String get ratingBeFirstToRate =>
+      'Seja a primeira pessoa a classificar esta cerveja.';
+
+  @override
+  String get ratingEdit => 'Editar';
+
+  @override
+  String get ratingNotSpecified => 'Não especificado';
 }

@@ -505,6 +505,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open a beer'**
   String get beerPlaceholderOpen;
+
+  /// No description provided for @ratingAroma.
+  ///
+  /// In en, this message translates to:
+  /// **'Aroma'**
+  String get ratingAroma;
+
+  /// No description provided for @ratingTaste.
+  ///
+  /// In en, this message translates to:
+  /// **'Taste'**
+  String get ratingTaste;
+
+  /// No description provided for @ratingAftertaste.
+  ///
+  /// In en, this message translates to:
+  /// **'Aftertaste'**
+  String get ratingAftertaste;
+
+  /// No description provided for @ratingOverall.
+  ///
+  /// In en, this message translates to:
+  /// **'Overall'**
+  String get ratingOverall;
+
+  /// No description provided for @ratingNoScore.
+  ///
+  /// In en, this message translates to:
+  /// **'No score'**
+  String get ratingNoScore;
+
+  /// No description provided for @ratingGiveAllThreeScores.
+  ///
+  /// In en, this message translates to:
+  /// **'Give all three scores'**
+  String get ratingGiveAllThreeScores;
+
+  /// No description provided for @ratingMissingScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a score for {name}'**
+  String ratingMissingScore(String name);
+
+  /// No description provided for @ratingOutOfFive.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {score} out of 5'**
+  String ratingOutOfFive(String name, String score);
+
+  /// No description provided for @ratingCounts.
+  ///
+  /// In en, this message translates to:
+  /// **'{ratingCount, plural, one{{ratingCount} rating} other{{ratingCount} ratings}} from {peopleCount, plural, one{{peopleCount} person} other{{peopleCount} people}}'**
+  String ratingCounts(int ratingCount, int peopleCount);
+
+  /// No description provided for @ratingNoRatingsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No ratings yet'**
+  String get ratingNoRatingsYet;
+
+  /// No description provided for @ratingBeFirstToRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Be the first to rate this beer.'**
+  String get ratingBeFirstToRate;
+
+  /// No description provided for @ratingEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get ratingEdit;
+
+  /// No description provided for @ratingNotSpecified.
+  ///
+  /// In en, this message translates to:
+  /// **'Not specified'**
+  String get ratingNotSpecified;
 }
 
 class _AppLocalizationsDelegate
