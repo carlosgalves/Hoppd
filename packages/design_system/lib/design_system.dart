@@ -29,6 +29,7 @@ export 'src/widgets/hoppd_note.dart';
 export 'src/widgets/hoppd_nothing_to_show.dart';
 export 'src/widgets/hoppd_password_field.dart';
 export 'src/widgets/hoppd_photo.dart';
+export 'src/widgets/hoppd_range_slider.dart';
 export 'src/widgets/hoppd_search_field.dart';
 export 'src/widgets/hoppd_small_button.dart';
 export 'src/widgets/hoppd_text_field.dart';
