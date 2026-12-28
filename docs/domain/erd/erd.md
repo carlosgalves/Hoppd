@@ -159,7 +159,7 @@ These are worked out when needed and not stored: units left, unit price, a drink
 
 **Functions and triggers**, for rules that involve several rows
 - Units drunk never exceed a purchase's units. The function locks the purchase first, so two people can't take the last bottle (NFR-23).
-- Favourites holds at most 5 beers, all rated by the User (R-COL-04).
+- Favorites holds at most 5 beers, all rated by the User (R-COL-04).
 - At most 10 pending submissions, 10 suggested tags waiting and 10 tags on a review (R-CAT-22, R-RAT-34).
 - Only property tags go on beers, and only review tags on ratings.
 - A main brewery isn't also a collaborating one, and a verified beer has only verified breweries (R-CAT-09, R-CAT-13).

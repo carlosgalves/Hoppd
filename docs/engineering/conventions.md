@@ -18,7 +18,7 @@ How Hoppd's code is named and written, where a tool can't decide it. Formatters 
 
 - **Use the words of the [glossary](../../GLOSSARY.md)**, in the code, the database and the interface. A drink is a `Drink`, never a `Consumption`. A new concept goes in the glossary before the code.
 - **One concept has one name everywhere:** table `purchases`, entity `Purchase`, JSON `purchase_id`, translation key `purchase…`.
-- **American spelling** in code and the database: `favorites`, `color`, `anonymize`. Dart, Flutter and SQL use it too, so nobody has to remember which spelling a name has. A glossary term with a British spelling, such as Favourites, is `favorites` in code.
+- **American spelling** in code and the database: `favorites`, `color`, `anonymize`. Dart, Flutter and SQL use it too, so nobody has to remember which spelling a name has. The app's English text and the glossary's terms are American too, such as Favorites (decided 2026-12-28).
 - **No abbreviations**, except common ones (`id`, `url`, `abv`, `ibu`).
 - **Yes-or-no names** read as a statement: `isPending`, `canAddBeer`. Never negative, such as `isNotVerified`.
 

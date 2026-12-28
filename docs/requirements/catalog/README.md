@@ -1,6 +1,6 @@
 # Catalog (`CAT`)
 
-Status: Accepted on 2026-12-24 (R-CAT-41 changed the same day: permission for push is asked by default; on 2026-12-25 fermentation types were removed, a style can appear in several families, and families and styles got descriptions; on 2026-12-26 Home got its rules, R-CAT-46 to R-CAT-51, and search began to find breweries, R-CAT-52 to R-CAT-56, and scanning was left out on computers, R-CAT-57, some of them [to confirm](../../design/mockups.md#assumptions-to-confirm); on 2026-12-27 the filters were listed, R-CAT-58, sorting by ABV and brewery was added, and push got its five switches, R-CAT-40)
+Status: Accepted on 2026-12-24 (R-CAT-41 changed the same day: permission for push is asked by default; on 2026-12-25 fermentation types were removed, a style can appear in several families, and families and styles got descriptions; on 2026-12-26 Home got its rules, R-CAT-46 to R-CAT-51, and search began to find breweries, R-CAT-52 to R-CAT-56, and scanning was left out on computers, R-CAT-57, some of them [to confirm](../../design/mockups.md#assumptions-to-confirm); on 2026-12-27 the filters were listed, R-CAT-58, sorting by ABV and brewery was added, and push got its five switches, R-CAT-40; on 2026-12-28 Draught became Draft, because the app's English is American, R-CAT-59)
 
 How people find, view and submit beers and breweries, and the rules that keep the Catalog trustworthy. Supports BO-1 and BO-3 in the [vision](../vision-and-scope.md). Terms follow the [glossary](../../../GLOSSARY.md).
 
@@ -66,7 +66,7 @@ Not included: a beer's own colour, and seasonal or discontinued flags.
 - **R-CAT-03** Traits that cut across styles, such as barrel-aged or smoked, are property tags. They are never families or styles, except for the ingredients in Other (R-CAT-44). A stout with fruit is a Stout with a tag, not a Fruit Beer.
 - **R-CAT-04** Family names are unique, and so are style names. Tag names are unique across property tags and review tags. Country codes are unique.
 - **R-CAT-05** Families, styles, tags, vessels and countries have an English name and an optional `pt-PT` name. If there is no `pt-PT` name, the English one is shown.
-- **R-CAT-59** Hoppd starts with three vessels: Bottle (`pt-PT`: Garrafa), Can (Lata) and Draught (Pressão). Admins can add others (R-BO-41).
+- **R-CAT-59** Hoppd starts with three vessels: Bottle (`pt-PT`: Garrafa), Can (Lata) and Draft (Pressão). Admins can add others (R-BO-41).
 - **R-CAT-45** A family's page shows its description. A style's page also shows its typical ABV, IBU and colour, and similar styles. Whatever is missing is left out. The ranges only inform: a beer can be outside them. If one style is similar to another, the reverse is also true.
 
 ### Names and descriptions
@@ -116,7 +116,7 @@ Not included: a beer's own colour, and seasonal or discontinued flags.
 - **R-CAT-37** Results can be sorted by name, ABV, brewery, number of ratings, or any combination of *whose* and *which* score. Beers without that score come last, and ties are sorted by name.
 - **R-CAT-38** The default order is best match when there is search text, and name otherwise.
 - **R-CAT-51** A button switches the beers on Home and in search between a list and a grid. Both use the same choice. The choice is saved only on the device, like the theme (R-ACC-41). Until someone chooses, narrow windows show a list and wide ones a grid. Switching keeps the search, filters and order.
-- **R-CAT-42** Signed-in Users can also filter by "rated by friends" (at least one friend rated the beer) and "friends' favourites" (it is in at least one friend's Favourites). R-CAT-36 applies to both.
+- **R-CAT-42** Signed-in Users can also filter by "rated by friends" (at least one friend rated the beer) and "friends' favorites" (it is in at least one friend's Favorites). R-CAT-36 applies to both.
 - **R-CAT-52** Search is a screen of its own, opened from the navigation. Results show while typing. Going from Home to search and back keeps both as they were.
 - **R-CAT-53** The results can be narrowed to **All**, **Beers** or **Breweries**. Search starts with All. Beers and Breweries each show how many match.
 - **R-CAT-54** All shows up to 3 breweries, with a link to the rest, and then the beers. A kind without matches isn't shown.
@@ -189,7 +189,7 @@ As a visitor, I want to search and filter beers, so that I can quickly find the 
 - **01.5** Given I filter by "friends' average, taste, above 4", when results show, then no beer has a friends' taste average of 4 or less, and none is without one.
 - **01.6** Given I set the lowest ABV to 5 %, when I set the highest, then I can't choose a value below 5 %.
 - **01.7** Given nothing matches, when results show, then I'm offered to clear the filters or submit the beer.
-- **01.8** Given a beer is a favourite only of a friend whose profile is private, when I filter by "friends' favourites", then it is not in the results.
+- **01.8** Given a beer is a favorite only of a friend whose profile is private, when I filter by "friends' favorites", then it is not in the results.
 - **01.9** Given a Berliner Weisse, when I filter by the families Sour & Wild and Wheat Beer together, then it is in the results once.
 - **01.10** Given I searched for "bock" and see a list, when I press the button for the grid, then the same beers show as a grid, in the same order.
 - **01.11** Given I chose the grid, when I close Hoppd and open it again on the same device, then beers show as a grid.

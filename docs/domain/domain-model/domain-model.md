@@ -71,7 +71,7 @@ When a concept changes, change it both here and in its smaller diagram.
 | Report | Status | Open, settled |
 | Report, hidden Review | Reason | Spam, offensive, not about the beer |
 | User, Collection | Visibility | Public, friends only, private |
-| Collection | Kind | Rated Beers, Wishlist, Favourites, custom |
+| Collection | Kind | Rated Beers, Wishlist, Favorites, custom |
 | Shelf | Kind | Personal, group, return |
 | Collection membership | Permissions | Add beers, remove any beer, edit the name and description, invite friends |
 | Shelf membership | Permissions | Record drinks, add beer, remove other people's beer, edit its notes and price, invite friends |
@@ -103,7 +103,7 @@ When a concept changes, change it both here and in its smaller diagram.
 **Collections and social**
 - Every User has exactly one of each built-in collection, and any number of custom ones (R-COL-01, R-COL-05).
 - Only custom collections have members, invitations and descriptions. Built-in ones take the profile's visibility (R-COL-17).
-- A beer is in a collection at most once (R-COL-08). Favourites holds at most 5 (R-COL-04).
+- A beer is in a collection at most once (R-COL-08). Favorites holds at most 5 (R-COL-04).
 - Two Users have at most one friendship and one open request between them (R-SOC-12, R-SOC-14).
 - Closed friend requests aren't kept, and invitations exist only while they are open (R-SOC-13).
 

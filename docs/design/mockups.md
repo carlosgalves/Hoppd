@@ -200,7 +200,7 @@ The plus in the navigation opens a menu, with three choices on a phone and two o
 - **Everyone, Friends and You** choose whose ratings show (R-RAT-48). The page starts on Everyone.
 - The averages by vessel, such as bottle or can, open and close with their link.
 - The three dots open a menu, where adding to collections and sharing are (R-SOC-31).
-- Favourite appears only once the User has rated the beer (R-COL-04).
+- Favorite appears only once the User has rated the beer (R-COL-04).
 - The example has no IBU and no property tags, so neither shows. Its description is translated from the Portuguese one in the old app. What it comes in was given by the maintainer.
 - On a computer, the list is the search it was opened from.
 - "Not available" is the same whether the beer doesn't exist or is hidden (US-CAT-03).
@@ -242,7 +242,7 @@ The plus in the navigation opens a menu, with three choices on a phone and two o
 
 | Edit | Delete | Delete the last one | Leave unsaved |
 |---|---|---|---|
-| <img src="mockups/rate-phone-edit.png" width="200" alt="The form filled in, with a review, tags and a button to delete the rating"> | <img src="mockups/rate-phone-delete.png" width="200" alt="A sheet says that the beer stays in Rated Beers, because there are other ratings"> | <img src="mockups/rate-phone-delete-last.png" width="200" alt="A sheet says that the beer also leaves Rated Beers and Favourites"> | <img src="mockups/rate-phone-leave.png" width="200" alt="A sheet asks whether to keep rating or lose the scores and the review"> |
+| <img src="mockups/rate-phone-edit.png" width="200" alt="The form filled in, with a review, tags and a button to delete the rating"> | <img src="mockups/rate-phone-delete.png" width="200" alt="A sheet says that the beer stays in Rated Beers, because there are other ratings"> | <img src="mockups/rate-phone-delete-last.png" width="200" alt="A sheet says that the beer also leaves Rated Beers and Favorites"> | <img src="mockups/rate-phone-leave.png" width="200" alt="A sheet asks whether to keep rating or lose the scores and the review"> |
 
 | Tags | Suggest a tag | Too many suggestions |
 |---|---|---|
@@ -335,18 +335,18 @@ What "Rate a beer" in the Add menu opens (UC-RAT-01, 1b). It works like Search, 
 
 | | Light | Dark |
 |---|---|---|
-| Phone | <img src="mockups/profile-phone-light.png" width="260" alt="The User's own profile, with friends, favourites, collections and ratings, light"> | <img src="mockups/profile-phone-dark.png" width="260" alt="The User's own profile, with friends, favourites, collections and ratings, dark"> |
-| Computer | <img src="mockups/profile-desktop-light.png" width="420" alt="The User at the side, with favourites, collections and ratings beside them, light"> | <img src="mockups/profile-desktop-dark.png" width="420" alt="The User at the side, with favourites, collections and ratings beside them, dark"> |
+| Phone | <img src="mockups/profile-phone-light.png" width="260" alt="The User's own profile, with friends, favorites, collections and ratings, light"> | <img src="mockups/profile-phone-dark.png" width="260" alt="The User's own profile, with friends, favorites, collections and ratings, dark"> |
+| Computer | <img src="mockups/profile-desktop-light.png" width="420" alt="The User at the side, with favorites, collections and ratings beside them, light"> | <img src="mockups/profile-desktop-dark.png" width="420" alt="The User at the side, with favorites, collections and ratings beside them, dark"> |
 
 | A friend | Hidden | Edit profile |
 |---|---|---|
-| <img src="mockups/profile-phone-friend.png" width="240" alt="A friend's profile, with their five favourites, collections and ratings"> | <img src="mockups/profile-phone-hidden.png" width="240" alt="A username, a button to add them, and one collection they share"> | <img src="mockups/profile-phone-edit.png" width="240" alt="A form with photo, username, bio and country"> |
+| <img src="mockups/profile-phone-friend.png" width="240" alt="A friend's profile, with their five favorites, collections and ratings"> | <img src="mockups/profile-phone-hidden.png" width="240" alt="A username, a button to add them, and one collection they share"> | <img src="mockups/profile-phone-edit.png" width="240" alt="A form with photo, username, bio and country"> |
 
-| Choose favourites | Five chosen | From a beer's page, with five |
+| Choose favorites | Five chosen | From a beer's page, with five |
 |---|---|---|
-| <img src="mockups/favourites-phone-edit.png" width="240" alt="The beers the User rated, with three ticked"> | <img src="mockups/favourites-phone-full.png" width="240" alt="Five beers ticked, and the rest without a box"> | <img src="mockups/favourites-phone-replace.png" width="240" alt="A sheet that asks which favourite to replace"> |
+| <img src="mockups/favourites-phone-edit.png" width="240" alt="The beers the User rated, with three ticked"> | <img src="mockups/favourites-phone-full.png" width="240" alt="Five beers ticked, and the rest without a box"> | <img src="mockups/favourites-phone-replace.png" width="240" alt="A sheet that asks which favorite to replace"> |
 
-- Favourites are a section of the profile and not a collection card. Each beer is shown, at most 5, and opens its page (R-COL-40).
+- Favorites are a section of the profile and not a collection card. Each beer is shown, at most 5, and opens its page (R-COL-40).
 - They are chosen only from beers the User rated ([UC-COL-16](../requirements/collections/use-cases/UC-COL-16-choose-favourites.md)). "Add" and "Edit" open the same screen, and show only on one's own profile.
 - The profile shows ratings, newest added first (R-SOC-03), so a beer rated twice appears twice.
 - "Hidden" doesn't say whether the profile is friends only or private (R-SOC-04).
@@ -794,7 +794,7 @@ Its own app, only in English and only on a computer ([ADR 0006](../adr/0006-admi
 17. All shows at most 3 breweries, before the beers.
 18. After a beer is opened from search on a computer, the results stay in the list beside it.
 19. Before anything is typed, search shows no earlier searches or suggestions.
-20. A profile has favourites first, then collections, then ratings. It shows only the first three collections until "See all".
+20. A profile has favorites first, then collections, then ratings. It shows only the first three collections until "See all".
 21. A collection card shows the last three beers added.
 22. A collection uses the full beer card, with style and country too.
 23. Push notifications have five switches: friends, your reviews, collections, Shelves and what you submitted. Confirmed on 2026-12-27 (R-CAT-40).
@@ -807,9 +807,9 @@ Its own app, only in English and only on a computer ([ADR 0006](../adr/0006-admi
 30. Choosing the next owner and confirming it are one step, with the consequences above the choice.
 31. An invitation is answered with "Join" or "Decline".
 32. A member's permissions are summed up under their name, as in "Can add beers and invite".
-33. Favourites are in the order they were added, newest first, and can't be arranged by hand.
-34. Favourites show the picture and the name, without the score.
-35. "Add to collections" leaves Favourites out, because a beer's page has its own Favourite button.
+33. Favorites are in the order they were added, newest first, and can't be arranged by hand.
+34. Favorites show the picture and the name, without the score.
+35. "Add to collections" leaves Favorites out, because a beer's page has its own Favorite button.
 36. Search has its name under the icon, like the other items in the navigation, and comes second.
 37. Search keeps what was typed, and Home its place and filters, when someone goes from one to the other.
 38. On a phone, scanning is in the Add menu and in the field of Search. The fields that search only friends or rated beers don't have it.
