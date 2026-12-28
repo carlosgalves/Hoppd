@@ -1,8 +1,10 @@
 import 'package:design_system/src/theme/hoppd_colors.dart';
 import 'package:design_system/src/theme/hoppd_spacing.dart';
+import 'package:design_system/src/widgets/hoppd_focus_ring.dart';
 import 'package:design_system/src/widgets/hoppd_note.dart';
 import 'package:design_system/src/widgets/hoppd_text_field.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 /// A lowest and highest value, with From and To fields that stay in step.
 class HoppdRangeSlider extends StatefulWidget {
@@ -42,6 +44,8 @@ class HoppdRangeSlider extends StatefulWidget {
 class _HoppdRangeSliderState extends State<HoppdRangeSlider> {
   late final TextEditingController _fromController;
   late final TextEditingController _toController;
+  final FocusNode _startFocus = FocusNode();
+  final FocusNode _endFocus = FocusNode();
   String? _note;
 
   @override
@@ -66,6 +70,8 @@ class _HoppdRangeSliderState extends State<HoppdRangeSlider> {
   void dispose() {
     _fromController.dispose();
     _toController.dispose();
+    _startFocus.dispose();
+    _endFocus.dispose();
     super.dispose();
   }
 
@@ -99,6 +105,40 @@ class _HoppdRangeSliderState extends State<HoppdRangeSlider> {
   double _snap(double value) {
     final steps = ((value - widget.min) / widget.step).round();
     return (widget.min + steps * widget.step).clamp(widget.min, widget.max);
+  }
+
+  KeyEventResult _onThumbKey({required bool end, required KeyEvent event}) {
+    if (event is! KeyDownEvent && event is! KeyRepeatEvent) {
+      return KeyEventResult.ignored;
+    }
+    final delta = switch (event.logicalKey) {
+      LogicalKeyboardKey.arrowRight ||
+      LogicalKeyboardKey.arrowUp => widget.step,
+      LogicalKeyboardKey.arrowLeft ||
+      LogicalKeyboardKey.arrowDown => -widget.step,
+      _ => null,
+    };
+    if (delta == null) {
+      return KeyEventResult.ignored;
+    }
+    _nudge(end: end, delta: delta);
+    return KeyEventResult.handled;
+  }
+
+  void _nudge({required bool end, required double delta}) {
+    setState(() => _note = null);
+    if (end) {
+      final next = _snap(_sliderTo() + delta);
+      final limited = next < _sliderFrom() ? _sliderFrom() : next;
+      final to = limited == widget.max && widget.to > widget.max
+          ? widget.to
+          : limited;
+      widget.onChanged(_sliderFrom(), to);
+      return;
+    }
+    final next = _snap(_sliderFrom() + delta);
+    final limited = next > _sliderTo() ? _sliderTo() : next;
+    widget.onChanged(limited, widget.to);
   }
 
   double? _parse(String text) {
@@ -136,6 +176,30 @@ class _HoppdRangeSliderState extends State<HoppdRangeSlider> {
     widget.onChanged(from, to);
   }
 
+  double _thumbLeft(double value, double width) {
+    final span = widget.max - widget.min;
+    final t = span == 0 ? 0.0 : (value - widget.min) / span;
+    const inset = 24.0;
+    final track = (width - inset * 2).clamp(0.0, width);
+    return inset + t * track - inset;
+  }
+
+  Widget _thumbFocus({required bool end}) {
+    final node = end ? _endFocus : _startFocus;
+    return IgnorePointer(
+      child: Focus(
+        focusNode: node,
+        onFocusChange: (_) => setState(() {}),
+        onKeyEvent: (focusNode, event) => _onThumbKey(end: end, event: event),
+        child: HoppdFocusRing(
+          focused: node.hasFocus,
+          corner: 24,
+          child: const SizedBox(width: 48, height: 48),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final colors = HoppdColors.of(context);
@@ -157,12 +221,38 @@ class _HoppdRangeSliderState extends State<HoppdRangeSlider> {
             overlayShape: const RoundSliderOverlayShape(),
             overlayColor: colors.primary.withValues(alpha: 0.12),
           ),
-          child: RangeSlider(
-            min: widget.min,
-            max: widget.max,
-            divisions: divisions == 0 ? null : divisions,
-            values: RangeValues(_sliderFrom(), _sliderTo()),
-            onChanged: _applySlider,
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              return SizedBox(
+                height: spacing.touchTarget,
+                child: Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    // RangeSlider's own thumbs skip the start one in Tab order
+                    // when both invisible nodes sit on the same spot.
+                    ExcludeFocus(
+                      child: RangeSlider(
+                        min: widget.min,
+                        max: widget.max,
+                        divisions: divisions == 0 ? null : divisions,
+                        values: RangeValues(_sliderFrom(), _sliderTo()),
+                        onChanged: _applySlider,
+                      ),
+                    ),
+                    Positioned(
+                      left: _thumbLeft(_sliderFrom(), constraints.maxWidth),
+                      top: 0,
+                      child: _thumbFocus(end: false),
+                    ),
+                    Positioned(
+                      left: _thumbLeft(_sliderTo(), constraints.maxWidth),
+                      top: 0,
+                      child: _thumbFocus(end: true),
+                    ),
+                  ],
+                ),
+              );
+            },
           ),
         ),
         SizedBox(height: spacing.space12),
