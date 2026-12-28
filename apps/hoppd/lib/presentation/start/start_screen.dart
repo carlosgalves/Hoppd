@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hoppd/l10n/generated/app_localizations.dart';
+import 'package:hoppd/presentation/accounts/sign_out_sheet.dart';
 
 /// Placeholder at `/` until Home exists.
 class StartScreen extends StatelessWidget {
@@ -33,18 +34,32 @@ class StartScreen extends StatelessWidget {
               ),
               const Spacer(),
               if (accounts != null)
-                Column(
-                  children: [
-                    HoppdMainButton(
-                      label: l10n.signInTitle,
-                      onPressed: () => context.go('/sign-in?from=/'),
-                    ),
-                    SizedBox(height: HoppdSpacing.of(context).space12),
-                    HoppdSecondButton(
-                      label: l10n.signUpTitle,
-                      onPressed: () => context.go('/sign-up?from=/'),
-                    ),
-                  ],
+                StreamBuilder<Session?>(
+                  stream: accounts.watchSession(),
+                  initialData: accounts.currentSession,
+                  builder: (context, snapshot) {
+                    final signedIn =
+                        snapshot.data != null && snapshot.data?.isAdmin != true;
+                    if (signedIn) {
+                      return HoppdSecondButton(
+                        label: l10n.signOutTitle,
+                        onPressed: () => showSignOutSheet(context),
+                      );
+                    }
+                    return Column(
+                      children: [
+                        HoppdMainButton(
+                          label: l10n.signInTitle,
+                          onPressed: () => context.go('/sign-in?from=/'),
+                        ),
+                        SizedBox(height: HoppdSpacing.of(context).space12),
+                        HoppdSecondButton(
+                          label: l10n.signUpTitle,
+                          onPressed: () => context.go('/sign-up?from=/'),
+                        ),
+                      ],
+                    );
+                  },
                 ),
             ],
           ),
