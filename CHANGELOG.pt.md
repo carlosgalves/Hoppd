@@ -6,5 +6,6 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Unreleased]
 
+- É possível criar uma conta com um endereço de email e uma palavra-passe, iniciar sessão e terminá-la neste dispositivo ou em todos.
 - A aplicação inicia, lê as definições e mostra uma mensagem quando não consegue.
 

@@ -6,4 +6,5 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+- People can create an account with an email address and a password, sign in, and sign out of this device or of all devices.
 - The app starts, reads its settings, and shows a message when it can't.
