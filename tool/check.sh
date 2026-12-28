@@ -226,7 +226,7 @@ run_flutter_tests() {
 }
 
 run_dart_tests "${root}/packages/domain" domain
-run_dart_tests "${root}/packages/data/remote" data_remote
+run_flutter_tests "${root}/packages/data/remote" data_remote
 run_dart_tests "${root}/packages/test_support" test_support
 run_dart_tests "${root}/tool" tool
 run_flutter_tests "${root}/packages/design_system" design_system
