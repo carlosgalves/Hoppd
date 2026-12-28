@@ -173,6 +173,10 @@ packages/design_system/
 │   └── src/
 │       ├── theme/                  colours, typography and spacing
 │       └── widgets/                shared buttons, lists, empty and error states
+├── assets/
+│   ├── flags/country/              SVG flags, with LICENSE.md
+│   └── placeholder_beer.webp       bottle for a beer without a photo
+├── fonts/
 ├── test/
 └── pubspec.yaml
 
