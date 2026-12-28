@@ -42,7 +42,10 @@ One `analysis_options.yaml` at the root applies to every app and package. It sta
 - `domain` imports Flutter, Supabase, drift or JSON code
 - a capability imports another's files instead of its public contract
 - any file except `dependencies_android.dart` imports `data_local`
-- presentation code imports the Data layer, or a Bloc imports another Bloc
+- the Domain layer imports any other layer
+- the Presentation layer, which includes `design_system`, imports the Data layer, Supabase or drift
+- the Data layer imports the Presentation layer, an app or Bloc
+- a Bloc imports another Bloc
 - a package imports another by its path, or imports files in its `src/`
 
 The full table of what each part may use is in [client architecture](../architecture/client.md#calls-between-components).

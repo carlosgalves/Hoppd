@@ -109,10 +109,11 @@ fi
 
 if (( fix == 1 )); then
   echo "Formatting and applying fixes"
-  dart format "${dart_folders[@]}"
   for folder in "${dart_folders[@]}"; do
     dart fix --apply "${folder}"
   done
+  # Last, because the fixes don't format what they change.
+  dart format "${dart_folders[@]}"
 fi
 
 echo "Formatting"

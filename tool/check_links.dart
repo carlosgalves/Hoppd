@@ -8,7 +8,12 @@ List<String> findBrokenLinks(Directory root) {
     r'!?\[[^\]]*\]\(\s*((?:[^()\s]|\((?:[^()\s]|\([^()\s]*\))*\))+)'
     r'''(?:\s+(?:"[^"]*"|'[^']*'|\([^)]*\)))?\s*\)''',
   );
-  for (final file in _markdownFiles(root)) {
+  final published = _publishedFiles(root);
+  final targets = _withFolders(published);
+  for (final file
+      in published
+          .where((path) => path.endsWith('.md'))
+          .map((path) => File('${root.path}/$path'))) {
     final relative = _relativePath(root, file);
     final text = _withoutCode(file.readAsStringSync());
     for (final match in link.allMatches(text)) {
@@ -20,9 +25,7 @@ List<String> findBrokenLinks(Directory root) {
       if (path.isEmpty) {
         continue;
       }
-      final target = File('${file.parent.path}/$path');
-      final directory = Directory('${file.parent.path}/$path');
-      if (!target.existsSync() && !directory.existsSync()) {
+      if (!targets.contains(_resolve(relative, path))) {
         broken.add('$relative: $href');
       }
     }
@@ -61,11 +64,13 @@ String _decode(String path) {
 
 /// Removes code blocks and inline code, where a link is only an example.
 String _withoutCode(String text) {
-  final fence = RegExp(r'^[\s>]*(`{3,}|~{3,})(.*)$');
+  // A block can start on the line of a list item, but not end on one.
+  final opening = RegExp(r'^(?:[\s>]|(?:[-*+]|\d+[.)])\s)*(`{3,}|~{3,})(.*)$');
+  final closing = RegExp(r'^[\s>]*(`{3,}|~{3,})(.*)$');
   final kept = <String>[];
   String? open;
   for (final line in text.split('\n')) {
-    final match = fence.firstMatch(line);
+    final match = (open == null ? opening : closing).firstMatch(line);
     final marker = match?.group(1);
     final rest = match?.group(2) ?? '';
     if (open != null) {
@@ -87,17 +92,15 @@ String _withoutCode(String text) {
   return kept.join('\n').replaceAll(inlineCode, '');
 }
 
-/// The Markdown files Git would publish. Ignored folders can hold clones of
-/// other repositories.
-Iterable<File> _markdownFiles(Directory root) {
+/// The files Git would publish. Ignored files are left out, because a link to
+/// one works only on the computer that has it.
+List<String> _publishedFiles(Directory root) {
   final result = Process.runSync('git', [
     'ls-files',
     '-z',
     '--cached',
     '--others',
     '--exclude-standard',
-    '--',
-    '*.md',
   ], workingDirectory: root.path);
   if (result.exitCode != 0) {
     throw ProcessException(
@@ -109,9 +112,40 @@ Iterable<File> _markdownFiles(Directory root) {
   }
   return (result.stdout as String)
       .split('\x00')
-      .where((path) => path.isNotEmpty)
-      .map((path) => File('${root.path}/$path'))
-      .where((file) => file.existsSync());
+      .where(
+        (path) => path.isNotEmpty && File('${root.path}/$path').existsSync(),
+      )
+      .toList();
+}
+
+/// Adds the folders of [files]. The repository itself is an empty path.
+Set<String> _withFolders(List<String> files) {
+  final paths = {'', ...files};
+  for (final file in files) {
+    for (var i = file.indexOf('/'); i != -1; i = file.indexOf('/', i + 1)) {
+      paths.add(file.substring(0, i));
+    }
+  }
+  return paths;
+}
+
+/// The path that [link] in the file [from] leads to, or null outside the
+/// repository.
+String? _resolve(String from, String link) {
+  final parts = from.split('/')..removeLast();
+  for (final part in link.split('/')) {
+    if (part.isEmpty || part == '.') {
+      continue;
+    }
+    if (part != '..') {
+      parts.add(part);
+    } else if (parts.isEmpty) {
+      return null;
+    } else {
+      parts.removeLast();
+    }
+  }
+  return parts.join('/');
 }
 
 String _relativePath(Directory root, File file) {

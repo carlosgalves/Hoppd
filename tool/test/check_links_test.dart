@@ -52,6 +52,31 @@ void main() {
 
     expect(findBrokenLinks(root), isEmpty);
   });
+
+  for (final item in ['-', '1.', '> *']) {
+    test('links after a code block in a list item "$item" are read', () {
+      _write(root, 'a.md', '$item ```md\n  [b](one.md)\n  ```\n[c](two.md)\n');
+
+      expect(findBrokenLinks(root), ['a.md: two.md']);
+    });
+  }
+
+  test('a link to a file that Git ignores is broken', () {
+    _write(root, '.gitignore', 'ignored.md\nclone/\n');
+    _write(root, 'ignored.md', '');
+    _write(root, 'clone/b.md', '');
+    _write(root, 'a.md', '[b](ignored.md) [c](clone/)\n');
+
+    expect(findBrokenLinks(root), ['a.md: clone/', 'a.md: ignored.md']);
+  });
+
+  test('links to folders and to the repository itself work', () {
+    _write(root, 'docs/guide/b.md', '[c](../) [d](../..) [e](/x)\n');
+    _write(root, 'docs/guide/x', '');
+    _write(root, 'a.md', '[b](docs/guide/) [c](./docs)\n');
+
+    expect(findBrokenLinks(root), isEmpty);
+  });
 }
 
 void _write(Directory root, String relativePath, String contents) {

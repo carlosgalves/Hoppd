@@ -81,12 +81,6 @@ String? _reasonIfForbidden(String fromPath, String importUri) {
     if (_isJson(importUri)) {
       return 'Domain code depends on no JSON code';
     }
-    if (_isDataLayer(importUri, fromPath)) {
-      return 'Domain code depends on no Data layer';
-    }
-    if (_importTargetPath(fromPath, importUri)?.startsWith('apps/') ?? false) {
-      return 'Domain code depends on no app';
-    }
   }
 
   if (_isBloc(fromPath)) {
@@ -104,8 +98,9 @@ String? _reasonIfForbidden(String fromPath, String importUri) {
     }
   }
 
-  if (_isPresentation(fromPath) && _isDataLayer(importUri, fromPath)) {
-    return 'Presentation code may not import the Data layer';
+  final otherLayer = _otherLayer(fromPath, importUri);
+  if (otherLayer != null) {
+    return otherLayer;
   }
 
   final foreignSrc = _foreignPackageSrc(fromPath, importUri);
@@ -132,8 +127,36 @@ bool _importsDataLocal(String importUri, String fromPath) {
 
 bool _isDomain(String path) => path.startsWith('packages/domain/lib/');
 
+bool _isDomainPackage(String path) => path.startsWith('packages/domain/');
+
+bool _isData(String path) => path.startsWith('packages/data/');
+
 bool _isPresentation(String path) =>
+    path.startsWith('packages/design_system/') ||
     RegExp('^apps/[^/]+/lib/presentation/').hasMatch(path);
+
+/// Presentation and Data know only the Domain, and the Domain knows neither.
+String? _otherLayer(String fromPath, String importUri) {
+  final target = _importTargetPath(fromPath, importUri) ?? '';
+  // Only an app connects the layers, so no package may import one.
+  final isPresentationOrApp =
+      _isPresentation(target) || target.startsWith('apps/');
+  if (_isDomainPackage(fromPath) && (_isData(target) || isPresentationOrApp)) {
+    return 'The Domain layer may not import another layer';
+  }
+  if (_isDomain(fromPath) && target.startsWith('packages/test_support/')) {
+    return 'The Domain layer may not import another package of Hoppd';
+  }
+  if (_isData(fromPath) && (isPresentationOrApp || _isBlocPackage(importUri))) {
+    return 'The Data layer may not import the Presentation layer';
+  }
+  if (_isPresentation(fromPath) &&
+      (_isData(target) || _isSupabase(importUri) || _isDrift(importUri))) {
+    return 'The Presentation layer may not import the Data layer, '
+        'Supabase or drift';
+  }
+  return null;
+}
 
 bool _isBloc(String path) =>
     path.endsWith('_bloc.dart') || path.endsWith('_cubit.dart');
@@ -152,6 +175,9 @@ bool _isSupabase(String importUri) => RegExp(
 
 bool _isDrift(String importUri) =>
     RegExp('^package:drift(_[^/]+)?/').hasMatch(importUri);
+
+bool _isBlocPackage(String importUri) =>
+    RegExp('^package:(flutter_)?bloc/').hasMatch(importUri);
 
 bool _isJson(String importUri) =>
     importUri == 'dart:convert' ||

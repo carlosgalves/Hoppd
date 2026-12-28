@@ -303,6 +303,112 @@ void main() {
 
     expect(_uris(nested), ['dart:ui']);
   });
+
+  test('NFR-32: a screen may not import Supabase', () {
+    _write(
+      root,
+      'apps/hoppd/lib/presentation/ratings/rate_beer_screen.dart',
+      "import 'package:supabase_flutter/supabase_flutter.dart';\n",
+    );
+
+    expect(_uris(root), ['package:supabase_flutter/supabase_flutter.dart']);
+  });
+
+  test('NFR-32: a screen may not import drift', () {
+    _write(
+      root,
+      'apps/hoppd/lib/presentation/ratings/rate_beer_screen.dart',
+      "import 'package:drift/drift.dart';\n",
+    );
+
+    expect(_uris(root), ['package:drift/drift.dart']);
+  });
+
+  test('NFR-32: design_system may not import the Data layer', () {
+    _write(
+      root,
+      'packages/design_system/lib/src/widgets/hoppd_button.dart',
+      "import 'package:data_remote/data_remote.dart';\n",
+    );
+
+    expect(_uris(root), ['package:data_remote/data_remote.dart']);
+  });
+
+  test('NFR-32: the Data layer may not import design_system', () {
+    _write(
+      root,
+      'packages/data/remote/lib/src/ratings/remote_rating_repository.dart',
+      "import 'package:design_system/design_system.dart';\n",
+    );
+
+    expect(_uris(root), ['package:design_system/design_system.dart']);
+  });
+
+  test('NFR-32: the Data layer may not import an app', () {
+    _write(
+      root,
+      'packages/data/remote/lib/src/ratings/remote_rating_repository.dart',
+      "import 'package:hoppd/presentation/ratings/rate_beer_screen.dart';\n",
+    );
+
+    expect(_uris(root), [
+      'package:hoppd/presentation/ratings/rate_beer_screen.dart',
+    ]);
+  });
+
+  test('NFR-32: the Data layer may not import Bloc', () {
+    _write(
+      root,
+      'packages/data/remote/lib/src/ratings/remote_rating_repository.dart',
+      "import 'package:flutter_bloc/flutter_bloc.dart';\n",
+    );
+
+    expect(_uris(root), ['package:flutter_bloc/flutter_bloc.dart']);
+  });
+
+  test("NFR-32: the Domain's tests may not import the Data layer", () {
+    _write(
+      root,
+      'packages/domain/test/catalog/beer_test.dart',
+      "import 'package:data_remote/data_remote.dart';\n",
+    );
+
+    expect(_uris(root), ['package:data_remote/data_remote.dart']);
+  });
+
+  test('NFR-32: domain importing test_support is forbidden', () {
+    _write(
+      root,
+      'packages/domain/lib/src/catalog/beer.dart',
+      "import 'package:test_support/test_support.dart';\n",
+    );
+
+    expect(_uris(root), ['package:test_support/test_support.dart']);
+  });
+
+  test(
+    'NFR-32: each layer may import the Domain, and an app connects them',
+    () {
+      for (final path in [
+        'apps/hoppd/lib/presentation/ratings/rate_beer_screen.dart',
+        'packages/data/remote/lib/src/ratings/remote_rating_repository.dart',
+      ]) {
+        _write(root, path, "import 'package:domain/ratings.dart';\n");
+      }
+      _write(
+        root,
+        'apps/hoppd/lib/app/dependencies_web.dart',
+        "import 'package:data_remote/data_remote.dart';\n",
+      );
+      _write(
+        root,
+        'packages/domain/test/catalog/beer_test.dart',
+        "import 'package:test_support/test_support.dart';\n",
+      );
+
+      expect(findForbiddenImports(root), isEmpty);
+    },
+  );
 }
 
 List<String> _uris(Directory root) {
