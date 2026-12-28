@@ -58,6 +58,8 @@ cd apps/backoffice
 flutter run -d chrome
 ```
 
+In Android Studio, open the repository root. The run configurations **Hoppd on Android**, **Hoppd in Chrome** and **Backoffice in Chrome** start the same three launches. Copy `apps/hoppd/.env` first. Choose an Android device or Chrome, then Run.
+
 The production Android app uses `--flavor production`. Its application ID is temporary: `app.hoppd.hoppd`. The local app is `app.hoppd.hoppd.local`, so both can be installed together.
 
 ## Local server

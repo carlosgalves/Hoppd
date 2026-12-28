@@ -30,6 +30,7 @@ Hoppd/
 │   ├── ISSUE_TEMPLATE/             one for each type of issue
 │   ├── pull_request_template.md    one for every pull request
 │   └── workflows/
+├── .run/                           Android Studio launches for both apps
 ├── .scratch/                       specs in progress and working files
 ├── pubspec.yaml                    the workspace: lists the apps and packages
 ├── pubspec.lock                    one for the whole workspace
