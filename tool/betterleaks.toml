@@ -1,6 +1,18 @@
 # Tests are not scanned: they hold made-up passwords that look like real ones.
+# Edge Function tests sit beside the function, as `*.test.ts`.
 prefilter = '''
-matchesAny(attributes["path"], [`(?:^|/)(?:tests?|integration_test)/`])
+matchesAny(attributes["path"], [`(?:^|/)(?:tests?|integration_test)/`, `\.test\.ts$`])
+'''
+
+# "Show password" and "Hide password" are labels on the password field, not secrets.
+filter = '''
+matchesAny(attributes["path"], [`(?:^|/)apps/hoppd/lib/l10n/`]) &&
+containsAny(finding["secret"], [
+  "Show password",
+  "Hide password",
+  "Mostrar palavra-passe",
+  "Ocultar palavra-passe"
+])
 '''
 
 [extend]

@@ -64,7 +64,12 @@ Set<String> _testedRules(Directory root) {
 
 Iterable<File> _testFiles(Directory root) {
   final files = <File>[];
-  for (final relative in ['packages', 'apps', 'supabase/tests']) {
+  for (final relative in [
+    'packages',
+    'apps',
+    'supabase/tests',
+    'supabase/functions',
+  ]) {
     final directory = Directory('${root.path}/$relative');
     if (!directory.existsSync()) {
       continue;
@@ -76,7 +81,9 @@ Iterable<File> _testFiles(Directory root) {
         if (path.contains('/.dart_tool/') || path.contains('/build/')) {
           return false;
         }
-        return path.endsWith('_test.dart') || path.endsWith('.test.sql');
+        return path.endsWith('_test.dart') ||
+            path.endsWith('.test.sql') ||
+            path.endsWith('.test.ts');
       }),
     );
   }

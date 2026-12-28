@@ -100,6 +100,21 @@ void main() {
     expect(rulesWithoutTests(root), isEmpty);
   });
 
+  test('NFR-33: an Edge Function test can name the rule', () {
+    _write(
+      root,
+      'docs/requirements/accounts/README.md',
+      '- **R-ACC-09** Signing up with email in the web app requires a CAPTCHA.\n',
+    );
+    _write(
+      root,
+      'supabase/functions/sign_up/index.test.ts',
+      'Deno.test("R-ACC-09: a missing CAPTCHA is refused on the web", () {});\n',
+    );
+
+    expect(rulesWithoutTests(root), isEmpty);
+  });
+
   test('NFR-33: a database test can name the rule', () {
     _write(
       root,
