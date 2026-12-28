@@ -27,7 +27,8 @@ class HoppdFlag extends StatefulWidget {
 }
 
 class _HoppdFlagState extends State<HoppdFlag> {
-  late String _asset = HoppdFlag.assetFor(widget.countryCode);
+  // Start on the question mark so a missing file is never requested.
+  String _asset = HoppdFlag.unknownAsset;
 
   @override
   void initState() {
@@ -39,6 +40,7 @@ class _HoppdFlagState extends State<HoppdFlag> {
   void didUpdateWidget(HoppdFlag oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.countryCode != widget.countryCode) {
+      _asset = HoppdFlag.unknownAsset;
       unawaited(_resolve());
     }
   }
@@ -46,12 +48,10 @@ class _HoppdFlagState extends State<HoppdFlag> {
   Future<void> _resolve() async {
     final wanted = HoppdFlag.assetFor(widget.countryCode);
     final exists = await _exists(wanted);
-    if (!mounted) {
+    if (!mounted || HoppdFlag.assetFor(widget.countryCode) != wanted) {
       return;
     }
-    setState(() {
-      _asset = exists ? wanted : HoppdFlag.unknownAsset;
-    });
+    setState(() => _asset = exists ? wanted : HoppdFlag.unknownAsset);
   }
 
   static Future<bool> _exists(String asset) async {

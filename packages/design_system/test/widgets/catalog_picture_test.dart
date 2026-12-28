@@ -72,6 +72,16 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(tester.getSize(find.byType(HoppdBreweryLogo)), const Size(96, 96));
+
+    await tester.pumpWidget(
+      hoppdApp(
+        child: HoppdBreweryLogo(
+          image: MemoryImage(Uint8List.fromList([0, 1, 2])),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(tester.getSize(find.byType(HoppdBreweryLogo)), Size.zero);
   });
 
   testWidgets(
@@ -86,6 +96,8 @@ void main() {
       await tester.pumpWidget(
         hoppdApp(child: const HoppdFlag(countryCode: 'zz')),
       );
+      await tester.pump();
+      expect(_flagAsset(tester), contains('xx.svg'));
       await tester.pumpAndSettle();
       expect(_flagAsset(tester), contains('xx.svg'));
 

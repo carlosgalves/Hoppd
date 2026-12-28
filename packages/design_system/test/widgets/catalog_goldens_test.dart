@@ -155,7 +155,7 @@ void main() {
                   fieldMax: 100,
                   unboundedMaxLabel: '15%+',
                   format: (value) => '${value.toStringAsFixed(1)}%',
-                  onChanged: (_, _) {},
+                  onChanged: ({required from, required to}) {},
                 ),
                 const SizedBox(height: 16),
                 const HoppdFact(name: 'ABV', value: '5.2%'),

@@ -50,6 +50,8 @@ class _HoppdChoiceState extends State<HoppdChoice> {
         : colors.background;
     final border = widget.isChosen ? colors.link : colors.outline;
     final foreground = widget.isChosen ? colors.onPrimary : colors.text;
+    final iconSize = MediaQuery.textScalerOf(context)
+        .scale(spacing.iconBesideNote);
 
     return Semantics(
       button: true,
@@ -76,47 +78,71 @@ class _HoppdChoiceState extends State<HoppdChoice> {
         },
         child: GestureDetector(
           onTap: _enabled ? _activate : null,
-          child: ConstrainedBox(
-            constraints: BoxConstraints(minHeight: spacing.touchTarget),
-            child: Center(
-              child: HoppdFocusRing(
-                focused: _focused,
-                corner: spacing.cornerControl,
-                child: AnimatedContainer(
-                  duration: motion.duration(context, motion.tap),
-                  curve: motion.curve,
-                  padding: EdgeInsets.symmetric(
-                    horizontal: spacing.space12,
-                    vertical: spacing.space8,
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              return Align(
+                widthFactor: 1,
+                heightFactor: 1,
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                    minWidth: spacing.touchTarget,
+                    minHeight: spacing.touchTarget,
+                    maxWidth: constraints.maxWidth,
                   ),
-                  decoration: BoxDecoration(
-                    color: fill,
-                    borderRadius: BorderRadius.circular(spacing.cornerControl),
-                    border: Border.all(
-                      color: border,
-                      width: widget.isChosen ? 2 : 1,
+                  child: HoppdFocusRing(
+                    focused: _focused,
+                    corner: spacing.cornerControl,
+                    child: AnimatedContainer(
+                      duration: motion.duration(context, motion.tap),
+                      curve: motion.curve,
+                      padding: EdgeInsets.symmetric(
+                        horizontal: spacing.space12,
+                        vertical: spacing.space8,
+                      ),
+                      decoration: BoxDecoration(
+                        color: fill,
+                        borderRadius: BorderRadius.circular(
+                          spacing.cornerControl,
+                        ),
+                        border: Border.all(
+                          color: border,
+                          width: widget.isChosen ? 2 : 1,
+                        ),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (widget.isChosen) ...[
+                            Icon(
+                              Icons.check,
+                              size: iconSize,
+                              color: foreground,
+                            ),
+                            SizedBox(width: spacing.space4),
+                          ],
+                          Flexible(
+                            child: Text(
+                              widget.label,
+                              style: typography.label.copyWith(
+                                color: foreground,
+                              ),
+                            ),
+                          ),
+                          if (widget.isInUse) ...[
+                            SizedBox(width: spacing.space4),
+                            Icon(
+                              Icons.close,
+                              size: iconSize,
+                              color: foreground,
+                            ),
+                          ],
+                        ],
+                      ),
                     ),
                   ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      if (widget.isChosen) ...[
-                        Icon(Icons.check, size: 18, color: foreground),
-                        SizedBox(width: spacing.space4),
-                      ],
-                      Text(
-                        widget.label,
-                        style: typography.label.copyWith(color: foreground),
-                      ),
-                      if (widget.isInUse) ...[
-                        SizedBox(width: spacing.space4),
-                        Icon(Icons.close, size: 18, color: foreground),
-                      ],
-                    ],
-                  ),
                 ),
-              ),
-            ),
+              );
+            },
           ),
         ),
       ),

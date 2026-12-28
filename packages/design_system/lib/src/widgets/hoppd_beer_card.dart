@@ -1,6 +1,7 @@
 import 'package:design_system/src/theme/hoppd_colors.dart';
 import 'package:design_system/src/theme/hoppd_spacing.dart';
 import 'package:design_system/src/theme/hoppd_typography.dart';
+import 'package:design_system/src/widgets/hoppd_card_surface.dart';
 import 'package:design_system/src/widgets/hoppd_flag.dart';
 import 'package:design_system/src/widgets/hoppd_link.dart';
 import 'package:design_system/src/widgets/hoppd_photo.dart';
@@ -16,6 +17,7 @@ class HoppdBeerCard extends StatelessWidget {
     required this.onPressed,
     this.image,
     this.style,
+    this.family,
     this.abv,
     this.countryCode,
     this.country,
@@ -29,11 +31,14 @@ class HoppdBeerCard extends StatelessWidget {
   final VoidCallback? onPressed;
   final ImageProvider? image;
   final String? style;
+  final String? family;
   final String? abv;
   final String? countryCode;
   final String? country;
   final HoppdBeerCardForm form;
   final bool isChosen;
+
+  String? get classification => style ?? family;
 
   @override
   Widget build(BuildContext context) {
@@ -63,8 +68,8 @@ class HoppdBeerCard extends StatelessWidget {
   String get _semanticLabel {
     final parts = <String>[name, brewery];
     if (form != HoppdBeerCardForm.small) {
-      if (style != null) {
-        parts.add(style!);
+      if (classification != null) {
+        parts.add(classification!);
       }
       if (abv != null) {
         parts.add(abv!);
@@ -86,21 +91,25 @@ class _LowBody extends StatelessWidget {
   Widget build(BuildContext context) {
     final spacing = HoppdSpacing.of(context);
 
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        SizedBox(
-          width: spacing.breweryCardImage,
-          height: 112,
-          child: HoppdPhoto(image: card.image),
+    return ConstrainedBox(
+      constraints: BoxConstraints(minHeight: spacing.lowBeerCardPhotoHeight),
+      child: IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            SizedBox(
+              width: spacing.breweryCardImage,
+              child: HoppdPhoto(image: card.image),
+            ),
+            Expanded(
+              child: Padding(
+                padding: EdgeInsets.all(spacing.space12),
+                child: _BeerText(card: card, compact: false),
+              ),
+            ),
+          ],
         ),
-        Expanded(
-          child: Padding(
-            padding: EdgeInsets.all(spacing.space12),
-            child: _BeerText(card: card, compact: false),
-          ),
-        ),
-      ],
+      ),
     );
   }
 }
@@ -120,7 +129,9 @@ class _TallBody extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         SizedBox(
-          height: compact ? 120 : 160,
+          height: compact
+              ? spacing.smallBeerCardPhotoHeight
+              : spacing.tallBeerCardPhotoHeight,
           child: HoppdPhoto(image: card.image),
         ),
         Padding(
@@ -144,7 +155,7 @@ class _BeerText extends StatelessWidget {
     final spacing = HoppdSpacing.of(context);
     final typography = HoppdTypography.of(context);
     final styleAndAbv = [
-      if (!compact && card.style != null) card.style,
+      if (!compact && card.classification != null) card.classification,
       if (!compact && card.abv != null) card.abv,
     ].join(', ');
 

@@ -1,6 +1,7 @@
 import 'package:design_system/src/theme/hoppd_colors.dart';
 import 'package:design_system/src/theme/hoppd_spacing.dart';
 import 'package:design_system/src/theme/hoppd_typography.dart';
+import 'package:design_system/src/widgets/hoppd_card_surface.dart';
 import 'package:design_system/src/widgets/hoppd_flag.dart';
 import 'package:design_system/src/widgets/hoppd_link.dart';
 import 'package:flutter/material.dart';
@@ -82,28 +83,44 @@ class HoppdBreweryCard extends StatelessWidget {
                     children: [
                       Text(name, style: typography.bodyStrong),
                       SizedBox(height: spacing.space8),
-                      Row(
-                        children: [
-                          if (countryCode != null) ...[
-                            HoppdFlag(countryCode: countryCode!),
-                            SizedBox(width: spacing.space8),
-                          ],
-                          Flexible(
-                            child: Text(
-                              country,
-                              style: typography.note.copyWith(
-                                color: colors.textMuted,
+                      LayoutBuilder(
+                        builder: (context, constraints) {
+                          return Wrap(
+                            spacing: spacing.space12,
+                            runSpacing: spacing.space4,
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            children: [
+                              ConstrainedBox(
+                                constraints: BoxConstraints(
+                                  maxWidth: constraints.maxWidth,
+                                ),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    if (countryCode != null) ...[
+                                      HoppdFlag(countryCode: countryCode!),
+                                      SizedBox(width: spacing.space8),
+                                    ],
+                                    Flexible(
+                                      child: Text(
+                                        country,
+                                        style: typography.note.copyWith(
+                                          color: colors.textMuted,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
                               ),
-                            ),
-                          ),
-                          SizedBox(width: spacing.space12),
-                          Text(
-                            beerCount,
-                            style: typography.note.copyWith(
-                              color: colors.textMuted,
-                            ),
-                          ),
-                        ],
+                              Text(
+                                beerCount,
+                                style: typography.note.copyWith(
+                                  color: colors.textMuted,
+                                ),
+                              ),
+                            ],
+                          );
+                        },
                       ),
                     ],
                   ),

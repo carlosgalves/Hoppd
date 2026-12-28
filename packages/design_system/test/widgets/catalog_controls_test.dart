@@ -27,6 +27,60 @@ void main() {
     },
   );
 
+  testWidgets('A choice and a small button hug their labels in a row', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(
+      hoppdApp(
+        child: Wrap(
+          spacing: 8,
+          children: [
+            HoppdChoice(label: 'Stout', onPressed: () {}),
+            HoppdSmallButton(label: 'Filters', onPressed: () {}),
+          ],
+        ),
+      ),
+    );
+
+    expect(tester.getSize(find.byType(HoppdChoice)).width, lessThan(160));
+    expect(tester.getSize(find.byType(HoppdSmallButton)).width, lessThan(160));
+    expect(
+      tester.getTopLeft(find.byType(HoppdSmallButton)).dy,
+      tester.getTopLeft(find.byType(HoppdChoice)).dy,
+    );
+  });
+
+  testWidgets('A long choice wraps at 320 px with text at twice its size', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(320, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(
+      hoppdApp(
+        size: const Size(320, 844),
+        textScale: 2,
+        child: HoppdChoice(
+          label: 'Milk Stout / Sweet Stout',
+          isChosen: true,
+          onPressed: () {},
+        ),
+      ),
+    );
+    expect(tester.takeException(), isNull);
+    expect(
+      tester.getSize(find.byType(HoppdChoice)).width,
+      lessThanOrEqualTo(320),
+    );
+  });
+
   testWidgets('Choices, buttons and cards react to touch and keyboard', (
     tester,
   ) async {
@@ -81,5 +135,45 @@ void main() {
       tester.getSize(find.byType(HoppdSmallButton)).height,
       greaterThanOrEqualTo(48),
     );
+  });
+
+  testWidgets('The search field reacts to the keyboard', (tester) async {
+    final controller = TextEditingController();
+    addTearDown(controller.dispose);
+    var submitted = '';
+
+    await tester.pumpWidget(
+      hoppdApp(
+        child: HoppdSearchField(
+          label: 'Search',
+          clearLabel: 'Clear search',
+          controller: controller,
+          onSubmitted: (value) => submitted = value,
+        ),
+      ),
+    );
+
+    await tester.tap(find.byType(TextField));
+    await tester.pump();
+    await tester.enterText(find.byType(TextField), 'bock');
+    await tester.testTextInput.receiveAction(TextInputAction.search);
+    await tester.pump();
+    expect(submitted, 'bock');
+  });
+
+  testWidgets('Icons grow when text is twice its size', (tester) async {
+    await tester.pumpWidget(
+      hoppdApp(
+        textScale: 2,
+        child: HoppdIconButton(
+          icon: Icons.grid_view,
+          label: 'Show as grid',
+          onPressed: () {},
+        ),
+      ),
+    );
+
+    final icon = tester.widget<Icon>(find.byIcon(Icons.grid_view));
+    expect(icon.size, 48);
   });
 }

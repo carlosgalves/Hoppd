@@ -11,8 +11,8 @@ void main() {
   testWidgets(
     'R-CAT-35: the range slider never lets the lower limit pass the upper one, by dragging, keyboard or typing',
     (tester) async {
-      var from = 0.0;
-      var to = 15.0;
+      var lowest = 0.0;
+      var highest = 15.0;
 
       await tester.pumpWidget(
         hoppdApp(
@@ -22,18 +22,18 @@ void main() {
                 min: 0,
                 max: 15,
                 step: 0.5,
-                from: from,
-                to: to,
+                from: lowest,
+                to: highest,
                 fromLabel: 'From',
                 toLabel: 'To',
                 fieldMax: 100,
                 unboundedMaxLabel: '15%+',
                 invalidRangeNote: 'From cannot be above To.',
                 format: (value) => '${value.toStringAsFixed(1)}%',
-                onChanged: (nextFrom, nextTo) {
+                onChanged: ({required from, required to}) {
                   setState(() {
-                    from = nextFrom;
-                    to = nextTo;
+                    lowest = from;
+                    highest = to;
                   });
                 },
               );
@@ -48,12 +48,12 @@ void main() {
         const Offset(80, 0),
       );
       await tester.pumpAndSettle();
-      expect(from, greaterThan(0));
-      expect(from, lessThanOrEqualTo(to));
-      expect(from % 0.5, closeTo(0, 0.001));
+      expect(lowest, greaterThan(0));
+      expect(lowest, lessThanOrEqualTo(highest));
+      expect(lowest % 0.5, closeTo(0, 0.001));
 
-      from = 0;
-      to = 15;
+      lowest = 0;
+      highest = 15;
       await tester.pumpWidget(
         hoppdApp(
           child: StatefulBuilder(
@@ -62,18 +62,18 @@ void main() {
                 min: 0,
                 max: 15,
                 step: 0.5,
-                from: from,
-                to: to,
+                from: lowest,
+                to: highest,
                 fromLabel: 'From',
                 toLabel: 'To',
                 fieldMax: 100,
                 unboundedMaxLabel: '15%+',
                 invalidRangeNote: 'From cannot be above To.',
                 format: (value) => '${value.toStringAsFixed(1)}%',
-                onChanged: (nextFrom, nextTo) {
+                onChanged: ({required from, required to}) {
                   setState(() {
-                    from = nextFrom;
-                    to = nextTo;
+                    lowest = from;
+                    highest = to;
                   });
                 },
               );
@@ -85,8 +85,8 @@ void main() {
       await tester.pump();
       await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
       await tester.pump();
-      expect(from, 0.5);
-      expect(from, lessThanOrEqualTo(to));
+      expect(lowest, 0.5);
+      expect(lowest, lessThanOrEqualTo(highest));
 
       await tester.sendKeyEvent(LogicalKeyboardKey.tab);
       await tester.pump();
@@ -94,22 +94,22 @@ void main() {
         await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
         await tester.pump();
       }
-      expect(to, greaterThanOrEqualTo(from));
+      expect(highest, greaterThanOrEqualTo(lowest));
 
       await tester.enterText(find.byType(TextField).first, '12');
       await tester.enterText(find.byType(TextField).last, '4');
       await tester.testTextInput.receiveAction(TextInputAction.done);
       await tester.pump();
       expect(find.text('From cannot be above To.'), findsOneWidget);
-      expect(from, isNot(12));
+      expect(lowest, isNot(12));
     },
   );
 
   testWidgets(
     'The slider and its fields always agree, also for a value above its end',
     (tester) async {
-      var from = 5.0;
-      var to = 15.0;
+      var lowest = 5.0;
+      var highest = 15.0;
 
       await tester.pumpWidget(
         hoppdApp(
@@ -119,18 +119,18 @@ void main() {
                 min: 0,
                 max: 15,
                 step: 0.5,
-                from: from,
-                to: to,
+                from: lowest,
+                to: highest,
                 fromLabel: 'From',
                 toLabel: 'To',
                 fieldMax: 100,
                 unboundedMaxLabel: '15%+',
                 invalidRangeNote: 'From cannot be above To.',
                 format: (value) => '${value.toStringAsFixed(1)}%',
-                onChanged: (nextFrom, nextTo) {
+                onChanged: ({required from, required to}) {
                   setState(() {
-                    from = nextFrom;
-                    to = nextTo;
+                    lowest = from;
+                    highest = to;
                   });
                 },
               );
@@ -142,19 +142,37 @@ void main() {
       expect(find.text('5.0%'), findsOneWidget);
       expect(find.text('15%+'), findsOneWidget);
 
-      await tester.enterText(find.byType(TextField).last, '20');
-      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.enterText(find.byType(TextField).first, '8');
       await tester.pump();
-      expect(to, 20);
+      expect(lowest, 5);
+      FocusManager.instance.primaryFocus?.unfocus();
+      await tester.pump();
+      expect(lowest, 8);
+      expect(find.text('8.0%'), findsOneWidget);
+
+      await tester.enterText(find.byType(TextField).last, '20');
+      FocusManager.instance.primaryFocus?.unfocus();
+      await tester.pump();
+      expect(highest, 20);
       expect(find.text('20.0%'), findsOneWidget);
       final slider = tester.widget<RangeSlider>(find.byType(RangeSlider));
       expect(slider.values.end, 15);
+
+      await tester.enterText(find.byType(TextField).first, '5.25');
+      await tester.testTextInput.receiveAction(TextInputAction.next);
+      await tester.pump();
+      expect(lowest, 8);
     },
   );
 
   testWidgets('The slider fits at 320 px, with long names (NFR-31)', (
     tester,
   ) async {
+    tester.view.physicalSize = const Size(320, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
     await tester.pumpWidget(
       hoppdApp(
         size: const Size(320, 844),
@@ -168,7 +186,7 @@ void main() {
           fromLabel: 'From',
           toLabel: 'To',
           format: (value) => '${value.toStringAsFixed(1)}%',
-          onChanged: (_, _) {},
+          onChanged: ({required from, required to}) {},
         ),
       ),
     );

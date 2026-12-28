@@ -36,6 +36,7 @@ class _HoppdIconButtonState extends State<HoppdIconButton> {
   Widget build(BuildContext context) {
     final colors = HoppdColors.of(context);
     final spacing = HoppdSpacing.of(context);
+    final iconSize = MediaQuery.textScalerOf(context).scale(spacing.icon);
 
     return Semantics(
       button: true,
@@ -67,7 +68,7 @@ class _HoppdIconButtonState extends State<HoppdIconButton> {
             child: SizedBox(
               width: spacing.touchTarget,
               height: spacing.touchTarget,
-              child: Icon(widget.icon, size: spacing.icon, color: colors.text),
+              child: Icon(widget.icon, size: iconSize, color: colors.text),
             ),
           ),
         ),

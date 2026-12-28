@@ -13,6 +13,7 @@ export 'src/widgets/hoppd_beer_card.dart';
 export 'src/widgets/hoppd_brewery_card.dart';
 export 'src/widgets/hoppd_brewery_logo.dart';
 export 'src/widgets/hoppd_button.dart';
+export 'src/widgets/hoppd_card_surface.dart';
 export 'src/widgets/hoppd_checkbox.dart';
 export 'src/widgets/hoppd_choice.dart';
 export 'src/widgets/hoppd_choice_field.dart';

@@ -41,6 +41,7 @@ class _HoppdChoiceFieldState extends State<HoppdChoiceField> {
     final colors = HoppdColors.of(context);
     final spacing = HoppdSpacing.of(context);
     final typography = HoppdTypography.of(context);
+    final iconSize = MediaQuery.textScalerOf(context).scale(spacing.icon);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -103,7 +104,7 @@ class _HoppdChoiceFieldState extends State<HoppdChoiceField> {
                           ),
                           Icon(
                             Icons.expand_more,
-                            size: spacing.icon,
+                            size: iconSize,
                             color: colors.text,
                           ),
                         ],

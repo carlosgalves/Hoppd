@@ -41,6 +41,8 @@ class _HoppdSmallButtonState extends State<HoppdSmallButton> {
     final spacing = HoppdSpacing.of(context);
     final motion = HoppdMotion.of(context);
     final typography = HoppdTypography.of(context);
+    final iconSize = MediaQuery.textScalerOf(context)
+        .scale(spacing.iconBesideNote);
 
     return Semantics(
       button: true,
@@ -73,41 +75,60 @@ class _HoppdSmallButtonState extends State<HoppdSmallButton> {
                 }
               : null,
           onTapCancel: _enabled ? () => setState(() => _pressed = false) : null,
-          child: ConstrainedBox(
-            constraints: BoxConstraints(minHeight: spacing.touchTarget),
-            child: Center(
-              child: HoppdFocusRing(
-                focused: _focused,
-                corner: spacing.cornerControl,
-                child: AnimatedContainer(
-                  duration: motion.duration(context, motion.tap),
-                  curve: motion.curve,
-                  height: spacing.smallButtonHeight,
-                  padding: EdgeInsets.symmetric(horizontal: spacing.space12),
-                  decoration: BoxDecoration(
-                    color: _pressed && _enabled
-                        ? colors.surface
-                        : colors.background,
-                    borderRadius: BorderRadius.circular(spacing.cornerControl),
-                    border: Border.all(color: colors.outline),
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              return Align(
+                widthFactor: 1,
+                heightFactor: 1,
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                    minWidth: spacing.touchTarget,
+                    minHeight: spacing.touchTarget,
+                    maxWidth: constraints.maxWidth,
                   ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      if (widget.icon != null) ...[
-                        Icon(
-                          widget.icon,
-                          size: spacing.iconBesideNote,
-                          color: colors.text,
+                  child: HoppdFocusRing(
+                    focused: _focused,
+                    corner: spacing.cornerControl,
+                    child: AnimatedContainer(
+                      duration: motion.duration(context, motion.tap),
+                      curve: motion.curve,
+                      constraints: BoxConstraints(
+                        minHeight: spacing.smallButtonHeight,
+                      ),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: spacing.space12,
+                        vertical: spacing.space8,
+                      ),
+                      decoration: BoxDecoration(
+                        color: _pressed && _enabled
+                            ? colors.surface
+                            : colors.background,
+                        borderRadius: BorderRadius.circular(
+                          spacing.cornerControl,
                         ),
-                        SizedBox(width: spacing.space8),
-                      ],
-                      Text(widget.label, style: typography.label),
-                    ],
+                        border: Border.all(color: colors.outline),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (widget.icon != null) ...[
+                            Icon(
+                              widget.icon,
+                              size: iconSize,
+                              color: colors.text,
+                            ),
+                            SizedBox(width: spacing.space8),
+                          ],
+                          Flexible(
+                            child: Text(widget.label, style: typography.label),
+                          ),
+                        ],
+                      ),
+                    ),
                   ),
                 ),
-              ),
-            ),
+              );
+            },
           ),
         ),
       ),

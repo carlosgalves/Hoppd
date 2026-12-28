@@ -6,6 +6,12 @@ import 'package:design_system/src/widgets/hoppd_text_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+/// Called when the lowest or highest value changes.
+typedef HoppdRangeChanged = void Function({
+  required double from,
+  required double to,
+});
+
 /// A lowest and highest value, with From and To fields that stay in step.
 class HoppdRangeSlider extends StatefulWidget {
   const new({
@@ -32,7 +38,7 @@ class HoppdRangeSlider extends StatefulWidget {
   final String fromLabel;
   final String toLabel;
   final String Function(double value) format;
-  final void Function(double from, double to) onChanged;
+  final HoppdRangeChanged onChanged;
   final double? fieldMax;
   final String? unboundedMaxLabel;
   final String? invalidRangeNote;
@@ -46,6 +52,8 @@ class _HoppdRangeSliderState extends State<HoppdRangeSlider> {
   late final TextEditingController _toController;
   final FocusNode _startFocus = FocusNode();
   final FocusNode _endFocus = FocusNode();
+  final FocusNode _fromFieldFocus = FocusNode();
+  final FocusNode _toFieldFocus = FocusNode();
   String? _note;
 
   @override
@@ -53,6 +61,8 @@ class _HoppdRangeSliderState extends State<HoppdRangeSlider> {
     super.initState();
     _fromController = TextEditingController(text: _fromText(widget.from));
     _toController = TextEditingController(text: _toText(widget.to));
+    _fromFieldFocus.addListener(_onFromFieldFocus);
+    _toFieldFocus.addListener(_onToFieldFocus);
   }
 
   @override
@@ -72,6 +82,12 @@ class _HoppdRangeSliderState extends State<HoppdRangeSlider> {
     _toController.dispose();
     _startFocus.dispose();
     _endFocus.dispose();
+    _fromFieldFocus
+      ..removeListener(_onFromFieldFocus)
+      ..dispose();
+    _toFieldFocus
+      ..removeListener(_onToFieldFocus)
+      ..dispose();
     super.dispose();
   }
 
@@ -91,14 +107,18 @@ class _HoppdRangeSliderState extends State<HoppdRangeSlider> {
 
   double _sliderTo() => widget.to.clamp(widget.min, widget.max);
 
+  void _changed({required double from, required double to}) {
+    widget.onChanged(from: from, to: to);
+  }
+
   void _applySlider(RangeValues values) {
     final snappedFrom = _snap(values.start);
     final to = _snap(values.end);
     final from = snappedFrom > to ? to : snappedFrom;
     setState(() => _note = null);
-    widget.onChanged(
-      from,
-      to == widget.max && widget.to > widget.max ? widget.to : to,
+    _changed(
+      from: from,
+      to: to == widget.max && widget.to > widget.max ? widget.to : to,
     );
   }
 
@@ -133,12 +153,30 @@ class _HoppdRangeSliderState extends State<HoppdRangeSlider> {
       final to = limited == widget.max && widget.to > widget.max
           ? widget.to
           : limited;
-      widget.onChanged(_sliderFrom(), to);
+      _changed(from: _sliderFrom(), to: to);
       return;
     }
     final next = _snap(_sliderFrom() + delta);
     final limited = next > _sliderTo() ? _sliderTo() : next;
-    widget.onChanged(limited, widget.to);
+    _changed(from: limited, to: widget.to);
+  }
+
+  String _cleaned(String text) {
+    return text
+        .trim()
+        .replaceAll('%', '')
+        .replaceAll('+', '')
+        .replaceAll(',', '.')
+        .trim();
+  }
+
+  bool _hasAtMostOneDecimal(String text) {
+    final cleaned = _cleaned(text);
+    final separator = cleaned.indexOf('.');
+    if (separator < 0) {
+      return true;
+    }
+    return cleaned.substring(separator + 1).length <= 1;
   }
 
   double? _parse(String text) {
@@ -147,18 +185,31 @@ class _HoppdRangeSliderState extends State<HoppdRangeSlider> {
         trimmed == widget.unboundedMaxLabel) {
       return widget.max;
     }
-    final cleaned = trimmed
-        .replaceAll('%', '')
-        .replaceAll('+', '')
-        .replaceAll(',', '.')
-        .trim();
-    return double.tryParse(cleaned);
+    if (!_hasAtMostOneDecimal(trimmed)) {
+      return null;
+    }
+    return double.tryParse(_cleaned(trimmed));
+  }
+
+  void _onFromFieldFocus() {
+    if (!_fromFieldFocus.hasFocus) {
+      _applyFields();
+    }
+  }
+
+  void _onToFieldFocus() {
+    if (!_toFieldFocus.hasFocus) {
+      _applyFields();
+    }
   }
 
   void _applyFields() {
     final from = _parse(_fromController.text);
     final to = _parse(_toController.text);
     if (from == null || to == null) {
+      _fromController.text = _fromText(widget.from);
+      _toController.text = _toText(widget.to);
+      setState(() => _note = null);
       return;
     }
     final fieldMax = widget.fieldMax ?? widget.max;
@@ -166,6 +217,9 @@ class _HoppdRangeSliderState extends State<HoppdRangeSlider> {
         to < widget.min ||
         from > fieldMax ||
         to > fieldMax) {
+      _fromController.text = _fromText(widget.from);
+      _toController.text = _toText(widget.to);
+      setState(() => _note = null);
       return;
     }
     if (from > to) {
@@ -173,31 +227,16 @@ class _HoppdRangeSliderState extends State<HoppdRangeSlider> {
       return;
     }
     setState(() => _note = null);
-    widget.onChanged(from, to);
+    _changed(from: from, to: to);
   }
 
   double _thumbLeft(double value, double width) {
+    final spacing = HoppdSpacing.of(context);
     final span = widget.max - widget.min;
     final t = span == 0 ? 0.0 : (value - widget.min) / span;
-    const inset = 24.0;
+    final inset = spacing.sliderThumb;
     final track = (width - inset * 2).clamp(0.0, width);
     return inset + t * track - inset;
-  }
-
-  Widget _thumbFocus({required bool end}) {
-    final node = end ? _endFocus : _startFocus;
-    return IgnorePointer(
-      child: Focus(
-        focusNode: node,
-        onFocusChange: (_) => setState(() {}),
-        onKeyEvent: (focusNode, event) => _onThumbKey(end: end, event: event),
-        child: HoppdFocusRing(
-          focused: node.hasFocus,
-          corner: 24,
-          child: const SizedBox(width: 48, height: 48),
-        ),
-      ),
-    );
   }
 
   @override
@@ -217,6 +256,7 @@ class _HoppdRangeSliderState extends State<HoppdRangeSlider> {
             rangeThumbShape: _HoppdRangeThumb(
               fill: colors.primary,
               edge: colors.link,
+              size: spacing.sliderThumb,
             ),
             overlayShape: const RoundSliderOverlayShape(),
             overlayColor: colors.primary.withValues(alpha: 0.12),
@@ -242,12 +282,20 @@ class _HoppdRangeSliderState extends State<HoppdRangeSlider> {
                     Positioned(
                       left: _thumbLeft(_sliderFrom(), constraints.maxWidth),
                       top: 0,
-                      child: _thumbFocus(end: false),
+                      child: _ThumbFocus(
+                        focusNode: _startFocus,
+                        onKeyEvent: (event) =>
+                            _onThumbKey(end: false, event: event),
+                      ),
                     ),
                     Positioned(
                       left: _thumbLeft(_sliderTo(), constraints.maxWidth),
                       top: 0,
-                      child: _thumbFocus(end: true),
+                      child: _ThumbFocus(
+                        focusNode: _endFocus,
+                        onKeyEvent: (event) =>
+                            _onThumbKey(end: true, event: event),
+                      ),
                     ),
                   ],
                 ),
@@ -263,6 +311,7 @@ class _HoppdRangeSliderState extends State<HoppdRangeSlider> {
               child: HoppdTextField(
                 label: widget.fromLabel,
                 controller: _fromController,
+                focusNode: _fromFieldFocus,
                 keyboardType: const TextInputType.numberWithOptions(
                   decimal: true,
                 ),
@@ -275,6 +324,7 @@ class _HoppdRangeSliderState extends State<HoppdRangeSlider> {
               child: HoppdTextField(
                 label: widget.toLabel,
                 controller: _toController,
+                focusNode: _toFieldFocus,
                 keyboardType: const TextInputType.numberWithOptions(
                   decimal: true,
                 ),
@@ -293,14 +343,48 @@ class _HoppdRangeSliderState extends State<HoppdRangeSlider> {
   }
 }
 
+class _ThumbFocus extends StatefulWidget {
+  const new({required this.focusNode, required this.onKeyEvent});
+
+  final FocusNode focusNode;
+  final KeyEventResult Function(KeyEvent event) onKeyEvent;
+
+  @override
+  State<_ThumbFocus> createState() => _ThumbFocusState();
+}
+
+class _ThumbFocusState extends State<_ThumbFocus> {
+  @override
+  Widget build(BuildContext context) {
+    final spacing = HoppdSpacing.of(context);
+
+    return IgnorePointer(
+      child: Focus(
+        focusNode: widget.focusNode,
+        onFocusChange: (_) => setState(() {}),
+        onKeyEvent: (node, event) => widget.onKeyEvent(event),
+        child: HoppdFocusRing(
+          focused: widget.focusNode.hasFocus,
+          corner: spacing.sliderThumb,
+          child: SizedBox(
+            width: spacing.touchTarget,
+            height: spacing.touchTarget,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class _HoppdRangeThumb extends RangeSliderThumbShape {
-  const new({required this.fill, required this.edge});
+  const new({required this.fill, required this.edge, required this.size});
 
   final Color fill;
   final Color edge;
+  final double size;
 
   @override
-  Size getPreferredSize(bool isEnabled, bool isDiscrete) => const Size(24, 24);
+  Size getPreferredSize(bool isEnabled, bool isDiscrete) => Size(size, size);
 
   @override
   void paint(
@@ -318,11 +402,12 @@ class _HoppdRangeThumb extends RangeSliderThumbShape {
     Thumb? thumb,
     bool? isPressed,
   }) {
+    final radius = size / 2;
     context.canvas
-      ..drawCircle(center, 12, Paint()..color = fill)
+      ..drawCircle(center, radius, Paint()..color = fill)
       ..drawCircle(
         center,
-        12,
+        radius,
         Paint()
           ..color = edge
           ..style = PaintingStyle.stroke

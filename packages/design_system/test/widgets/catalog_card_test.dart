@@ -33,6 +33,19 @@ void main() {
           child: HoppdBeerCard(
             name: 'Super Bock Original',
             brewery: 'Super Bock Group',
+            image: MemoryImage(Uint8List.fromList([0, 1, 2])),
+            onPressed: () {},
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(_bottleFinder(), findsOneWidget);
+
+      await tester.pumpWidget(
+        hoppdApp(
+          child: HoppdBeerCard(
+            name: 'Super Bock Original',
+            brewery: 'Super Bock Group',
             style: 'Pale Lager',
             abv: '5.2%',
             country: 'Portugal',
@@ -44,6 +57,69 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Pale Lager, 5.2%'), findsOneWidget);
       expect(find.text('Portugal'), findsOneWidget);
+    },
+  );
+
+  testWidgets('R-CAT-06: a beer card shows the display name', (tester) async {
+    await tester.pumpWidget(
+      hoppdApp(
+        child: HoppdBeerCard(
+          name: 'Super Bock Original',
+          brewery: 'Super Bock Group',
+          onPressed: () {},
+        ),
+      ),
+    );
+
+    expect(find.text('Super Bock Original'), findsOneWidget);
+    expect(find.text('Super Bock'), findsNothing);
+  });
+
+  testWidgets('R-CAT-07: a beer card shows the name as given, untranslated', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      hoppdApp(
+        child: HoppdBeerCard(
+          name: 'Amber Quay Pale',
+          brewery: 'Harbour Lights Brewing',
+          onPressed: () {},
+        ),
+      ),
+    );
+
+    expect(find.text('Amber Quay Pale'), findsOneWidget);
+    expect(find.text('Amber Quay Pale Ale'), findsNothing);
+  });
+
+  testWidgets(
+    'R-CAT-43: a beer card shows the style, or the family when there is no style',
+    (tester) async {
+      await tester.pumpWidget(
+        hoppdApp(
+          child: HoppdBeerCard(
+            name: 'Super Bock Original',
+            brewery: 'Super Bock Group',
+            family: 'Pale Lager',
+            onPressed: () {},
+          ),
+        ),
+      );
+      expect(find.text('Pale Lager'), findsOneWidget);
+
+      await tester.pumpWidget(
+        hoppdApp(
+          child: HoppdBeerCard(
+            name: 'Super Bock Original',
+            brewery: 'Super Bock Group',
+            style: 'Pilsner',
+            family: 'Pale Lager',
+            onPressed: () {},
+          ),
+        ),
+      );
+      expect(find.text('Pilsner'), findsOneWidget);
+      expect(find.text('Pale Lager'), findsNothing);
     },
   );
 
@@ -202,6 +278,32 @@ void main() {
     expect(find.text('<b>Super Bock</b>'), findsOneWidget);
   });
 
+  testWidgets('The low beer card photo fills the card', (tester) async {
+    await tester.pumpWidget(
+      hoppdApp(
+        child: HoppdBeerCard(
+          name: 'A very long beer name that wraps onto another line',
+          brewery: 'Super Bock Group',
+          style: 'Pale Lager',
+          abv: '5.2%',
+          country: 'Portugal',
+          countryCode: 'pt',
+          onPressed: () {},
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(
+      tester.getSize(find.byType(HoppdPhoto)).height,
+      greaterThanOrEqualTo(112),
+    );
+    expect(
+      tester.getSize(find.byType(HoppdPhoto)).height,
+      closeTo(tester.getSize(find.byType(HoppdBeerCard)).height, 4),
+    );
+  });
+
   testWidgets('Cards fit at 320 px, with long names (NFR-31)', (tester) async {
     tester.view.physicalSize = const Size(320, 844);
     tester.view.devicePixelRatio = 1;
@@ -229,6 +331,23 @@ void main() {
       tester.getSize(find.byType(HoppdBeerCard)).width,
       lessThanOrEqualTo(320),
     );
+
+    await tester.pumpWidget(
+      hoppdApp(
+        size: const Size(320, 844),
+        textScale: 2,
+        child: HoppdBreweryCard(
+          name: 'Super Bock Group',
+          country: 'Portugal',
+          countryCode: 'pt',
+          beerCount: '18 beers',
+          onPressed: () {},
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(tester.getSize(find.text('Portugal')).width, greaterThan(40));
   });
 }
 

@@ -67,6 +67,7 @@ class _HoppdSearchFieldState extends State<HoppdSearchField> {
     final colors = HoppdColors.of(context);
     final spacing = HoppdSpacing.of(context);
     final hasText = _controller.text.isNotEmpty;
+    final iconSize = MediaQuery.textScalerOf(context).scale(spacing.icon);
 
     return HoppdTextField(
       label: widget.label,
@@ -75,7 +76,7 @@ class _HoppdSearchFieldState extends State<HoppdSearchField> {
       onChanged: widget.onChanged,
       onSubmitted: widget.onSubmitted,
       textInputAction: TextInputAction.search,
-      leading: Icon(Icons.search, size: spacing.icon, color: colors.text),
+      leading: Icon(Icons.search, size: iconSize, color: colors.text),
       trailing: hasText
           ? HoppdIconButton(
               icon: Icons.close,
