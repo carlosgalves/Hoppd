@@ -2,6 +2,7 @@
   "@@locale": "en",
   "appTitle": "Hoppd",
   "commonTryAgain": "Try again",
+  "commonBack": "Back",
   "missingSettingsTitle": "Hoppd can't start",
   "missingSettingsMessage": "The setting {name} is missing.",
   "@missingSettingsMessage": {
@@ -28,5 +29,15 @@
   "failureAllowanceUsed": "The allowance is used up.",
   "failureOutsideServiceFailed": "This part isn't available. The rest of Hoppd keeps working.",
   "failureTemporarilyUnavailable": "This is temporarily unavailable.",
-  "failureUnexpected": "Hoppd ran into a problem."
+  "failureUnexpected": "Hoppd ran into a problem.",
+  "navigationHome": "Home",
+  "navigationSearch": "Search",
+  "navigationShelves": "Shelves",
+  "navigationProfile": "Profile",
+  "navigationAdd": "Add",
+  "addMenuRateBeer": "Rate a beer",
+  "addMenuAddBeer": "Add a missing beer",
+  "addMenuScanBeer": "Scan a beer",
+  "beerPlaceholderTitle": "Beer",
+  "beerPlaceholderOpen": "Open a beer"
 }

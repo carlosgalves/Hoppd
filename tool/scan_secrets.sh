@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Scans the files Git would publish, and the Git history, for secrets.
+# Scans the files Git would publish, and the history of the current branch,
+# for secrets. Other local branches are left out: they are not this change.
 # Ignored files such as .env are left out: they are meant to hold secrets and
 # are never published. Tests are left out too, in betterleaks.toml. Findings
 # hide the secret itself.
@@ -45,7 +46,7 @@ if (( files_code > status )); then
 fi
 
 history_code=0
-betterleaks git . --config "${config}" --redact --no-banner || history_code=$?
+betterleaks git . --config "${config}" --redact --no-banner --revision HEAD || history_code=$?
 if (( history_code > status )); then
   status="${history_code}"
 fi

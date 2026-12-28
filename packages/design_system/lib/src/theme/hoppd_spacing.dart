@@ -31,6 +31,15 @@ class HoppdSpacing extends ThemeExtension<HoppdSpacing> {
   double get formGroupGap => 12;
   double get formSectionGap => 24;
 
+  double get navigationBarHeight => 72;
+  double get navigationSideWidth => 88;
+  double get topBarHeight => 64;
+  double get addButtonPhone => 56;
+  double get addButtonBar => 44;
+  double get addButtonRise => 20;
+  double get addMenuWidth => 256;
+  double get addMenuRowHeight => 52;
+
   /// A ring 4 away from a control with corners of 12 has corners of 16.
   double focusRingCorner(double controlCorner) => controlCorner + focusRingGap;
 

@@ -2,6 +2,7 @@
   "@@locale": "pt",
   "appTitle": "Hoppd",
   "commonTryAgain": "Tentar novamente",
+  "commonBack": "Voltar",
   "missingSettingsTitle": "O Hoppd não consegue iniciar",
   "missingSettingsMessage": "Falta a definição {name}.",
   "@missingSettingsMessage": {
@@ -28,5 +29,15 @@
   "failureAllowanceUsed": "O limite disponível esgotou-se.",
   "failureOutsideServiceFailed": "Esta parte não está disponível. O resto do Hoppd continua a funcionar.",
   "failureTemporarilyUnavailable": "Isto está temporariamente indisponível.",
-  "failureUnexpected": "O Hoppd encontrou um problema."
+  "failureUnexpected": "O Hoppd encontrou um problema.",
+  "navigationHome": "Início",
+  "navigationSearch": "Pesquisar",
+  "navigationShelves": "Prateleiras",
+  "navigationProfile": "Perfil",
+  "navigationAdd": "Adicionar",
+  "addMenuRateBeer": "Classificar uma cerveja",
+  "addMenuAddBeer": "Adicionar uma cerveja em falta",
+  "addMenuScanBeer": "Ler um código de barras",
+  "beerPlaceholderTitle": "Cerveja",
+  "beerPlaceholderOpen": "Abrir uma cerveja"
 }
