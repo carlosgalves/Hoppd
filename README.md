@@ -31,18 +31,24 @@ Needs Flutter 3.47.5.
 flutter pub get
 ```
 
+Copy the app's settings, then fill `SUPABASE_PUBLISHABLE_KEY` from `supabase status`:
+
+```bash
+cp apps/hoppd/.env.example apps/hoppd/.env
+```
+
 The app on Android, as the local install:
 
 ```bash
 cd apps/hoppd
-flutter run --flavor local -t lib/main_android.dart
+flutter run --flavor local -t lib/main_android.dart --dart-define-from-file=.env
 ```
 
 The app in Chrome:
 
 ```bash
 cd apps/hoppd
-flutter run -d chrome -t lib/main_web.dart
+flutter run -d chrome -t lib/main_web.dart --dart-define-from-file=.env
 ```
 
 The Backoffice in Chrome:

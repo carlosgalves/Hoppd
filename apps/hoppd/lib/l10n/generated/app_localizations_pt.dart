@@ -1,0 +1,92 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Portuguese (`pt`).
+class AppLocalizationsPt extends AppLocalizations {
+  AppLocalizationsPt([String locale = 'pt']) : super(locale);
+
+  @override
+  String get appTitle => 'Hoppd';
+
+  @override
+  String get commonTryAgain => 'Tentar novamente';
+
+  @override
+  String get missingSettingsTitle => 'O Hoppd não consegue iniciar';
+
+  @override
+  String missingSettingsMessage(String name) {
+    return 'Falta a definição $name.';
+  }
+
+  @override
+  String get unexpectedErrorTitle => 'O Hoppd encontrou um problema';
+
+  @override
+  String get unexpectedErrorMessage =>
+      'Tente novamente. Se continuar a acontecer, indique esta referência:';
+
+  @override
+  String get failureNoConnection => 'Sem ligação. Tente novamente.';
+
+  @override
+  String get failureSignedOut => 'Inicie sessão e volte ao sítio onde estava.';
+
+  @override
+  String get failureNotFound => 'Isto não está disponível.';
+
+  @override
+  String get failureChanged =>
+      'Outra pessoa alterou isto. Veja a nova versão antes de escolher de novo.';
+
+  @override
+  String get failureBreaksRule => 'Isto não pode ser guardado.';
+
+  @override
+  String get failureUsernameTaken => 'Esse nome de utilizador já existe.';
+
+  @override
+  String get failureEmailTaken => 'Esse endereço de email já existe.';
+
+  @override
+  String get failureUsernameNotAllowed =>
+      'Esse nome de utilizador não é permitido.';
+
+  @override
+  String get failurePasswordNotAllowed => 'Essa palavra-passe não é permitida.';
+
+  @override
+  String get failureNotAdult => 'Precisa de ter 18 anos ou mais.';
+
+  @override
+  String get failureCaptchaFailed =>
+      'A verificação de que é uma pessoa falhou. Tente novamente.';
+
+  @override
+  String get failureInvalidBarcode => 'Esse código de barras não é válido.';
+
+  @override
+  String get failureLimitReached => 'O limite foi atingido.';
+
+  @override
+  String get failureTooManyAttempts =>
+      'Demasiadas tentativas. Tente novamente mais tarde.';
+
+  @override
+  String get failureAllowanceUsed => 'O limite disponível esgotou-se.';
+
+  @override
+  String get failureOutsideServiceFailed =>
+      'Esta parte não está disponível. O resto do Hoppd continua a funcionar.';
+
+  @override
+  String get failureTemporarilyUnavailable =>
+      'Isto está temporariamente indisponível.';
+
+  @override
+  String get failureUnexpected => 'O Hoppd encontrou um problema.';
+}
