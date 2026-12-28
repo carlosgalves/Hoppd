@@ -1,6 +1,6 @@
 # Environments
 
-Status: Draft (2026-12-27). Local Supabase runs with an empty schema and Hoppd's sign-in settings. The production project exists, but its [settings and accounts](#production-supabase-step-by-step) are not finished.
+Status: Draft (2026-12-28). Local Supabase runs with profiles, the Catalog tables and Hoppd's sign-in settings. The production project exists, but its [settings and accounts](#production-supabase-step-by-step) are not finished.
 
 There are two environments, **local** and **production**, and no staging. The decision is in [ADR 0010](../adr/0010-local-and-production-environments.md). CI is a local environment that is created for each run and then thrown away.
 

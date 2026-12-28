@@ -1,6 +1,6 @@
 # Testing strategy
 
-Status: Draft (2026-12-27). Database tests for the empty local schema exist. The rest is still to be written.
+Status: Draft (2026-12-28). Database tests for accounts and the Catalog exist. The rest is still to be written.
 
 What Hoppd tests, with which tool, and when. Why is in [ADR 0024](../adr/0024-testing.md). Which checks run at each moment is in [CI/CD](../operations/ci-cd.md#checks).
 
