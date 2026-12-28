@@ -12,6 +12,7 @@ select plan(11);
 create function pg_temp.call_auth(p_path text, p_email text, p_password text)
 returns extensions.http_response
 language sql
+set search_path = ''
 as $$
   select extensions.http_post(
     'http://auth:9999/' || p_path,
@@ -20,40 +21,79 @@ as $$
   )
 $$;
 
-create temporary table answers as
-select 'signup 7' as name, answer.* from pg_temp.call_auth('signup', 'settings-7@example.com', repeat('a', 7)) as answer
-union all
-select 'signup 8', answer.* from pg_temp.call_auth('signup', 'settings-8@example.com', repeat('a', 8)) as answer
-union all
-select 'signup 64', answer.* from pg_temp.call_auth('signup', 'settings-64@example.com', repeat('a', 64)) as answer;
+create function pg_temp.record_auth(
+  p_case_name text,
+  p_path text,
+  p_email text,
+  p_password text
+)
+returns void
+language plpgsql
+set search_path = ''
+as $$
+declare
+  v_answer extensions.http_response;
+begin
+  v_answer := pg_temp.call_auth(p_path, p_email, p_password);
+  insert into pg_temp.answers (case_name, status, content_type, headers, content)
+  values (
+    p_case_name,
+    v_answer.status,
+    v_answer.content_type,
+    v_answer.headers,
+    v_answer.content
+  );
+end
+$$;
 
-insert into answers
-select 'signin 8', answer.* from pg_temp.call_auth('token?grant_type=password', 'settings-8@example.com', repeat('a', 8)) as answer
-union all
-select 'signin admin', answer.* from pg_temp.call_auth('token?grant_type=password', 'admin@example.com', 'local-admin-only') as answer;
+create temporary table answers (
+  case_name text primary key,
+  status integer,
+  content_type character varying,
+  headers extensions.http_header[],
+  content character varying
+);
+
+select pg_temp.record_auth('signup 7', 'signup', 'settings-7@example.com', repeat('a', 7));
+select pg_temp.record_auth('signup 8', 'signup', 'settings-8@example.com', repeat('a', 8));
+select pg_temp.record_auth('signup 64', 'signup', 'settings-64@example.com', repeat('a', 64));
+select pg_temp.record_auth(
+  'signin 8',
+  'token?grant_type=password',
+  'settings-8@example.com',
+  repeat('a', 8)
+);
+select pg_temp.record_auth(
+  'signin admin',
+  'token?grant_type=password',
+  'admin@example.com',
+  'local-admin-only'
+);
 
 select is(
-  (select status from answers where name = 'signup 7'), 422,
+  (select status from answers where case_name = 'signup 7'), 422,
   'R-ACC-08: a password of 7 characters is refused'
 );
 select is(
-  (select content::json ->> 'error_code' from answers where name = 'signup 7'), 'weak_password',
+  (select content::json ->> 'error_code' from answers where case_name = 'signup 7'),
+  'weak_password',
   'R-ACC-08: it is refused because of the password'
 );
 select is(
-  (select status from answers where name = 'signup 8'), 200,
+  (select status from answers where case_name = 'signup 8'), 200,
   'R-ACC-08: a password of 8 characters of one kind is accepted'
 );
 select is(
-  (select status from answers where name = 'signup 64'), 200,
+  (select status from answers where case_name = 'signup 64'), 200,
   'R-ACC-08: a password of 64 characters is accepted'
 );
 select isnt(
-  (select content::json ->> 'access_token' from answers where name = 'signup 8'), null,
+  (select content::json ->> 'access_token' from answers where case_name = 'signup 8'),
+  null,
   'R-ACC-02: a new account is signed in before its address is verified'
 );
 select is(
-  (select status from answers where name = 'signin 8'), 200,
+  (select status from answers where case_name = 'signin 8'), 200,
   'R-ACC-02: a new account can sign in before its address is verified'
 );
 
@@ -62,13 +102,18 @@ select is(
 create function pg_temp.change_password(p_body json)
 returns extensions.http_response
 language sql
+set search_path = ''
 as $$
   select extensions.http((
     'PUT',
     'http://auth:9999/user',
     array[extensions.http_header(
       'Authorization',
-      'Bearer ' || (select content::json ->> 'access_token' from answers where name = 'signin 8')
+      'Bearer ' || (
+        select content::json ->> 'access_token'
+        from pg_temp.answers
+        where case_name = 'signin 8'
+      )
     )],
     'application/json',
     p_body::text
@@ -93,11 +138,11 @@ select is(
 );
 
 select is(
-  (select status from answers where name = 'signin admin'), 200,
+  (select status from answers where case_name = 'signin admin'), 200,
   'the invented Admin signs in locally'
 );
 select is(
-  (select content::json -> 'user' -> 'app_metadata' ->> 'role' from answers where name = 'signin admin'),
+  (select content::json -> 'user' -> 'app_metadata' ->> 'role' from answers where case_name = 'signin admin'),
   'admin',
   'the invented Admin has the Admin role'
 );
