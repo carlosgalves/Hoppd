@@ -1,7 +1,9 @@
 -- Whether a username is free, ignoring case, for someone who is signing up.
 
+delete from public.request_counts where action = 'username_check';
+
 begin;
-select plan(8);
+select plan(9);
 
 create function pg_temp.add_auth_user(p_id uuid, p_email text, p_username text)
 returns void
@@ -88,6 +90,20 @@ select is(
   public.username_is_free('livre_nome'),
   true,
   'R-ACC-05: a signed-in caller can also ask whether a username is free'
+);
+
+reset role;
+delete from public.request_counts where action = 'username_check';
+set local role anon;
+
+select throws_ok(
+  $$
+    select public.username_is_free('livre_nome')
+    from generate_series(1, 61)
+  $$,
+  'P0001',
+  'too_many_attempts',
+  'R-ACC-10: too many username checks are refused for a while'
 );
 
 select * from finish();
