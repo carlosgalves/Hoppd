@@ -1,6 +1,6 @@
 # Environments
 
-Status: Draft (2026-12-27). Local Supabase runs with an empty schema. Production is not set up yet.
+Status: Draft (2026-12-27). Local Supabase runs with an empty schema and Hoppd's sign-in settings. The production project exists, but its [settings and accounts](#production-supabase-step-by-step) are not finished.
 
 There are two environments, **local** and **production**, and no staging. The decision is in [ADR 0010](../adr/0010-local-and-production-environments.md). CI is a local environment that is created for each run and then thrown away.
 
@@ -55,7 +55,7 @@ All of these are public.
 | `APP_ENV` | ✓ | ✓ | `local`. The other value is `production`. |
 | `SUPABASE_URL` | ✓ | ✓ | `http://127.0.0.1:54321`, or the computer's network address for a real phone |
 | `SUPABASE_PUBLISHABLE_KEY` | ✓ | ✓ | From `supabase status` |
-| `WEB_APP_URL` | ✓ | | The localhost address. Used in shared links. |
+| `WEB_APP_URL` | ✓ | | `http://localhost:3000`. Used in shared links. |
 | `TURNSTILE_SITE_KEY` | ✓ (web) | | Cloudflare's test key |
 | `SENTRY_DSN` | ✓ | ✓ | Empty: nothing is sent |
 | `GOOGLE_WEB_CLIENT_ID` | ✓ | | Empty: Google sign-in is hidden |
@@ -71,7 +71,7 @@ All of these are public.
 | Name | Secret | Used by | Local value |
 |---|---|---|---|
 | `APP_ENV` | | All | `local` |
-| `WEB_APP_URL` | | All, for which address may call them; `splitwise`, to return to the app | The localhost address |
+| `WEB_APP_URL` | | All, for which address may call them; `splitwise`, to return to the app | `http://localhost:3000` |
 | `SENTRY_DSN` | | All | Empty |
 | `TURNSTILE_SECRET_KEY` | ✓ | `sign_up` | Cloudflare's test key |
 | `FCM_SERVICE_ACCOUNT` | ✓ | `send_push` | Empty: a fake |
@@ -128,15 +128,45 @@ Everything else comes from files in the repository. These can't, or are done onl
 
 | Where | What |
 |---|---|
-| **Supabase** | Create the project in an EU region ([ADR 0007](../adr/0007-public-instance-auth-privacy-hosting.md)). Create the Admin account. Enter the SMTP server and its password ([ADR 0007](../adr/0007-public-instance-auth-privacy-hosting.md)). Change the minimum version and the two switches ([ADR 0018](../adr/0018-no-feature-flag-service.md)). |
+| **Supabase** | The project and the Admin account: [step by step](#production-supabase-step-by-step). The email server is left to [issue 358](https://github.com/carlosgalves/Hoppd/issues/358). Change the minimum version and the two switches ([ADR 0018](../adr/0018-no-feature-flag-service.md)). |
 | **Cloudflare** | The Pages project, the Turnstile widget, and the R2 bucket in the EU with its 30-day rule |
 | **Google and Firebase** | The Hoppd email address, with two-factor sign-in and an app password. The Google sign-in clients for web and Android, and the push project |
 | **Sentry** | The organisation, in the EU: this can't be changed later. The uptime and backup monitors. |
 | **Splitwise** | The registered app |
 | **GitHub** | The rulesets ([ADR 0022](../adr/0022-branches-and-pull-requests.md)), the three environments, the version labels, the GitHub App that raises the version, secret scanning and push protection |
 
+### Production Supabase, step by step
+
+`supabase/config.toml` holds the sign-in settings of both environments. Local Supabase reads it when it starts, and [`supabase config push`](https://supabase.com/docs/guides/local-development/config-as-code) sends it to production. What the file doesn't declare stays as it is there, so the email server and its password are never in the repository.
+
+1. **Project:** create it in an EU region, with the same major version of Postgres as `config.toml`. [The region can't be changed afterwards](https://supabase.com/docs/guides/platform/regions). Save the database password in the password manager.
+2. **Sign-in settings:** see what would change, then send it. `<ref>` is the project's ID, from `supabase projects list`.
+
+   ```bash
+   supabase config diff --remote=<ref>
+   supabase config push --remote=<ref>
+   ```
+
+3. **Admin account:** in the dashboard, under Authentication, add an Admin account with the address and password that [security](../architecture/security.md#the-admin-account) asks for, already confirmed. Then give it the role in the SQL editor. It should say that one row changed:
+
+   ```sql
+   update auth.users
+   set raw_app_meta_data = raw_app_meta_data || '{"role": "admin"}'
+   where email = '<address>';
+   ```
+
+4. **Keys:** put the project's URL and publishable key, its ID, the database password and an access token where [Settings and secrets](#settings-and-secrets) says.
+5. **Check:** sign up with a test address and sign in without confirming it. Sign in as the Admin. Then delete the test account.
+
+The email server, and a check that a reset email arrives, wait for [issue 358](https://github.com/carlosgalves/Hoppd/issues/358). Until then production cannot send email.
+
+- **The web address** in `config.toml` is the local one. Once the web app has a public address, production needs its own `site_url`, in a [`[remotes.production]`](https://supabase.com/docs/guides/deployment/branching/configuration) block. Until then, links in production emails lead to localhost.
+- **A job in the database that calls an Edge Function** reads the secret key [from Vault](https://supabase.com/docs/guides/functions/schedule-functions). The key is added by hand with the first such job.
+
 ## Assumptions to confirm
 
+- At most 20 emails an hour, and 60 sign-ins and session renewals in 5 minutes from one address. The rest are Supabase's defaults.
+- The web app runs on `http://localhost:3000` locally, so that links in local emails open it.
 - The daily backup has its own GitHub environment without approval. A change merged to `main` could therefore reach the database connection and the images, which is one more reason to review changes to workflows with care.
 - Each app has its own `.env`, although three names repeat, so that the Backoffice can point to production while the app stays local.
 - Google sign-in and push are off locally unless their settings are filled in.
@@ -146,12 +176,12 @@ Everything else comes from files in the repository. These can't, or are done onl
 
 - How `firebase-messaging-sw.js` gets the Firebase settings, because a service worker can't read what Flutter was built with.
 - That Android push works with settings given in Dart, without a `google-services.json` file.
-- How a scheduled job in the database gets the secret key it needs to call `send_push` and `delete_files`. Probably from Vault, which would add a step to the table above.
 - Whether the backup can use a database account that only reads, and still copy the `auth` schema.
-- Whether [`supabase config push`](https://supabase.com/docs/reference/cli/supabase-config-push) covers every sign-in setting in [ADR 0007](../adr/0007-public-instance-auth-privacy-hosting.md). If so, the release sends them from `config.toml`. If not, the rest join the table above.
+- Whether the release should also run `supabase config push`. It covers every sign-in setting except the email server, which is entered by hand.
 
 ## References
 
+- Supabase: [settings as code](https://supabase.com/docs/guides/local-development/config-as-code), [available regions](https://supabase.com/docs/guides/platform/regions), [rate limits](https://supabase.com/docs/guides/auth/rate-limits) and [scheduled functions](https://supabase.com/docs/guides/functions/schedule-functions)
 - [Supabase local development](https://supabase.com/docs/guides/local-development) and [managing environments](https://supabase.com/docs/guides/deployment/managing-environments)
 - [GitHub: deployments and environments](https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments)
 - Supabase: [Edge Function secrets](https://supabase.com/docs/guides/functions/secrets), [`config.toml`](https://supabase.com/docs/guides/local-development/managing-config) and [Storage access keys](https://supabase.com/docs/guides/storage/s3/authentication)

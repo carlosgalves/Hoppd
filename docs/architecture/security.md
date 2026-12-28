@@ -32,9 +32,9 @@ Who may read and change each thing is in [backend](backend.md#tables). This docu
 
 ### Signing in
 - **Passwords** have 8 to 64 characters of any kind, and can be pasted or filled in by a password manager (R-ACC-08).
-- **Attempts are limited by address, not by account**, so nobody can lock someone else out. Supabase allows [150 sign-in requests in 5 minutes](https://supabase.com/docs/guides/auth/rate-limits) from one address by default, including session renewals. Lower it as far as people sharing one network allow.
+- **Attempts are limited by address, not by account**, so nobody can lock someone else out. Supabase allows [150 sign-in requests in 5 minutes](https://supabase.com/docs/guides/auth/rate-limits) from one address by default, including session renewals. Hoppd allows 60, which leaves room for a group on one network.
 - **A forgotten password** is reset with a link by email, which works once and for an hour (R-ACC-24, R-ACC-25). The page never says whether an address has an account.
-- **Sign-in methods that Hoppd doesn't use are off:** anonymous, phone, magic link and Web3.
+- **Sign-in methods that Hoppd doesn't use are off:** anonymous, phone and Web3. Magic links have no switch: calling Supabase Auth directly can still send one (see below).
 - **Addresses to return to after Google sign-in** are listed exactly, without wildcards.
 
 ### The Admin account
@@ -107,11 +107,12 @@ It is a starting point, not a certificate: nothing is built yet.
 ## To check while building
 
 - **Changing the email address by calling Supabase Auth directly.** R-ACC-03 forbids it, but Supabase has a function for it. If no setting blocks it, a trigger on `auth.users` has to. Check the same for unlinking Google (R-ACC-16).
-- **Changing a password directly** must also require the current one and follow the length rule.
+- **The maximum of 64 characters** (R-ACC-08) has no setting. Supabase Auth accepts up to 72 bytes, so `sign_up` checks it when signing up. Someone who changes their password by calling Auth directly can choose 65 to 72, which harms nobody. The minimum and the current password are checked by Auth itself.
+- **Magic links:** `/otp` creates an account for an unknown address. The hook that refuses accounts not made by `sign_up` ([backend](backend.md#sign_up)) must refuse these too. For an existing account, the link goes only to its own inbox, like a password reset.
 - That a policy this strict works with Flutter, Turnstile and sign-in with Google. Flutter may still fetch fonts for emoji and rare letters from Google.
 - That the bucket checks what a file really is, and not only what the upload says. If it doesn't, a false image only fails to open.
 - That programs which open links in emails to scan them [don't use up the reset link](https://supabase.com/docs/guides/auth/auth-email-templates). If they do, the link opens a page with a button.
-- How low the sign-in limit can go without affecting people on one network.
+- Whether 60 sign-ins and renewals in 5 minutes is enough for people on one network.
 
 ## References
 

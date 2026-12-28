@@ -189,7 +189,7 @@ Rules such as Catalog search exist on both the device and the server ([ADR 0009]
 
 ```
 supabase/
-├── config.toml                     local settings
+├── config.toml                     settings, for local and production
 ├── migrations/
 │   └── <timestamp>_<name>.sql      tables, security rules, database functions, triggers, buckets and jobs
 ├── seed.sql                        invented data for local use
