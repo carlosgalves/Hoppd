@@ -62,6 +62,22 @@ printf '%s\n' 'GOTRUE_RATE_LIMIT_HEADER=X-Forwarded-For' >>"${env_file}"
 image="$(docker inspect "${container}" --format '{{.Config.Image}}')"
 network="$(docker inspect "${container}" --format '{{range $name, $_ := .NetworkSettings.Networks}}{{$name}}{{end}}')"
 restart="$(docker inspect "${container}" --format '{{.HostConfig.RestartPolicy.Name}}')"
+user="$(docker inspect "${container}" --format '{{.Config.User}}')"
+
+user_args=()
+if [[ -n "${user}" ]]; then
+  user_args=(--user "${user}")
+fi
+
+mount_args=()
+while IFS= read -r bind; do
+  [[ -n "${bind}" ]] && mount_args+=(--volume "${bind}")
+done < <(docker inspect "${container}" --format '{{range .HostConfig.Binds}}{{println .}}{{end}}')
+
+port_args=()
+while IFS= read -r binding; do
+  [[ -n "${binding}" ]] && port_args+=(--publish "${binding}")
+done < <(docker inspect "${container}" --format '{{range $port, $bindings := .HostConfig.PortBindings}}{{range $bindings}}{{if .HostPort}}{{printf "%s:%s\n" .HostPort $port}}{{end}}{{end}}{{end}}')
 
 label_args=()
 while IFS= read -r label; do
@@ -87,7 +103,10 @@ if ! docker run -d --name "${container}" \
   --restart "${restart}" \
   --health-cmd 'exec wget --no-verbose --tries=1 --spider http://127.0.0.1:9999/health' \
   --health-interval 10s --health-timeout 2s --health-retries 3 --health-start-period 10s \
+  "${user_args[@]}" \
   "${host_args[@]}" \
+  "${mount_args[@]}" \
+  "${port_args[@]}" \
   "${label_args[@]}" \
   --env-file "${env_file}" \
   "${image}" "${cmd_args[@]}" >/dev/null; then
@@ -95,6 +114,7 @@ if ! docker run -d --name "${container}" \
   restore_original
   exit 1
 fi
+rm -f "${env_file}"
 
 if ! wait_until_healthy "${container}"; then
   restore_original
