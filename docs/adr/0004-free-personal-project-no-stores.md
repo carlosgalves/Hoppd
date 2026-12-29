@@ -2,7 +2,7 @@
 
 - **Status:** Accepted
 - **Date:** 2026-12-10
-- **Amended:** 2026-12-27 (the licence)
+- **Amended:** 2026-12-27 (the licence); 2026-12-28 (the repository is on GitHub)
 - **Decision owner:** Maintainer
 
 ## Context
@@ -15,8 +15,7 @@ Hoppd is a **free personal project**. Its source code is public on GitHub, under
 
 ## Consequences
 
-- **Timing:** the repository stays local, with no remote, while the docs are being defined. It is published to GitHub later, when the maintainer decides.
-
+- The source is public on GitHub, at [carlosgalves/Hoppd](https://github.com/carlosgalves/Hoppd).
 - No store review, store listing, or store release pipeline.
 - Hoppd counts as a non-commercial, non-fee-based app. The [Splitwise Self-Serve API terms](https://dev.splitwise.com/) require this (see [0005](0005-shelves-track-beer-splitwise-handles-money.md)).
 - The repository is public, so no secret (Supabase service-role key, Splitwise client secret, AI keys) may be committed.

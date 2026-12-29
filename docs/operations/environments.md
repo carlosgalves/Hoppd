@@ -111,7 +111,7 @@ What isn't secret is a GitHub variable. The private `age` key is never on GitHub
 | `backup` | `backup.yml` | `main` | None, since it runs every day | Database connection, access to the images and the R2 bucket |
 
 - A job sees an environment's secrets [only after it is approved](https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments). Checks on pull requests use no environment and no secrets.
-- On GitHub's free plan, approval works **only in a public repository**. Hoppd's will be public before the first release ([ADR 0004](../adr/0004-free-personal-project-no-stores.md)).
+- On GitHub's free plan, approval works **only in a public repository**. Hoppd's is public ([ADR 0004](../adr/0004-free-personal-project-no-stores.md)).
 - "Prevent self-review" stays off, or the maintainer couldn't approve their own release.
 
 ## Keeping them apart
