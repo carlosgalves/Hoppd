@@ -128,6 +128,12 @@ abstract class AppLocalizations {
   /// **'The setting {name} is missing.'**
   String missingSettingsMessage(String name);
 
+  /// No description provided for @missingSettingsInsecureMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The setting {name} must start with https://.'**
+  String missingSettingsInsecureMessage(String name);
+
   /// No description provided for @unexpectedErrorTitle.
   ///
   /// In en, this message translates to:

@@ -66,7 +66,37 @@ flutter run -d chrome --dart-define-from-file=.env
 
 In Android Studio, open the repository root. The run configurations **Hoppd on Android**, **Hoppd in Chrome** and **Backoffice in Chrome** start the same three launches. Copy `apps/hoppd/.env` and `apps/backoffice/.env` first. Choose an Android device or Chrome, then Run.
 
-The production Android app uses `--flavor production`. Its application ID is temporary: `app.hoppd.hoppd`. The local app is `app.hoppd.hoppd.local`, so both can be installed together.
+The production Android app is `app.hoppd` and the local one is `app.hoppd.local`, so both can be installed together.
+
+## Build the signed Android app
+
+Only the maintainer can do this, because it needs Hoppd's [signing key](docs/adr/0017-release-strategy.md). Android accepts an update only if it is signed with the same key. Neither the key nor its password goes in Git.
+
+1. Create `apps/hoppd/android/key.properties`, which Git ignores. The key is a PKCS12 file, so both passwords are the same:
+
+   ```properties
+   storeFile=/absolute/path/to/hoppd-release.p12
+   storePassword=<password>
+   keyAlias=hoppd
+   keyPassword=<password>
+   ```
+
+2. Copy `apps/hoppd/.env.example` to a file outside the repository. Set `APP_ENV=production`, and fill in the [production settings](docs/operations/environments.md#settings-and-secrets). `SUPABASE_URL` and `WEB_APP_URL` must start with `https://`, or the app refuses to start.
+
+3. Build it:
+
+   ```bash
+   cd apps/hoppd
+   flutter build apk --release --flavor production -t lib/main_android.dart --dart-define-from-file=<settings file>
+   ```
+
+   The APK is `build/app/outputs/flutter-apk/app-production-release.apk`. Without `key.properties`, the build stops and says so. It never uses the debug key.
+
+4. Check who signed it, with `apksigner` from Android's build tools. It must show `CN=Hoppd`, not `CN=Android Debug`:
+
+   ```bash
+   apksigner verify --print-certs build/app/outputs/flutter-apk/app-production-release.apk
+   ```
 
 ## Local server
 

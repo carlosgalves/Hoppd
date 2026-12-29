@@ -47,12 +47,23 @@ class Config extends Equatable {
     });
   }
 
-  /// Reads [values], and names the first required setting that is missing.
+  /// Reads [values], and names the first setting that stops the app.
   static ConfigRead fromValues(Map<String, String> values) {
     for (final name in requiredSettings) {
       final value = values[name];
       if (value == null || value.isEmpty) {
         return ConfigMissing(name);
+      }
+    }
+
+    // NFR-03. Android's own rule doesn't cover Flutter's connections. Anything
+    // but local is checked, so a misspelled APP_ENV can't turn this off.
+    if (values['APP_ENV'] != 'local') {
+      for (final name in _addressSettings) {
+        final address = values[name] ?? '';
+        if (address.isNotEmpty && !address.startsWith('https://')) {
+          return ConfigInsecure(name);
+        }
       }
     }
 
@@ -81,6 +92,8 @@ class Config extends Equatable {
     'SUPABASE_URL',
     'SUPABASE_PUBLISHABLE_KEY',
   ];
+
+  static const _addressSettings = ['SUPABASE_URL', 'WEB_APP_URL'];
 
   final String appEnvironment;
   final String supabaseUrl;
@@ -118,7 +131,7 @@ class Config extends Equatable {
   ];
 }
 
-/// Whether the required settings are present.
+/// Whether the app can start with its settings.
 sealed class ConfigRead extends Equatable {
   const new();
 }
@@ -135,6 +148,16 @@ final class ConfigReady extends ConfigRead {
 
 /// A required setting is missing. [name] is the setting's name.
 final class ConfigMissing extends ConfigRead {
+  const new(this.name);
+
+  final String name;
+
+  @override
+  List<Object?> get props => [name];
+}
+
+/// An address that must use HTTPS doesn't. [name] is the setting's name.
+final class ConfigInsecure extends ConfigRead {
   const new(this.name);
 
   final String name;

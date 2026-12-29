@@ -50,6 +50,22 @@ void main() {
   });
 
   testWidgets(
+    'NFR-03: the screen for an address without HTTPS names the setting',
+    (tester) async {
+      await tester.pumpWidget(
+        const HoppdApp(settings: ConfigInsecure('SUPABASE_URL')),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text("Hoppd can't start"), findsOneWidget);
+      expect(
+        find.text('The setting SUPABASE_URL must start with https://.'),
+        findsOneWidget,
+      );
+    },
+  );
+
+  testWidgets(
     'the screen for an unexpected error shows what happened, Try again, and a reference',
     (tester) async {
       var retried = 0;

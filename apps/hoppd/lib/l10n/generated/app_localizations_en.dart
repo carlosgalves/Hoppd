@@ -27,6 +27,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String missingSettingsInsecureMessage(String name) {
+    return 'The setting $name must start with https://.';
+  }
+
+  @override
   String get unexpectedErrorTitle => 'Hoppd ran into a problem';
 
   @override
