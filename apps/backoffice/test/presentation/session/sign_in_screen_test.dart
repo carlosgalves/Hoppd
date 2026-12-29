@@ -269,6 +269,7 @@ void main() {
         find.text('No connection. Check it and try again.'),
         findsOneWidget,
       );
+      expect(find.text('Local'), findsOneWidget);
       expect(find.text('Try again'), findsOneWidget);
       expect(find.text('Overview'), findsNothing);
       expect(accounts.currentSession?.email, 'admin@example.com');
@@ -323,6 +324,31 @@ void main() {
     await _pump(tester, accounts: accounts, runningOnLocalhost: false);
 
     expect(find.text('The Backoffice runs only on localhost'), findsOneWidget);
+    expect(find.text('Local'), findsOneWidget);
     expect(find.text('Email'), findsNothing);
+  });
+
+  testWidgets('R-BO-01: a saved session away from localhost stays closed', (
+    tester,
+  ) async {
+    final admins = FakeAdminRepository()..nextFailure = const NoConnection();
+    accounts.setSession(
+      const Session(
+        userId: 'admin-1',
+        isAdmin: true,
+        email: 'admin@example.com',
+      ),
+    );
+    await _pump(
+      tester,
+      accounts: accounts,
+      admins: admins,
+      runningOnLocalhost: false,
+    );
+
+    expect(find.text('The Backoffice runs only on localhost'), findsOneWidget);
+    expect(find.text('Local'), findsOneWidget);
+    expect(find.text('Try again'), findsNothing);
+    expect(find.text('Overview'), findsNothing);
   });
 }

@@ -26,7 +26,13 @@ class Config extends Equatable {
     for (final name in requiredSettings) {
       final value = values[name];
       if (value == null || value.isEmpty) {
-        return ConfigMissing(name);
+        final environment = values['APP_ENV'];
+        return ConfigMissing(
+          name,
+          appEnvironment: environment == null || environment.isEmpty
+              ? null
+              : environment,
+        );
       }
     }
 
@@ -80,11 +86,15 @@ final class ConfigReady extends ConfigRead {
 }
 
 /// A required setting is missing. [name] is the setting's name.
+///
+/// [appEnvironment] is set when `APP_ENV` itself was present, so the screen
+/// can still say whether this Backoffice is local or production.
 final class ConfigMissing extends ConfigRead {
-  const new(this.name);
+  const new(this.name, {this.appEnvironment});
 
   final String name;
+  final String? appEnvironment;
 
   @override
-  List<Object?> get props => [name];
+  List<Object?> get props => [name, appEnvironment];
 }

@@ -1,7 +1,9 @@
+import 'package:backoffice/app/config.dart';
 import 'package:backoffice/presentation/session/backoffice_frame.dart';
 import 'package:backoffice/presentation/session/sign_in_screen.dart';
 import 'package:backoffice/presentation/start/localhost_screen.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 /// Whether the Backoffice is open on this computer (R-BO-01).
@@ -39,7 +41,8 @@ GoRouter createRouter({
       ),
       GoRoute(
         path: '/localhost',
-        builder: (context, state) => const LocalhostScreen(),
+        builder: (context, state) =>
+            LocalhostScreen(config: context.read<Config>()),
       ),
       GoRoute(
         path: '/',

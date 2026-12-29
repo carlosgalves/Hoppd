@@ -19,7 +19,13 @@ void main() {
         final values = Map<String, String>.of(complete)..remove(name);
         final result = Config.fromValues(values);
 
-        expect(result, ConfigMissing(name));
+        expect(
+          result,
+          ConfigMissing(
+            name,
+            appEnvironment: name == 'APP_ENV' ? null : 'local',
+          ),
+        );
       }
     },
   );

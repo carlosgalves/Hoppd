@@ -1,11 +1,19 @@
+import 'package:backoffice/app/config.dart';
+import 'package:backoffice/presentation/session/sign_in_screen.dart';
 import 'package:design_system/design_system.dart';
 import 'package:domain/core.dart';
 import 'package:flutter/material.dart';
 
 /// Shown when a saved Admin session could not be checked.
 class RestoreFailedScreen extends StatelessWidget {
-  const new({required this.failure, required this.onTryAgain, super.key});
+  const new({
+    required this.config,
+    required this.failure,
+    required this.onTryAgain,
+    super.key,
+  });
 
+  final Config config;
   final Failure failure;
   final VoidCallback onTryAgain;
 
@@ -28,6 +36,8 @@ class RestoreFailedScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  EnvironmentBanner(config: config),
+                  SizedBox(height: spacing.space16),
                   HoppdMessage(text: message),
                   SizedBox(height: spacing.space16),
                   HoppdSecondButton(label: 'Try again', onPressed: onTryAgain),

@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:backoffice/app/config.dart';
 import 'package:backoffice/app/router.dart';
+import 'package:backoffice/presentation/session/sign_in_screen.dart';
+import 'package:backoffice/presentation/start/localhost_screen.dart';
 import 'package:backoffice/presentation/start/missing_settings_screen.dart';
 import 'package:backoffice/presentation/start/restore_failed_screen.dart';
 import 'package:design_system/design_system.dart';
@@ -100,10 +102,10 @@ class _BackofficeAppState extends State<BackofficeApp> {
   @override
   Widget build(BuildContext context) {
     return switch (widget.settings) {
-      ConfigMissing(:final name) => MaterialApp(
+      ConfigMissing(:final name, :final appEnvironment) => MaterialApp(
         theme: HoppdTheme.light(),
         darkTheme: HoppdTheme.dark(),
-        home: MissingSettingsScreen(name: name),
+        home: MissingSettingsScreen(name: name, appEnvironment: appEnvironment),
       ),
       ConfigReady() when widget.accounts == null || widget.admins == null =>
         MaterialApp(
@@ -111,15 +113,21 @@ class _BackofficeAppState extends State<BackofficeApp> {
           darkTheme: HoppdTheme.dark(),
           home: const _StartFailedScreen(),
         ),
-      ConfigReady() when _restoring => MaterialApp(
+      ConfigReady(:final config) when !widget.runningOnLocalhost => MaterialApp(
         theme: HoppdTheme.light(),
         darkTheme: HoppdTheme.dark(),
-        home: const Scaffold(body: SizedBox.shrink()),
+        home: LocalhostScreen(config: config),
       ),
-      ConfigReady() when _restoreFailure != null => MaterialApp(
+      ConfigReady(:final config) when _restoring => MaterialApp(
+        theme: HoppdTheme.light(),
+        darkTheme: HoppdTheme.dark(),
+        home: _RestoringScreen(config: config),
+      ),
+      ConfigReady(:final config) when _restoreFailure != null => MaterialApp(
         theme: HoppdTheme.light(),
         darkTheme: HoppdTheme.dark(),
         home: RestoreFailedScreen(
+          config: config,
           failure: _restoreFailure!,
           onTryAgain: () {
             setState(() {
@@ -164,6 +172,22 @@ class _BackofficeAppState extends State<BackofficeApp> {
             ),
           );
         },
+      ),
+    );
+  }
+}
+
+class _RestoringScreen extends StatelessWidget {
+  const new({required this.config});
+
+  final Config config;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Padding(
+        padding: EdgeInsets.all(HoppdSpacing.of(context).space32),
+        child: EnvironmentBanner(config: config),
       ),
     );
   }
