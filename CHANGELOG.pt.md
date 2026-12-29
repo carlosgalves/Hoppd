@@ -6,6 +6,8 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-29
+
 - Qualquer pessoa pode abrir uma cerveja verificada e ler os nomes, a fotografia, as cervejeiras, a família e o estilo, o teor alcoólico, o IBU, o país, os recipientes, as etiquetas e a descrição.
 
 ## [0.2.0] - 2026-12-29
