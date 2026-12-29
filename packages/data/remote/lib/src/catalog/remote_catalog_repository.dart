@@ -1,9 +1,14 @@
 import 'dart:async';
 
+import 'package:data_remote/src/catalog/catalog_beer_detail_dto.dart';
 import 'package:data_remote/src/catalog/catalog_beer_dto.dart';
 import 'package:domain/catalog.dart';
 import 'package:domain/core.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+
+final _beerId = RegExp(
+  r'^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$',
+);
 
 /// Reads verified beers from Supabase.
 class RemoteCatalogRepository implements CatalogRepository {
@@ -40,6 +45,40 @@ class RemoteCatalogRepository implements CatalogRepository {
         hasMore: beers.length >= catalogPageSize,
       );
     });
+  }
+
+  @override
+  Future<Result<CatalogBeerDetail>> getVerifiedBeer(String id) async {
+    if (!_beerId.hasMatch(id)) {
+      return const Failed(NotFound());
+    }
+    var attempt = 0;
+    while (true) {
+      try {
+        final rows = await _client
+            .rpc<List<dynamic>>('get_verified_beer', params: {'p_beer_id': id})
+            .timeout(const Duration(seconds: 10));
+        if (rows.isEmpty) {
+          return const Failed(NotFound());
+        }
+        return Ok(
+          catalogBeerDetailFromJson(
+            Map<String, Object?>.from(rows.first as Map),
+          ),
+        );
+      } on TimeoutException {
+        if (attempt >= 2) return const Failed(NoConnection());
+      } on PostgrestException catch (error) {
+        if (error.code == '22P02' || error.code == 'PGRST116') {
+          return const Failed(NotFound());
+        }
+        return const Failed(NoConnection());
+      } on Exception {
+        if (attempt >= 2) return const Failed(NoConnection());
+      }
+      attempt++;
+      await _wait(Duration(seconds: attempt));
+    }
   }
 
   Future<Result<T>> _read<T>(Future<T> Function() run) async {
