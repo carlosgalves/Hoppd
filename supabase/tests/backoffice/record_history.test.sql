@@ -1,7 +1,7 @@
 -- How a Backoffice function records its entry (R-BO-49 to R-BO-52, NFR-01, NFR-22).
 
 begin;
-select plan(32);
+select plan(45);
 
 create function pg_temp.add_auth_user(
   p_id uuid,
@@ -306,6 +306,66 @@ select throws_ok(
 select throws_ok(
   $$select public.probe_record('edited', null)$$,
   'P0001', 'invalid_request', 'a missing list of items is refused, not recorded as empty'
+);
+
+-- Details that would identify a User
+
+reset role;
+create temporary table forbidden_changes (what text, item_type text, changes jsonb);
+insert into forbidden_changes
+values
+  ('who submitted a beer', 'beer', '{"abv": {"before": 5, "after": 6}, "submitted_by": {"before": "x", "after": null}}'),
+  ('who linked a barcode', 'barcode', '{"linked_by": {"before": "x", "after": null}}'),
+  ('a username', 'beer', '{"username": {"before": "x", "after": null}}'),
+  ('a username in capitals', 'beer', '{"Username": {"before": "x", "after": null}}'),
+  ('a username inside a value', 'beer', '{"barcodes": {"before": null, "after": [{"number": "1", "username": "x"}]}}'),
+  ('a review''s body', 'review', '{"body": {"before": "x", "after": null}}'),
+  ('a review''s text', 'review', '{"text": {"before": "x", "after": null}}'),
+  ('a review''s text by its full name', 'review', '{"review_text": {"before": "x", "after": null}}');
+grant select on forbidden_changes to authenticated;
+create temporary table before_forbidden as
+select
+  (select count(*) from public.history_entries) as entries,
+  (select count(*) from public.history_items) as items;
+
+select pg_temp.become('an Admin');
+-- The first item is allowed, so this also shows that nothing of the action stays.
+select throws_ok(
+  format(
+    'select public.probe_record(%L, %L)',
+    'edited',
+    jsonb_build_array(
+      jsonb_build_object('item_type', 'beer', 'item_name', 'Invented Lager'),
+      jsonb_build_object('item_type', item_type, 'item_name', 'Invented Lager', 'changes', changes)
+    )
+  ),
+  'P0001', 'invalid_request', 'R-BO-51: changes that name ' || what || ' are refused'
+) from forbidden_changes;
+reset role;
+select results_eq(
+  $$select (select count(*) from public.history_entries), (select count(*) from public.history_items)$$,
+  $$select entries, items from before_forbidden$$,
+  'R-BO-51: refused changes leave no entry and no item'
+);
+
+select pg_temp.become('an Admin');
+select lives_ok(
+  $$select public.probe_record('edited', '[{"item_type": "beer", "item_name": "Invented Lager",
+    "changes": {"display_name": {"before": "username", "after": "Body text"},
+                "description_en": {"before": null, "after": "Verified text"}}}]')$$,
+  'R-BO-51: only the names of details are refused, not a beer''s own name or description'
+);
+select throws_ok(
+  $$select public.probe_record('edited', '[{"item_type": "beer", "item_name": "Invented Lager", "changes": {"abv": 6}}]')$$,
+  'P0001', 'invalid_request', 'changes without before and after are refused'
+);
+select throws_ok(
+  $$select public.probe_record('edited', '[{"item_type": "beer", "item_name": "Invented Lager", "changes": {"abv": {"after": 6}}}]')$$,
+  'P0001', 'invalid_request', 'changes with only one of before and after are refused'
+);
+select throws_ok(
+  $$select public.probe_record('edited', '[{"item_type": "beer", "item_name": "Invented Lager", "changes": ["abv"]}]')$$,
+  'P0001', 'invalid_request', 'changes that are a list are refused'
 );
 
 -- Who may call
