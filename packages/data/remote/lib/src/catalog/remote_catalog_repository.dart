@@ -80,8 +80,10 @@ class RemoteCatalogRepository implements CatalogRepository {
         return Failed(Unexpected(reference: error.code ?? ''));
       } on FormatException {
         return const Failed(Unexpected(reference: ''));
-      } on TypeError {
-        return const Failed(Unexpected(reference: ''));
+      } on Exception {
+        // Remaining package or platform failures, such as a lost socket.
+        // Errors stay uncaught, so a programming mistake reaches the app handler.
+        if (attempt >= 2) return const Failed(NoConnection());
       }
       attempt++;
       await _wait(Duration(seconds: attempt));
