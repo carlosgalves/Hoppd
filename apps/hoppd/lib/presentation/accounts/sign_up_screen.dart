@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import 'package:hoppd/app/config.dart';
 import 'package:hoppd/app/failure_messages.dart';
 import 'package:hoppd/l10n/generated/app_localizations.dart';
+import 'package:hoppd/app/after_sign_in.dart';
 import 'package:hoppd/presentation/accounts/sign_up_bloc.dart';
 import 'package:hoppd/presentation/accounts/turnstile_check.dart';
 
@@ -60,8 +61,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
             _password.clear();
           }
           if (state.status == SignUpStatus.succeeded) {
-            final from = GoRouterState.of(context).uri.queryParameters['from'];
-            context.go(from == null || from.isEmpty ? '/' : from);
+            returnAfterSignIn(context);
           }
         },
         builder: (context, state) {
@@ -160,7 +160,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     child: Text(l10n.signUpPrivacyLink),
                   ),
                   TextButton(
-                    onPressed: () => context.go('/sign-in'),
+                    onPressed: () => openInsteadOfSignIn(context, '/sign-in'),
                     child: Text(
                       state.failure is BreaksRule &&
                               (state.failure! as BreaksRule).code ==

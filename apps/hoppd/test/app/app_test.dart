@@ -29,6 +29,8 @@ void main() {
           beers: [fakeCatalogBeer(id: 'beer-1', displayName: 'Pier Pils')],
         ),
         catalogViews: FakeCatalogViewStore(),
+        accounts: FakeAccountRepository(),
+        ratings: FakeRatingRepository(),
       ),
     );
     await tester.pumpAndSettle();
@@ -123,6 +125,8 @@ void main() {
             beers: [fakeCatalogBeer(id: 'beer-1', displayName: 'Pier Pils')],
           ),
           catalogViews: FakeCatalogViewStore(),
+          accounts: FakeAccountRepository(),
+          ratings: FakeRatingRepository(),
         ),
       );
       await tester.pumpAndSettle();

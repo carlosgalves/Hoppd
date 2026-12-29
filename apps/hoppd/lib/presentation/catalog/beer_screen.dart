@@ -1,29 +1,45 @@
 import 'package:design_system/design_system.dart';
+import 'package:domain/accounts.dart';
 import 'package:domain/catalog.dart';
 import 'package:domain/core.dart';
+import 'package:domain/ratings.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:hoppd/app/config.dart';
 import 'package:hoppd/app/failure_messages.dart';
+import 'package:hoppd/app/rate_beer.dart';
 import 'package:hoppd/l10n/generated/app_localizations.dart';
+import 'package:hoppd/app/after_sign_in.dart';
 import 'package:hoppd/presentation/catalog/beer_bloc.dart';
+import 'package:hoppd/presentation/catalog/beer_image.dart';
 import 'package:hoppd/presentation/catalog/beer_numbers.dart';
 
 /// One verified beer at `/beers/<id>` (UC-CAT-03).
 class BeerScreen extends StatelessWidget {
-  const new({required this.beerId, this.showClose = false, super.key});
+  const new({
+    required this.beerId,
+    this.showClose = false,
+    this.rateWhenLoaded = false,
+    super.key,
+  });
 
   final String beerId;
   final bool showClose;
+
+  /// They chose to rate it before signing in (R-ACC-19).
+  final bool rateWhenLoaded;
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
       key: ValueKey(beerId),
-      create: (context) =>
-          BeerBloc(catalog: context.read<CatalogRepository>(), beerId: beerId)
-            ..add(const BeerStarted()),
+      create: (context) => BeerBloc(
+        catalog: context.read<CatalogRepository>(),
+        ratings: context.read<RatingRepository>(),
+        accounts: context.read<AccountRepository>(),
+        beerId: beerId,
+        rateWhenLoaded: rateWhenLoaded,
+      )..add(const BeerStarted()),
       child: _BeerView(showClose: showClose),
     );
   }
@@ -43,7 +59,11 @@ class _BeerView extends StatelessWidget {
       title: l10n.beerTitle,
       color: HoppdColors.of(context).text,
       child: SafeArea(
-        child: BlocBuilder<BeerBloc, BeerState>(
+        child: BlocConsumer<BeerBloc, BeerState>(
+          listenWhen: (_, current) =>
+              current is BeerLoaded && current.prompt != BeerPrompt.none,
+          listener: (context, state) =>
+              _openPrompt(context, state as BeerLoaded),
           builder: (context, state) {
             return Padding(
               padding: EdgeInsets.all(HoppdWindow.sideMargin(width)),
@@ -81,7 +101,8 @@ class _BeerView extends StatelessWidget {
                         actionLabel: l10n.beerSearchBeers,
                         onAction: () => context.go('/search'),
                       ),
-                      BeerLoaded(:final beer) => _LoadedBeer(beer: beer),
+                      BeerLoaded(:final beer, :final hasOwnRating) =>
+                        _LoadedBeer(beer: beer, hasOwnRating: hasOwnRating),
                     },
                   ),
                 ],
@@ -94,10 +115,32 @@ class _BeerView extends StatelessWidget {
   }
 }
 
+Future<void> _openPrompt(BuildContext context, BeerLoaded state) async {
+  final bloc = context.read<BeerBloc>()..add(const BeerPromptShown());
+  switch (state.prompt) {
+    case BeerPrompt.none:
+      return;
+    case BeerPrompt.signIn:
+      context.go(signInToRate(from: '/beers/${state.beer.id}'));
+    case BeerPrompt.rate:
+      final outcome = await openRateBeer(context, state.beer);
+      if (bloc.isClosed) return;
+      switch (outcome) {
+        case RateBeerOutcome.left:
+          return;
+        case RateBeerOutcome.saved:
+          bloc.add(const BeerRated());
+        case RateBeerOutcome.beerNotAvailable:
+          bloc.add(const BeerRetried());
+      }
+  }
+}
+
 class _LoadedBeer extends StatelessWidget {
-  const new({required this.beer});
+  const new({required this.beer, required this.hasOwnRating});
 
   final CatalogBeerDetail beer;
+  final bool hasOwnRating;
 
   @override
   Widget build(BuildContext context) {
@@ -106,13 +149,6 @@ class _LoadedBeer extends StatelessWidget {
     final colors = HoppdColors.of(context);
     final spacing = HoppdSpacing.of(context);
     final typography = HoppdTypography.of(context);
-    Config? config;
-    try {
-      config = context.read<Config>();
-    } on ProviderNotFoundException {
-      config = null;
-    }
-
     final style = beer.styleName(language);
     final classification = style == null
         ? beer.familyName(language)
@@ -124,7 +160,7 @@ class _LoadedBeer extends StatelessWidget {
       children: [
         SizedBox(
           height: 240,
-          child: HoppdPhoto(image: _imageFor(beer, config)),
+          child: HoppdPhoto(image: beerImage(context, beer.imageName)),
         ),
         SizedBox(height: spacing.space24),
         Text(beer.displayName, style: typography.screenTitle),
@@ -139,6 +175,18 @@ class _LoadedBeer extends StatelessWidget {
         Text(_breweryLine(beer, l10n), style: typography.body),
         SizedBox(height: spacing.space8),
         Text(classification, style: typography.body),
+        SizedBox(height: spacing.space24),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 448),
+            child: HoppdMainButton(
+              label: hasOwnRating ? l10n.beerRateAgain : l10n.beerRate,
+              onPressed: () =>
+                  context.read<BeerBloc>().add(const BeerRateChosen()),
+            ),
+          ),
+        ),
         SizedBox(height: spacing.space24),
         _BeerFacts(beer: beer, language: language),
         if (beer.vessels.isNotEmpty) ...[
@@ -255,12 +303,4 @@ String _breweryLine(CatalogBeerDetail beer, AppLocalizations l10n) {
       .map((brewery) => brewery.displayName)
       .join(', ');
   return l10n.beerBrewedWith(beer.brewery.displayName, others);
-}
-
-ImageProvider? _imageFor(CatalogBeerDetail beer, Config? config) {
-  final name = beer.imageName;
-  if (name == null || config == null) return null;
-  return NetworkImage(
-    '${config.supabaseUrl}/storage/v1/object/public/catalog/beers/$name.webp',
-  );
 }

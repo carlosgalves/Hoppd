@@ -1,6 +1,8 @@
 import 'package:design_system/design_system.dart';
+import 'package:domain/accounts.dart';
 import 'package:domain/catalog.dart';
 import 'package:domain/core.dart';
+import 'package:domain/ratings.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -46,6 +48,12 @@ Future<void> _pumpHome(
         RepositoryProvider<CatalogRepository>.value(value: catalog),
         RepositoryProvider<CatalogViewStore>.value(
           value: views ?? FakeCatalogViewStore(),
+        ),
+        RepositoryProvider<AccountRepository>.value(
+          value: FakeAccountRepository(),
+        ),
+        RepositoryProvider<RatingRepository>.value(
+          value: FakeRatingRepository(),
         ),
       ],
       child: MaterialApp.router(

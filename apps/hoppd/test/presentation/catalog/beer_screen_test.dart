@@ -1,6 +1,8 @@
 import 'package:design_system/design_system.dart';
+import 'package:domain/accounts.dart';
 import 'package:domain/catalog.dart';
 import 'package:domain/core.dart';
+import 'package:domain/ratings.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -114,6 +116,12 @@ Future<void> _pumpBeer(
         RepositoryProvider<CatalogViewStore>.value(
           value: FakeCatalogViewStore(),
         ),
+        RepositoryProvider<AccountRepository>.value(
+          value: FakeAccountRepository(),
+        ),
+        RepositoryProvider<RatingRepository>.value(
+          value: FakeRatingRepository(),
+        ),
       ],
       child: MaterialApp.router(
         theme: HoppdTheme.light(),
@@ -140,6 +148,8 @@ Future<void> _pumpApp(
   Size size = const Size(390, 844),
   String location = '/',
   Locale locale = const Locale('en'),
+  FakeAccountRepository? accounts,
+  FakeRatingRepository? ratings,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -158,6 +168,8 @@ Future<void> _pumpApp(
       router: router,
       catalog: catalog,
       catalogViews: FakeCatalogViewStore(),
+      accounts: accounts ?? FakeAccountRepository(),
+      ratings: ratings ?? FakeRatingRepository(),
     ),
   );
   await tester.pumpAndSettle();
@@ -290,19 +302,17 @@ void main() {
     expect(find.text('Search'), findsOneWidget);
   });
 
-  testWidgets(
-    "Rate, Favorite, Wishlist, Shelf, the menu and ratings aren't shown",
-    (tester) async {
-      await _pumpBeer(tester, catalog: _catalog());
-      await tester.pumpAndSettle();
-      expect(find.text('Rate this beer'), findsNothing);
-      expect(find.text('Favorite'), findsNothing);
-      expect(find.text('Wishlist'), findsNothing);
-      expect(find.text('Shelf'), findsNothing);
-      expect(find.text('No ratings yet'), findsNothing);
-      expect(find.byIcon(Icons.more_vert), findsNothing);
-    },
-  );
+  testWidgets("Favorite, Wishlist, Shelf, the menu and ratings aren't shown", (
+    tester,
+  ) async {
+    await _pumpBeer(tester, catalog: _catalog());
+    await tester.pumpAndSettle();
+    expect(find.text('Favorite'), findsNothing);
+    expect(find.text('Wishlist'), findsNothing);
+    expect(find.text('Shelf'), findsNothing);
+    expect(find.text('No ratings yet'), findsNothing);
+    expect(find.byIcon(Icons.more_vert), findsNothing);
+  });
 
   testWidgets('NFR-05: text with markup shows as plain text', (tester) async {
     await _pumpBeer(tester, catalog: _catalog(), beerId: 'beer-4');
@@ -354,6 +364,14 @@ void main() {
       size: const Size(1440, 900),
       location: '/beers/beer-1',
     );
+    await tester.drag(
+      find.descendant(
+        of: find.byType(BeerScreen),
+        matching: find.byType(Scrollable),
+      ),
+      const Offset(0, -400),
+    );
+    await tester.pumpAndSettle();
     final description = tester.renderObject<RenderBox>(
       find.text('A dry pilsner with a firm bitterness.'),
     );
@@ -461,5 +479,188 @@ void main() {
     expect(find.text('5,2%'), findsOneWidget);
     expect(find.text('Garrafa'), findsOneWidget);
     expect(find.text('Não filtrada'), findsOneWidget);
+  });
+
+  group('rating', () {
+    FakeAccountRepository user() {
+      return FakeAccountRepository()
+        ..setSession(const Session(userId: 'user-1', isAdmin: false));
+    }
+
+    Future<void> giveScores(WidgetTester tester) async {
+      for (var i = 0; i < 3; i++) {
+        final stars = find.byKey(const Key('hoppd-score-picker-stars')).at(i);
+        await tester.ensureVisible(stars);
+        await tester.tapAt(tester.getTopLeft(stars) + const Offset(180, 24));
+        await tester.pump();
+      }
+    }
+
+    testWidgets(
+      'US-RAT-02, 02.1: Rate this beer saves one, and Rate again opens a new empty form',
+      (tester) async {
+        final ratings = FakeRatingRepository();
+        await _pumpApp(
+          tester,
+          catalog: _catalog(),
+          location: '/beers/beer-1',
+          accounts: user(),
+          ratings: ratings,
+        );
+        await tester.tap(find.text('Rate this beer'));
+        await tester.pumpAndSettle();
+        expect(find.text('Rate a beer'), findsOneWidget);
+        await giveScores(tester);
+        await tester.tap(find.text('Save rating'));
+        await tester.pumpAndSettle();
+
+        expect(find.text('Rate a beer'), findsNothing);
+        expect(find.text('Rate this beer'), findsNothing);
+        final first = ratings.ratings.single;
+
+        await tester.tap(find.text('Rate again'));
+        await tester.pumpAndSettle();
+        expect(find.text('No score'), findsNWidgets(3));
+        await giveScores(tester);
+        await tester.tap(find.text('Save rating'));
+        await tester.pumpAndSettle();
+        expect(ratings.ratings, hasLength(2));
+        expect(ratings.ratings.first, first);
+        expect(ratings.ratings.last.id, isNot(first.id));
+      },
+    );
+
+    for (final signUp in [false, true]) {
+      testWidgets(
+        'R-ACC-30, R-ACC-19: a visitor who rates is asked to sign ${signUp ? 'up' : 'in'}, and returns to rating that beer',
+        (tester) async {
+          final accounts = FakeAccountRepository(
+            passwords: {'ana@example.com': 'password'},
+          );
+          await _pumpApp(
+            tester,
+            catalog: _catalog(),
+            size: const Size(800, 1600),
+            location: '/beers/beer-1',
+            accounts: accounts,
+          );
+          await tester.tap(find.text('Rate this beer'));
+          await tester.pumpAndSettle();
+          expect(find.text('Rate a beer'), findsNothing);
+          expect(find.text('New to Hoppd? Create an account'), findsOneWidget);
+
+          final fields = find.byType(TextField);
+          if (signUp) {
+            await tester.tap(find.text('New to Hoppd? Create an account'));
+            await tester.pumpAndSettle();
+            await tester.enterText(fields.at(0), 'rui@example.com');
+            await tester.enterText(fields.at(1), 'password');
+            await tester.enterText(fields.at(2), 'rui_porto');
+            await tester.tap(find.text('I am 18 or older'));
+            await tester.pump();
+            await tester.tap(find.text('Create account'));
+          } else {
+            await tester.enterText(fields.at(0), 'ana@example.com');
+            await tester.enterText(fields.at(1), 'password');
+            await tester.pump();
+            await tester.tap(find.byType(HoppdMainButton));
+          }
+          await tester.pumpAndSettle();
+
+          expect(accounts.currentSession, isNotNull);
+          expect(find.text('Rate a beer'), findsOneWidget);
+          await tester.tap(find.bySemanticsLabel('Close'));
+          await tester.pumpAndSettle();
+          expect(find.text('Rate this beer'), findsOneWidget);
+          expect(
+            tester.widget<BeerScreen>(find.byType(BeerScreen)).beerId,
+            'beer-1',
+          );
+        },
+      );
+    }
+
+    testWidgets('R-ACC-19: signing in over the form keeps what was entered', (
+      tester,
+    ) async {
+      final accounts = user()..passwords['ana@example.com'] = 'password';
+      final ratings = FakeRatingRepository()..nextFailure = const SignedOut();
+      await _pumpApp(
+        tester,
+        catalog: _catalog(),
+        location: '/beers/beer-1',
+        accounts: accounts,
+        ratings: ratings,
+      );
+      await tester.tap(find.text('Rate this beer'));
+      await tester.pumpAndSettle();
+      await giveScores(tester);
+      await tester.tap(find.text('Save rating'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Sign in'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField).at(0), 'ana@example.com');
+      await tester.enterText(find.byType(TextField).at(1), 'password');
+      await tester.pump();
+      await tester.tap(find.byType(HoppdMainButton));
+      await tester.pumpAndSettle();
+
+      expect(find.text('No score'), findsNothing);
+      await tester.tap(find.text('Save rating'));
+      await tester.pumpAndSettle();
+      expect(ratings.ratings, hasLength(1));
+      expect(find.text('Rate again'), findsOneWidget);
+    });
+
+    testWidgets(
+      'UC-RAT-01, 6c: after the form says the beer is gone, so does its page',
+      (tester) async {
+        final catalog = _catalog();
+        final ratings = FakeRatingRepository()..nextFailure = const NotFound();
+        await _pumpApp(
+          tester,
+          catalog: catalog,
+          location: '/beers/beer-1',
+          accounts: user(),
+          ratings: ratings,
+        );
+        await tester.tap(find.text('Rate this beer'));
+        await tester.pumpAndSettle();
+        await giveScores(tester);
+        catalog.nextDetailFailure = const NotFound();
+        await tester.tap(find.text('Save rating'));
+        await tester.pumpAndSettle();
+        expect(find.text("This beer isn't available"), findsOneWidget);
+        expect(
+          find.textContaining("Your rating wasn't saved."),
+          findsOneWidget,
+        );
+        await tester.tap(find.text('Close'));
+        await tester.pumpAndSettle();
+        expect(find.text('Search beers'), findsOneWidget);
+        expect(ratings.ratings, isEmpty);
+      },
+    );
+
+    testWidgets(
+      'a wider window keeps what was entered, and the page still hears that it was saved',
+      (tester) async {
+        await _pumpApp(
+          tester,
+          catalog: _catalog(),
+          location: '/beers/beer-1',
+          accounts: user(),
+        );
+        await tester.tap(find.text('Rate this beer'));
+        await tester.pumpAndSettle();
+        await giveScores(tester);
+        tester.view.physicalSize = const Size(1440, 900);
+        await tester.pumpAndSettle();
+        expect(find.text('No score'), findsNothing);
+        await tester.tap(find.text('Save rating'));
+        await tester.pumpAndSettle();
+        expect(find.text('Rate again'), findsOneWidget);
+      },
+    );
   });
 }

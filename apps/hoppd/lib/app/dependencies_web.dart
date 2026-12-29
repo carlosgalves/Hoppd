@@ -19,6 +19,7 @@ Future<Dependencies> createDependencies(Config config) async {
     accounts: RemoteAccountRepository(remoteClient),
     catalog: RemoteCatalogRepository(remoteClient, newReference: newReference),
     catalogViews: await DeviceCatalogViewStore.open(),
+    ratings: RemoteRatingRepository(remoteClient, newReference: newReference),
   );
 }
 
