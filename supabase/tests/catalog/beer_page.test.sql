@@ -217,17 +217,17 @@ select results_eq(
 );
 
 select is_empty(
-  $$ select * from public.get_verified_beer('35000000-0000-4000-8000-000000000002') $$,
+  $$ select id from public.get_verified_beer('35000000-0000-4000-8000-000000000002') $$,
   'R-CAT-15, NFR-01: a pending beer answers as if it didn''t exist to a visitor'
 );
 
 select is_empty(
-  $$ select * from public.get_verified_beer('35000000-0000-4000-8000-000000000003') $$,
+  $$ select id from public.get_verified_beer('35000000-0000-4000-8000-000000000003') $$,
   'R-CAT-16, NFR-01: a rejected beer answers as if it didn''t exist to a visitor'
 );
 
 select is_empty(
-  $$ select * from public.get_verified_beer('35000000-0000-4000-8000-000000009999') $$,
+  $$ select id from public.get_verified_beer('35000000-0000-4000-8000-000000009999') $$,
   'A missing beer returns nothing'
 );
 
@@ -244,17 +244,17 @@ select results_eq(
 );
 
 select is_empty(
-  $$ select * from public.get_verified_beer('35000000-0000-4000-8000-000000000002') $$,
+  $$ select id from public.get_verified_beer('35000000-0000-4000-8000-000000000002') $$,
   'The page''s read of a verified beer returns nothing for a pending one, even to its submitter'
 );
 
 select is_empty(
-  $$ select * from public.get_verified_beer('35000000-0000-4000-8000-000000000003') $$,
+  $$ select id from public.get_verified_beer('35000000-0000-4000-8000-000000000003') $$,
   'The page''s read returns nothing for a rejected beer, even to its submitter'
 );
 
 select is_empty(
-  $$ select * from public.get_verified_beer('35000000-0000-4000-8000-000000000004') $$,
+  $$ select id from public.get_verified_beer('35000000-0000-4000-8000-000000000004') $$,
   'R-CAT-15, NFR-01: a pending beer of someone else answers as if it didn''t exist to another User'
 );
 
@@ -262,7 +262,7 @@ reset role;
 select pg_temp.as_user('15000000-0000-4000-8000-000000000002');
 
 select is_empty(
-  $$ select * from public.get_verified_beer('35000000-0000-4000-8000-000000000002') $$,
+  $$ select id from public.get_verified_beer('35000000-0000-4000-8000-000000000002') $$,
   'R-CAT-15, R-CAT-16, NFR-01: another User does not receive a pending beer'
 );
 

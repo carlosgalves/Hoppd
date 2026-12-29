@@ -126,6 +126,9 @@ void main() {
       contains('Bottle'),
     );
     expect(beer.descriptionEnglish, 'Brewed together by two farmhouses.');
+    expect(beer.displayName, isNot('Farmhouse Twin'));
+    expect(beer.originalName, isNot('Farmhouse Twin'));
+    expect(beer.descriptionEnglish, isNot(contains('Farmhouse Twin')));
   });
 
   test('the remote repository treats a missing, pending or rejected beer as not found', () async {
@@ -145,5 +148,82 @@ void main() {
         isA<NotFound>(),
       ),
     );
+
+    const pendingId = '30000000-0000-4000-8000-00000000aa01';
+    const rejectedId = '30000000-0000-4000-8000-00000000aa02';
+    addTearDown(() async {
+      await _localSql('''
+        delete from public.beers
+        where id in ('$pendingId', '$rejectedId');
+      ''');
+    });
+    await _localSql('''
+      insert into public.beers (
+        id, display_name, brewery_id, family_id, style_id, country_id, abv, status
+      )
+      select
+        beer.id,
+        beer.display_name,
+        verified.brewery_id,
+        verified.family_id,
+        verified.style_id,
+        verified.country_id,
+        5,
+        beer.status::public.submission_status
+      from (
+        values
+          ('$pendingId'::uuid, 'Pending Page Beer', 'pending'),
+          ('$rejectedId'::uuid, 'Rejected Page Beer', 'rejected')
+      ) as beer(id, display_name, status)
+      cross join public.beers as verified
+      where verified.id = '30000000-0000-4000-8000-000000000001';
+    ''');
+
+    expect(
+      await catalog.getVerifiedBeer(pendingId),
+      isA<Failed<CatalogBeerDetail>>().having(
+        (result) => result.failure,
+        'failure',
+        isA<NotFound>(),
+      ),
+    );
+    expect(
+      await catalog.getVerifiedBeer(rejectedId),
+      isA<Failed<CatalogBeerDetail>>().having(
+        (result) => result.failure,
+        'failure',
+        isA<NotFound>(),
+      ),
+    );
   });
+}
+
+Future<void> _localSql(String sql) async {
+  final names = await Process.run('docker', ['ps', '--format', '{{.Names}}']);
+  if (names.exitCode != 0) {
+    fail('Docker is not running, so the test cannot add pending beers.');
+  }
+  final database = (names.stdout as String)
+      .split('\n')
+      .map((name) => name.trim())
+      .firstWhere((name) => name.startsWith('supabase_db_'), orElse: () => '');
+  if (database.isEmpty) {
+    fail('Local Supabase is not running. Start it with supabase start.');
+  }
+  final result = await Process.run('docker', [
+    'exec',
+    database,
+    'psql',
+    '-U',
+    'postgres',
+    '-d',
+    'postgres',
+    '-v',
+    'ON_ERROR_STOP=1',
+    '-c',
+    sql,
+  ]);
+  if (result.exitCode != 0) {
+    fail(result.stderr as String);
+  }
 }

@@ -4,6 +4,7 @@ import 'package:data_remote/src/catalog/catalog_beer_detail_dto.dart';
 import 'package:data_remote/src/catalog/catalog_beer_dto.dart';
 import 'package:domain/catalog.dart';
 import 'package:domain/core.dart';
+import 'package:http/http.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 final _beerId = RegExp(
@@ -68,13 +69,19 @@ class RemoteCatalogRepository implements CatalogRepository {
         );
       } on TimeoutException {
         if (attempt >= 2) return const Failed(NoConnection());
+      } on AuthRetryableFetchException {
+        if (attempt >= 2) return const Failed(NoConnection());
+      } on ClientException {
+        if (attempt >= 2) return const Failed(NoConnection());
       } on PostgrestException catch (error) {
         if (error.code == '22P02' || error.code == 'PGRST116') {
           return const Failed(NotFound());
         }
-        return const Failed(NoConnection());
-      } on Exception {
-        if (attempt >= 2) return const Failed(NoConnection());
+        return Failed(Unexpected(reference: error.code ?? ''));
+      } on FormatException {
+        return const Failed(Unexpected(reference: ''));
+      } on TypeError {
+        return const Failed(Unexpected(reference: ''));
       }
       attempt++;
       await _wait(Duration(seconds: attempt));

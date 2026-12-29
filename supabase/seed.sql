@@ -170,6 +170,11 @@ join public.families on families.name_en = beer.family_en
 left join public.styles on styles.name_en = beer.style_en
 join public.countries on countries.code = beer.country_code;
 
+-- R-CAT-06: search may use this alias; the beer page never shows it.
+update public.beers
+set aliases = array['Farmhouse Twin']
+where id = '30000000-0000-4000-8000-000000000003';
+
 insert into public.beer_collaborators (beer_id, brewery_id)
 values (
   '30000000-0000-4000-8000-000000000003',
