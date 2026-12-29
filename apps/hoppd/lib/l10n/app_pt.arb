@@ -184,6 +184,39 @@
   "ratingBeFirstToRate": "Seja a primeira pessoa a classificar esta cerveja.",
   "ratingEdit": "Editar",
   "ratingNotSpecified": "Não especificado",
+  "beerRatings": "Classificações",
+  "ratingHideVesselAverages": "Ocultar médias por recipiente",
+  "ratingShowVesselAverages": "Mostrar médias por recipiente",
+  "ratingEveryone": "Todos",
+  "ratingYou": "Tu",
+  "ratingAveragesLoading": "A carregar as classificações",
+  "ratingAveragesFailedTitle": "Não foi possível carregar as classificações",
+  "ratingAveragesFailedMessage": "Verifique a ligação e tente novamente.",
+  "ratingOverallAverage": "Geral, {score}",
+  "@ratingOverallAverage": {
+    "placeholders": {
+      "score": { "type": "String" }
+    }
+  },
+  "ratingNamedAverage": "{name}, {score}",
+  "@ratingNamedAverage": {
+    "placeholders": {
+      "name": { "type": "String" },
+      "score": { "type": "String" }
+    }
+  },
+  "ratingCardEveryone": "Todos, {score}",
+  "@ratingCardEveryone": {
+    "placeholders": {
+      "score": { "type": "String" }
+    }
+  },
+  "ratingCardYou": "Tu, {score}",
+  "@ratingCardYou": {
+    "placeholders": {
+      "score": { "type": "String" }
+    }
+  },
   "rateBeerTitle": "Classificar uma cerveja",
   "rateBeerClose": "Fechar",
   "rateBeerTastedOn": "Provada em",

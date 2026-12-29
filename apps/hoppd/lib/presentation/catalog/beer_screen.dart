@@ -13,6 +13,8 @@ import 'package:hoppd/l10n/generated/app_localizations.dart';
 import 'package:hoppd/presentation/catalog/beer_bloc.dart';
 import 'package:hoppd/presentation/catalog/beer_image.dart';
 import 'package:hoppd/presentation/catalog/beer_numbers.dart';
+import 'package:hoppd/presentation/catalog/beer_ratings.dart';
+import 'package:hoppd/presentation/catalog/catalog_ratings.dart';
 
 /// One verified beer at `/beers/<id>` (UC-CAT-03).
 class BeerScreen extends StatelessWidget {
@@ -101,8 +103,7 @@ class _BeerView extends StatelessWidget {
                         actionLabel: l10n.beerSearchBeers,
                         onAction: () => context.go('/search'),
                       ),
-                      BeerLoaded(:final beer, :final hasOwnRating) =>
-                        _LoadedBeer(beer: beer, hasOwnRating: hasOwnRating),
+                      BeerLoaded() => _LoadedBeer(state: state),
                     },
                   ),
                 ],
@@ -130,6 +131,7 @@ Future<void> _openPrompt(BuildContext context, BeerLoaded state) async {
           return;
         case RateBeerOutcome.saved:
           bloc.add(const BeerRated());
+          CatalogRatings.maybeOf(context)?.changed();
         case RateBeerOutcome.beerNotAvailable:
           bloc.add(const BeerRetried());
       }
@@ -137,13 +139,14 @@ Future<void> _openPrompt(BuildContext context, BeerLoaded state) async {
 }
 
 class _LoadedBeer extends StatelessWidget {
-  const new({required this.beer, required this.hasOwnRating});
+  const new({required this.state});
 
-  final CatalogBeerDetail beer;
-  final bool hasOwnRating;
+  final BeerLoaded state;
 
   @override
   Widget build(BuildContext context) {
+    final beer = state.beer;
+    final hasOwnRating = state.hasOwnRating;
     final l10n = AppLocalizations.of(context);
     final language = Localizations.localeOf(context).toLanguageTag();
     final colors = HoppdColors.of(context);
@@ -225,6 +228,8 @@ class _LoadedBeer extends StatelessWidget {
             ),
           ),
         ],
+        SizedBox(height: spacing.space24),
+        BeerRatings(state: state),
       ],
     );
   }

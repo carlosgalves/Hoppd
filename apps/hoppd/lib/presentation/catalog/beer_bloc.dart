@@ -30,6 +30,8 @@ class BeerBloc extends Bloc<BeerEvent, BeerState> {
     on<BeerRateChosen>(_onRateChosen);
     on<BeerPromptShown>(_onPromptShown);
     on<BeerRated>(_onRated);
+    on<BeerRatingsRetried>(_onRatingsRetried);
+    on<BeerVesselAveragesToggled>(_onVesselAveragesToggled);
   }
 
   final CatalogRepository _catalog;
@@ -74,6 +76,7 @@ class BeerBloc extends Bloc<BeerEvent, BeerState> {
           ),
         );
         await _readOwnRatings(emit);
+        await _readRatings(emit);
       case Failed(:final failure):
         switch (failure) {
           case NotFound():
@@ -114,6 +117,85 @@ class BeerBloc extends Bloc<BeerEvent, BeerState> {
     }
   }
 
+  Future<void> _readRatings(Emitter<BeerState> emit) async {
+    final current = state;
+    if (current is! BeerLoaded) return;
+    if (current.ratingsStatus != BeerRatingsStatus.loading) {
+      emit(
+        current.copyWith(
+          ratingsStatus: BeerRatingsStatus.loading,
+          clearRatingsFailure: true,
+        ),
+      );
+    }
+    final scoresResult = await _ratings.getBeerScores(_beerId);
+    switch (scoresResult) {
+      case Failed(:final failure):
+        final loaded = state;
+        if (loaded is BeerLoaded) {
+          emit(
+            loaded.copyWith(
+              ratingsStatus: BeerRatingsStatus.failed,
+              ratingsFailure: failure,
+              clearScores: true,
+              vesselScores: const [],
+            ),
+          );
+        }
+        return;
+      case Ok(:final value):
+        if (value == null) {
+          final loaded = state;
+          if (loaded is BeerLoaded) {
+            emit(
+              loaded.copyWith(
+                ratingsStatus: BeerRatingsStatus.empty,
+                clearScores: true,
+                vesselScores: const [],
+                clearRatingsFailure: true,
+              ),
+            );
+          }
+          return;
+        }
+        final vesselsResult = await _ratings.getVesselScores(_beerId);
+        final namesResult = await _catalog.getVessels(_beerId);
+        final loaded = state;
+        if (loaded is! BeerLoaded) return;
+        if (vesselsResult is Failed<List<VesselScores>>) {
+          emit(
+            loaded.copyWith(
+              ratingsStatus: BeerRatingsStatus.failed,
+              ratingsFailure: vesselsResult.failure,
+              clearScores: true,
+              vesselScores: const [],
+            ),
+          );
+          return;
+        }
+        if (namesResult is Failed<List<Vessel>>) {
+          emit(
+            loaded.copyWith(
+              ratingsStatus: BeerRatingsStatus.failed,
+              ratingsFailure: namesResult.failure,
+              clearScores: true,
+              vesselScores: const [],
+            ),
+          );
+          return;
+        }
+        emit(
+          loaded.copyWith(
+            ratingsStatus: BeerRatingsStatus.loaded,
+            scores: value,
+            vesselScores: (vesselsResult as Ok<List<VesselScores>>).value,
+            vessels: (namesResult as Ok<List<Vessel>>).value,
+            clearRatingsFailure: true,
+          ),
+        );
+    }
+  }
+
   void _onRateChosen(BeerRateChosen event, Emitter<BeerState> emit) {
     final current = state;
     if (current is! BeerLoaded) return;
@@ -128,9 +210,27 @@ class BeerBloc extends Bloc<BeerEvent, BeerState> {
     if (current is BeerLoaded) emit(current.copyWith(prompt: BeerPrompt.none));
   }
 
-  void _onRated(BeerRated event, Emitter<BeerState> emit) {
+  Future<void> _onRated(BeerRated event, Emitter<BeerState> emit) async {
     final current = state;
     if (current is BeerLoaded) emit(current.copyWith(hasOwnRating: true));
+    await _readRatings(emit);
+  }
+
+  Future<void> _onRatingsRetried(
+    BeerRatingsRetried event,
+    Emitter<BeerState> emit,
+  ) {
+    return _readRatings(emit);
+  }
+
+  void _onVesselAveragesToggled(
+    BeerVesselAveragesToggled event,
+    Emitter<BeerState> emit,
+  ) {
+    final current = state;
+    if (current is BeerLoaded) {
+      emit(current.copyWith(vesselAveragesOpen: !current.vesselAveragesOpen));
+    }
   }
 
   @override

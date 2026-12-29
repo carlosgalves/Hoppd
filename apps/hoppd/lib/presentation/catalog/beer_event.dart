@@ -33,3 +33,13 @@ final class BeerPromptShown extends BeerEvent {
 final class BeerRated extends BeerEvent {
   const new();
 }
+
+/// Try again on the ratings section, which leaves the beer as it is.
+final class BeerRatingsRetried extends BeerEvent {
+  const new();
+}
+
+/// Hide or show the averages by vessel.
+final class BeerVesselAveragesToggled extends BeerEvent {
+  const new();
+}

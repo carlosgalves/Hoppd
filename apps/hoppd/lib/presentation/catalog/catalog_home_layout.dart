@@ -1,6 +1,7 @@
 import 'package:design_system/design_system.dart';
 import 'package:flutter/material.dart';
 import 'package:hoppd/presentation/catalog/beer_screen.dart';
+import 'package:hoppd/presentation/catalog/catalog_ratings.dart';
 import 'package:hoppd/presentation/catalog/home_screen.dart';
 import 'package:hoppd/presentation/catalog/search_screen.dart';
 
@@ -36,7 +37,7 @@ class _CatalogHomeLayoutState extends State<CatalogHomeLayout> {
     final id = widget.beerId;
 
     if (id == null) {
-      return const HomeScreen();
+      return CatalogRatings.provide(child: const HomeScreen());
     }
 
     final beer = BeerScreen(
@@ -46,21 +47,23 @@ class _CatalogHomeLayoutState extends State<CatalogHomeLayout> {
       rateWhenLoaded: widget.rateWhenLoaded,
     );
     if (!wide) {
-      return beer;
+      return CatalogRatings.provide(child: beer);
     }
 
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        SizedBox(
-          width: 400,
-          child: widget.openedFromSearch
-              ? const SearchScreen(besideOpenBeer: true)
-              : const HomeScreen(besideOpenBeer: true),
-        ),
-        const VerticalDivider(width: 1),
-        Expanded(child: beer),
-      ],
+    return CatalogRatings.provide(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SizedBox(
+            width: 400,
+            child: widget.openedFromSearch
+                ? const SearchScreen(besideOpenBeer: true)
+                : const HomeScreen(besideOpenBeer: true),
+          ),
+          const VerticalDivider(width: 1),
+          Expanded(child: beer),
+        ],
+      ),
     );
   }
 }

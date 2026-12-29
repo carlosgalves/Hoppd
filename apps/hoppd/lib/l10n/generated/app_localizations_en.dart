@@ -449,6 +449,51 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ratingNotSpecified => 'Not specified';
 
   @override
+  String get beerRatings => 'Ratings';
+
+  @override
+  String get ratingHideVesselAverages => 'Hide averages by vessel';
+
+  @override
+  String get ratingShowVesselAverages => 'Show averages by vessel';
+
+  @override
+  String get ratingEveryone => 'Everyone';
+
+  @override
+  String get ratingYou => 'You';
+
+  @override
+  String get ratingAveragesLoading => 'Loading the ratings';
+
+  @override
+  String get ratingAveragesFailedTitle => 'The ratings couldn\'t be loaded';
+
+  @override
+  String get ratingAveragesFailedMessage =>
+      'Check the connection, then try again.';
+
+  @override
+  String ratingOverallAverage(String score) {
+    return 'Overall, $score';
+  }
+
+  @override
+  String ratingNamedAverage(String name, String score) {
+    return '$name, $score';
+  }
+
+  @override
+  String ratingCardEveryone(String score) {
+    return 'Everyone, $score';
+  }
+
+  @override
+  String ratingCardYou(String score) {
+    return 'You, $score';
+  }
+
+  @override
   String get rateBeerTitle => 'Rate a beer';
 
   @override
