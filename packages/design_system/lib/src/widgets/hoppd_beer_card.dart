@@ -236,9 +236,7 @@ class _CardRatings extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = HoppdColors.of(context);
     final spacing = HoppdSpacing.of(context);
-    final typography = HoppdTypography.of(context);
     final everyone = _CardAverage(
       label: card.everyoneLabel,
       text: card.everyoneText!,

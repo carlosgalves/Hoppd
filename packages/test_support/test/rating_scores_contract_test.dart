@@ -1,5 +1,4 @@
 import 'package:domain/ratings.dart';
-import 'package:test/test.dart';
 import 'package:test_support/test_support.dart';
 
 void main() {

@@ -1,8 +1,6 @@
-import 'package:domain/accounts.dart';
-import 'package:domain/core.dart';
 import 'package:domain/ratings.dart';
 import 'package:hoppd/l10n/generated/app_localizations.dart';
-import 'package:hoppd/presentation/ratings/rating_text.dart';
+import 'package:hoppd/presentation/catalog/beer_numbers.dart';
 
 /// Everyone's overall average, and the User's own if they rated the beer.
 class CardRatings {

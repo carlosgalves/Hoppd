@@ -7,7 +7,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hoppd/app/failure_messages.dart';
 import 'package:hoppd/l10n/generated/app_localizations.dart';
 import 'package:hoppd/presentation/catalog/beer_bloc.dart';
-import 'package:hoppd/presentation/ratings/rating_text.dart';
+import 'package:hoppd/presentation/catalog/beer_numbers.dart';
 
 /// The averages of a beer: loading, empty, failed, or loaded with vessels.
 class BeerRatings extends StatelessWidget {
