@@ -297,3 +297,47 @@ select '30000000-0000-4000-8000-000000000005', tags.id
 from public.tags
 where tags.name_en = 'Unfiltered';
 
+
+-- Invented ratings. The dates are fixed, so that every reset gives the same data. A rating
+-- without its beer or User is refused, so a misspelled name here stops the reset.
+insert into public.ratings (
+  id, beer_id, user_id, aroma, taste, aftertaste, vessel_id, tasted_on, created_at
+)
+select
+  rating.id, beers.id, profiles.id,
+  rating.aroma, rating.taste, rating.aftertaste,
+  vessels.id, rating.tasted_on, rating.created_at
+from (
+  values
+    -- The worked example of R-RAT-04: 4.08, from 3 ratings by 2 people. Add no others.
+    ('50000000-0000-4000-8000-000000000001'::uuid, 'Shared Saison', 'Ana_Local', 4, 4.5, 4, 'Bottle', '2026-09-05'::date, '2026-09-05 20:10+00'::timestamptz),
+    ('50000000-0000-4000-8000-000000000002'::uuid, 'Shared Saison', 'Ana_Local', 3, 3.5, 3, 'Can', '2026-10-09'::date, '2026-10-09 21:25+00'::timestamptz),
+    ('50000000-0000-4000-8000-000000000003'::uuid, 'Shared Saison', 'rui.local', 5, 4, 4.5, 'Bottle', '2026-09-19'::date, '2026-09-19 19:40+00'::timestamptz),
+
+    -- Many ratings, for a list that scrolls.
+    ('50000000-0000-4000-8000-000000000004'::uuid, 'Pier Pils', 'Ana_Local', 3.5, 4, 3.5, 'Bottle', '2026-09-08'::date, '2026-09-08 19:05+00'::timestamptz),
+    ('50000000-0000-4000-8000-000000000005'::uuid, 'Pier Pils', 'Ana_Local', 4, 4, 3.5, 'Draft', '2026-09-20'::date, '2026-09-20 22:15+00'::timestamptz),
+    ('50000000-0000-4000-8000-000000000006'::uuid, 'Pier Pils', 'Ana_Local', 3, 3.5, 3, 'Can', '2026-10-03'::date, '2026-10-03 18:30+00'::timestamptz),
+    ('50000000-0000-4000-8000-000000000007'::uuid, 'Pier Pils', 'Ana_Local', 4.5, 4.5, 4, 'Draft', '2026-10-17'::date, '2026-10-17 21:50+00'::timestamptz),
+    -- Tasted before the one above, but added after it, so that a wrong order shows.
+    ('50000000-0000-4000-8000-000000000008'::uuid, 'Pier Pils', 'Ana_Local', 2.5, 3, 2, null, '2026-10-11'::date, '2026-10-20 08:45+00'::timestamptz),
+    ('50000000-0000-4000-8000-000000000009'::uuid, 'Pier Pils', 'Ana_Local', 4, 4.5, 4, 'Bottle', '2026-11-07'::date, '2026-11-07 20:20+00'::timestamptz),
+    ('50000000-0000-4000-8000-000000000010'::uuid, 'Pier Pils', 'Ana_Local', 3.5, 3.5, 4, null, '2026-11-28'::date, '2026-11-28 23:10+00'::timestamptz),
+    ('50000000-0000-4000-8000-000000000011'::uuid, 'Pier Pils', 'Ana_Local', 4.5, 5, 4.5, 'Draft', '2026-12-19'::date, '2026-12-19 21:35+00'::timestamptz),
+    ('50000000-0000-4000-8000-000000000012'::uuid, 'Pier Pils', 'rui.local', 4, 3.5, 3, 'Can', '2026-09-26'::date, '2026-09-26 17:55+00'::timestamptz),
+    ('50000000-0000-4000-8000-000000000013'::uuid, 'Pier Pils', 'rui.local', 3.5, 4, 4, 'Draft', '2026-11-14'::date, '2026-11-14 22:40+00'::timestamptz),
+    ('50000000-0000-4000-8000-000000000014'::uuid, 'Pier Pils', 'Marta_Local', 3, 2.5, 3, 'Bottle', '2026-10-24'::date, '2026-10-24 19:15+00'::timestamptz),
+    -- The lowest scores.
+    ('50000000-0000-4000-8000-000000000015'::uuid, 'Pier Pils', 'WWWWWWWWWWWWWWWWWWWW', 0.5, 0.5, 0.5, null, '2026-10-31'::date, '2026-10-31 20:55+00'::timestamptz),
+
+    -- The only rating of this beer, by someone whose profile is private.
+    ('50000000-0000-4000-8000-000000000016'::uuid, 'Clear Morning', 'Marta_Local', 3.5, 3, 3.5, null, '2026-11-21'::date, '2026-11-21 12:30+00'::timestamptz),
+
+    -- The highest scores, and the longest names together.
+    ('50000000-0000-4000-8000-000000000017'::uuid, 'The Very Long Invented Beer Name Used Only To Fill Space On Cards', 'WWWWWWWWWWWWWWWWWWWW', 5, 5, 5, 'Bottle', '2026-12-05'::date, '2026-12-05 18:05+00'::timestamptz)
+) as rating(
+  id, beer_name, username, aroma, taste, aftertaste, vessel_en, tasted_on, created_at
+)
+left join public.beers on beers.display_name = rating.beer_name
+left join public.profiles on profiles.username = rating.username
+left join public.vessels on vessels.name_en = rating.vessel_en;
