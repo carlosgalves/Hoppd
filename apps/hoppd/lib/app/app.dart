@@ -1,5 +1,6 @@
 import 'package:design_system/design_system.dart';
 import 'package:domain/accounts.dart';
+import 'package:domain/catalog.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -20,6 +21,8 @@ class HoppdApp extends StatefulWidget {
     this.newReference,
     this.startFailed = false,
     this.accounts,
+    this.catalog,
+    this.catalogViews,
     this.canAdd,
     this.canScan,
     super.key,
@@ -31,6 +34,8 @@ class HoppdApp extends StatefulWidget {
   final String Function()? newReference;
   final bool startFailed;
   final AccountRepository? accounts;
+  final CatalogRepository? catalog;
+  final CatalogViewStore? catalogViews;
   final bool? canAdd;
   final bool? canScan;
 
@@ -139,6 +144,12 @@ class _HoppdAppState extends State<HoppdApp> {
         providers: [
           if (accounts != null)
             RepositoryProvider<AccountRepository>.value(value: accounts),
+          if (widget.catalog != null)
+            RepositoryProvider<CatalogRepository>.value(value: widget.catalog!),
+          if (widget.catalogViews != null)
+            RepositoryProvider<CatalogViewStore>.value(
+              value: widget.catalogViews!,
+            ),
           if (settings is ConfigReady)
             RepositoryProvider<Config>.value(value: settings.config),
         ],

@@ -73,6 +73,21 @@
   "addMenuScanBeer": "Scan a beer",
   "beerPlaceholderTitle": "Beer",
   "beerPlaceholderOpen": "Open a beer",
+  "homeAllBeers": "All beers",
+  "homeBeerCount": "{count, plural, =1{1 beer} other{{count} beers}}",
+  "@homeBeerCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "homeShowAsGrid": "Show as grid",
+  "homeShowAsList": "Show as list",
+  "homeLoading": "Loading beers",
+  "homeEmptyTitle": "No beers yet",
+  "homeEmptyMessage": "There are no beers in the Catalog yet.",
+  "homeFailedTitle": "The beers couldn't be loaded",
+  "homeFailedMessage": "Check the connection, then try again.",
+  "homeLoadMoreFailed": "More beers couldn't be loaded.",
   "ratingAroma": "Aroma",
   "ratingTaste": "Taste",
   "ratingAftertaste": "Aftertaste",

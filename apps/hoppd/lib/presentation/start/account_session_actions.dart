@@ -21,38 +21,34 @@ class AccountSessionActions extends StatelessWidget {
     }
     if (accounts == null) return const SizedBox.shrink();
 
-    return Expanded(
-      child: Column(
-        children: [
-          const Spacer(),
-          StreamBuilder<Session?>(
-            stream: accounts.watchSession(),
-            initialData: accounts.currentSession,
-            builder: (context, snapshot) {
-              final signedIn =
-                  snapshot.data != null && snapshot.data?.isAdmin != true;
-              if (signedIn) {
-                return HoppdSecondButton(
-                  label: l10n.signOutTitle,
-                  onPressed: () => showSignOutSheet(context),
-                );
-              }
-              return Column(
-                children: [
-                  HoppdMainButton(
-                    label: l10n.signInTitle,
-                    onPressed: () => context.go('/sign-in?from=/'),
-                  ),
-                  SizedBox(height: HoppdSpacing.of(context).space12),
-                  HoppdSecondButton(
-                    label: l10n.signUpTitle,
-                    onPressed: () => context.go('/sign-up?from=/'),
-                  ),
-                ],
-              );
-            },
-          ),
-        ],
+    return Padding(
+      padding: EdgeInsets.only(top: HoppdSpacing.of(context).space24),
+      child: StreamBuilder<Session?>(
+        stream: accounts.watchSession(),
+        initialData: accounts.currentSession,
+        builder: (context, snapshot) {
+          final signedIn =
+              snapshot.data != null && snapshot.data?.isAdmin != true;
+          if (signedIn) {
+            return HoppdSecondButton(
+              label: l10n.signOutTitle,
+              onPressed: () => showSignOutSheet(context),
+            );
+          }
+          return Column(
+            children: [
+              HoppdMainButton(
+                label: l10n.signInTitle,
+                onPressed: () => context.go('/sign-in?from=/'),
+              ),
+              SizedBox(height: HoppdSpacing.of(context).space12),
+              HoppdSecondButton(
+                label: l10n.signUpTitle,
+                onPressed: () => context.go('/sign-up?from=/'),
+              ),
+            ],
+          );
+        },
       ),
     );
   }

@@ -2,3 +2,4 @@
 library;
 
 export 'fakes/fake_account_repository.dart';
+export 'fakes/fake_catalog_repository.dart';

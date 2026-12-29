@@ -73,6 +73,21 @@
   "addMenuScanBeer": "Ler um código de barras",
   "beerPlaceholderTitle": "Cerveja",
   "beerPlaceholderOpen": "Abrir uma cerveja",
+  "homeAllBeers": "Todas as cervejas",
+  "homeBeerCount": "{count, plural, =1{1 cerveja} other{{count} cervejas}}",
+  "@homeBeerCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "homeShowAsGrid": "Mostrar em grelha",
+  "homeShowAsList": "Mostrar em lista",
+  "homeLoading": "A carregar as cervejas",
+  "homeEmptyTitle": "Ainda não há cervejas",
+  "homeEmptyMessage": "Ainda não há cervejas no catálogo.",
+  "homeFailedTitle": "Não foi possível carregar as cervejas",
+  "homeFailedMessage": "Verifique a ligação e tente novamente.",
+  "homeLoadMoreFailed": "Não foi possível carregar mais cervejas.",
   "ratingAroma": "Aroma",
   "ratingTaste": "Sabor",
   "ratingAftertaste": "Final de boca",

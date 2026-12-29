@@ -228,6 +228,44 @@ class AppLocalizationsEn extends AppLocalizations {
   String get beerPlaceholderOpen => 'Open a beer';
 
   @override
+  String get homeAllBeers => 'All beers';
+
+  @override
+  String homeBeerCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count beers',
+      one: '1 beer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeShowAsGrid => 'Show as grid';
+
+  @override
+  String get homeShowAsList => 'Show as list';
+
+  @override
+  String get homeLoading => 'Loading beers';
+
+  @override
+  String get homeEmptyTitle => 'No beers yet';
+
+  @override
+  String get homeEmptyMessage => 'There are no beers in the Catalog yet.';
+
+  @override
+  String get homeFailedTitle => 'The beers couldn\'t be loaded';
+
+  @override
+  String get homeFailedMessage => 'Check the connection, then try again.';
+
+  @override
+  String get homeLoadMoreFailed => 'More beers couldn\'t be loaded.';
+
+  @override
   String get ratingAroma => 'Aroma';
 
   @override
