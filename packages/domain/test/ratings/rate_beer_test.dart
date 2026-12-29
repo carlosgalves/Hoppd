@@ -19,6 +19,28 @@ class _Ratings implements RatingRepository {
   Future<Result<List<Rating>>> getOwnRatings(String beerId) async {
     return const Ok([]);
   }
+
+  @override
+  Future<Result<List<Rating>>> getAllOwnRatings() async {
+    return const Ok([]);
+  }
+
+  @override
+  Future<Result<BeerScores?>> getBeerScores(String beerId) async {
+    return const Ok(null);
+  }
+
+  @override
+  Future<Result<Map<String, BeerScores>>> getBeerScoresFor(
+    Iterable<String> beerIds,
+  ) async {
+    return const Ok({});
+  }
+
+  @override
+  Future<Result<List<VesselScores>>> getVesselScores(String beerId) async {
+    return const Ok([]);
+  }
 }
 
 Score _score(double value) => Score.check(value) as Score;

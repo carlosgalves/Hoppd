@@ -4,17 +4,31 @@ import 'package:test_support/fakes/fake_catalog_repository.dart';
 
 /// An in-memory [RatingRepository] for tests.
 class FakeRatingRepository implements RatingRepository {
-  FakeRatingRepository({List<Rating>? ratings}) : ratings = ratings ?? [];
+  FakeRatingRepository({
+    List<Rating>? ratings,
+    Map<String, BeerScores>? scores,
+    Map<String, List<VesselScores>>? vesselScores,
+  }) : ratings = ratings ?? [],
+       scores = scores ?? {},
+       vesselScores = vesselScores ?? {};
 
   /// Of the signed-in User, in the order they were added.
   final List<Rating> ratings;
+
+  /// Averages of verified beers, by beer ID.
+  final Map<String, BeerScores> scores;
+
+  /// Averages per vessel, by beer ID.
+  final Map<String, List<VesselScores>> vesselScores;
 
   /// Every change ID that was sent, also if it failed.
   final sentChangeIds = <String>[];
   final _appliedChangeIds = <String>{};
   Failure? nextFailure;
   Failure? nextReadFailure;
+  Failure? nextScoresFailure;
   CompleterGate? saveGate;
+  CompleterGate? scoresGate;
 
   @override
   Future<Result<void>> addRating(
@@ -40,5 +54,43 @@ class FakeRatingRepository implements RatingRepository {
       for (final rating in ratings.reversed)
         if (rating.beerId == beerId) rating,
     ]);
+  }
+
+  @override
+  Future<Result<List<Rating>>> getAllOwnRatings() async {
+    final failure = nextReadFailure;
+    nextReadFailure = null;
+    if (failure != null) return Failed(failure);
+    return Ok(ratings.reversed.toList());
+  }
+
+  @override
+  Future<Result<BeerScores?>> getBeerScores(String beerId) async {
+    await scoresGate?.wait();
+    final failure = nextScoresFailure;
+    nextScoresFailure = null;
+    if (failure != null) return Failed(failure);
+    return Ok(scores[beerId]);
+  }
+
+  @override
+  Future<Result<Map<String, BeerScores>>> getBeerScoresFor(
+    Iterable<String> beerIds,
+  ) async {
+    final failure = nextScoresFailure;
+    nextScoresFailure = null;
+    if (failure != null) return Failed(failure);
+    return Ok({
+      for (final beerId in beerIds)
+        if (scores[beerId] != null) beerId: scores[beerId]!,
+    });
+  }
+
+  @override
+  Future<Result<List<VesselScores>>> getVesselScores(String beerId) async {
+    final failure = nextScoresFailure;
+    nextScoresFailure = null;
+    if (failure != null) return Failed(failure);
+    return Ok(vesselScores[beerId] ?? const []);
   }
 }

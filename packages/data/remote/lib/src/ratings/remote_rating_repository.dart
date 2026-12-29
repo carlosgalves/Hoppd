@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:data_remote/src/api/api_client.dart';
 import 'package:data_remote/src/api/failure_mapping.dart';
+import 'package:data_remote/src/ratings/beer_scores_dto.dart';
 import 'package:data_remote/src/ratings/rating_dto.dart';
 import 'package:domain/core.dart';
 import 'package:domain/ratings.dart';
@@ -59,6 +60,69 @@ class RemoteRatingRepository implements RatingRepository {
           .order('created_at', ascending: false)
           .order('id', ascending: true);
       return [for (final row in rows) ratingFromJson(row)];
+    });
+  }
+
+  @override
+  Future<Result<List<Rating>>> getAllOwnRatings() async {
+    final userId = _client.auth.currentUser?.id;
+    if (userId == null) return const Ok([]);
+    return await _run(retries: 2, () async {
+      final rows = await _client
+          .from('ratings')
+          .select('id, beer_id, aroma, taste, aftertaste, tasted_on, vessel_id')
+          .eq('user_id', userId)
+          .order('created_at', ascending: false)
+          .order('id', ascending: true);
+      return [for (final row in rows) ratingFromJson(row)];
+    });
+  }
+
+  @override
+  Future<Result<BeerScores?>> getBeerScores(String beerId) {
+    return _run(retries: 2, () async {
+      final rows = await _client
+          .from('beer_scores')
+          .select(
+            'beer_id, overall, aroma, taste, aftertaste, ratings_count, raters_count',
+          )
+          .eq('beer_id', beerId);
+      if (rows.isEmpty) return null;
+      return beerScoresFromJson(rows.first);
+    });
+  }
+
+  @override
+  Future<Result<Map<String, BeerScores>>> getBeerScoresFor(
+    Iterable<String> beerIds,
+  ) {
+    final ids = beerIds.toList();
+    if (ids.isEmpty) return Future.value(const Ok({}));
+    return _run(retries: 2, () async {
+      final rows = await _client
+          .from('beer_scores')
+          .select(
+            'beer_id, overall, aroma, taste, aftertaste, ratings_count, raters_count',
+          )
+          .inFilter('beer_id', ids);
+      return {
+        for (final row in rows)
+          row['beer_id']! as String: beerScoresFromJson(row),
+      };
+    });
+  }
+
+  @override
+  Future<Result<List<VesselScores>>> getVesselScores(String beerId) {
+    return _run(retries: 2, () async {
+      final rows = await _client.rpc<List<dynamic>>(
+        'get_beer_vessel_scores',
+        params: {'p_beer_id': beerId},
+      );
+      return [
+        for (final row in rows)
+          vesselScoresFromJson(Map<String, Object?>.from(row as Map)),
+      ];
     });
   }
 
