@@ -10,6 +10,7 @@ export 'src/theme/hoppd_window.dart';
 export 'src/widgets/hoppd_add_button.dart';
 export 'src/widgets/hoppd_add_menu.dart';
 export 'src/widgets/hoppd_average.dart';
+export 'src/widgets/hoppd_backoffice_menu.dart';
 export 'src/widgets/hoppd_beer_card.dart';
 export 'src/widgets/hoppd_brewery_card.dart';
 export 'src/widgets/hoppd_brewery_logo.dart';

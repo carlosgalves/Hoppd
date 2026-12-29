@@ -396,6 +396,42 @@ void main() {
   );
 
   testWidgets(
+    'opened from Search in a wide window, the beer sits beside the results; another result takes its place, and the cross returns to the results',
+    (tester) async {
+      await _pumpApp(tester, catalog: _catalog(), size: const Size(1024, 900));
+      await tester.tap(find.text('Search').last);
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), 'Pier');
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Pier Pils'));
+      await tester.pumpAndSettle();
+      expect(find.text('All beers'), findsNothing);
+      expect(find.text('Pier'), findsOneWidget);
+      expect(find.byKey(const Key('beer-beer-1')), findsOneWidget);
+      expect(
+        tester.widget<BeerScreen>(find.byType(BeerScreen)).beerId,
+        'beer-1',
+      );
+
+      await tester.enterText(find.byType(TextField), 'Harbour');
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('beer-beer-2')));
+      await tester.pumpAndSettle();
+      expect(
+        tester.widget<BeerScreen>(find.byType(BeerScreen)).beerId,
+        'beer-2',
+      );
+
+      await tester.tap(find.bySemanticsLabel('Close'));
+      await tester.pumpAndSettle();
+      expect(find.byType(BeerScreen), findsNothing);
+      expect(find.text('All beers'), findsNothing);
+      expect(find.text('Harbour'), findsOneWidget);
+      expect(find.byKey(const Key('beer-beer-2')), findsOneWidget);
+    },
+  );
+
+  testWidgets(
     "a direct /beers/<id> in a wide window sits beside Home's list; resizing keeps the beer open",
     (tester) async {
       final catalog = _catalog();
@@ -422,6 +458,7 @@ void main() {
     await _pumpBeer(tester, catalog: _catalog(), locale: const Locale('pt'));
     await tester.pumpAndSettle();
     expect(find.text('Lager clara / Pilsner'), findsOneWidget);
+    expect(find.text('5,2%'), findsOneWidget);
     expect(find.text('Garrafa'), findsOneWidget);
     expect(find.text('Não filtrada'), findsOneWidget);
   });

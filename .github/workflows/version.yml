@@ -1,0 +1,166 @@
+name: Version
+
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+# Named, so that a failure inside a pipe also stops the step.
+defaults:
+  run:
+    shell: bash
+
+# One at a time. A run that waits may be replaced by a newer one, which loses
+# nothing: every run starts from the last version tag.
+concurrency:
+  group: version
+  cancel-in-progress: false
+
+jobs:
+  raise:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      base: ${{ steps.raise.outputs.base }}
+      tags: ${{ steps.raise.outputs.tags }}
+    steps:
+      # The newest main, not the commit that started this run.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          flutter-version-file: pubspec.yaml
+          channel: stable
+          cache: true
+      - name: Raise the version, commit it and tag it
+        id: raise
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          base="$(git rev-parse HEAD)"
+          oldest="${base}"
+          new_tags=()
+
+          # An earlier version commit without its tag gets the tag first.
+          current="$(sed -n 's/^version: \([0-9.]*\)+[0-9]*$/\1/p' apps/hoppd/pubspec.yaml)"
+          if ! git rev-parse --quiet --verify "refs/tags/v${current}" >/dev/null; then
+            untagged="$(git log --format='%H %s' |
+              awk -v subject="Version ${current}" 'substr($0, 42) == subject { print $1 }')"
+            if [[ -n "${untagged}" ]]; then
+              oldest="${untagged}"
+              git tag "v${current}" "${untagged}"
+              new_tags+=("v${current}")
+            fi
+          fi
+
+          last_tag="$(git tag --merged HEAD --sort=version:refname |
+            awk '/^v[0-9]+\.[0-9]+\.[0-9]+$/ { last = $0 } END { print last }')"
+          arguments=("--date=$(date -u +%F)")
+          if [[ -n "${last_tag}" ]]; then
+            arguments+=("--last-tag=${last_tag}")
+            for commit in $(git rev-list "${last_tag}..HEAD"); do
+              # GitHub may need a moment to link a new commit to its pull request.
+              pull=""
+              for _ in 1 2 3 4 5 6; do
+                pull="$(gh api "repos/${GITHUB_REPOSITORY}/commits/${commit}/pulls" \
+                  --jq ".[] | select(.merge_commit_sha == \"${commit}\") | .number")"
+                [[ -n "${pull}" ]] && break
+                sleep 10
+              done
+              if [[ -z "${pull}" ]]; then
+                echo "::error::No merged pull request was found for ${commit}. Run this again."
+                exit 1
+              fi
+              labels="$(gh api "repos/${GITHUB_REPOSITORY}/issues/${pull}/labels" \
+                --paginate --jq '.[].name
+                  | select(IN("major-version", "minor-version", "patch", "documentation", "internal"))')"
+              if [[ -z "${labels}" ]]; then
+                echo "::error::Pull request #${pull} has no version label. Add one, then run this again."
+                exit 1
+              fi
+              echo "#${pull}: ${labels//$'\n'/, }"
+              mapfile -t -O "${#arguments[@]}" arguments <<<"${labels}"
+            done
+          fi
+
+          version="$(dart tool/bump_version.dart "${arguments[@]}")"
+          if [[ -n "${version}" ]]; then
+            if ! git diff --quiet; then
+              git config user.name "github-actions[bot]"
+              git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+              git commit --all --message "Version ${version}"
+            fi
+            git tag "v${version}"
+            new_tags+=("v${version}")
+          fi
+
+          if (( ${#new_tags[@]} == 0 )); then
+            echo "Nothing raises the version."
+            exit 0
+          fi
+          git bundle create version.bundle "^${oldest}^" main "${new_tags[@]}"
+          {
+            echo "base=${base}"
+            echo "tags=${new_tags[*]}"
+          } >>"${GITHUB_OUTPUT}"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.raise.outputs.tags != ''
+        with:
+          name: version
+          path: version.bundle
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 30
+
+  # Apart from the job above, so that no other code runs next to the key.
+  push:
+    needs: raise
+    if: needs.raise.outputs.tags != ''
+    runs-on: ubuntu-latest
+    environment: version
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: version
+      - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        id: app
+        with:
+          client-id: ${{ vars.VERSION_APP_ID }}
+          private-key: ${{ secrets.VERSION_APP_PRIVATE_KEY }}
+          permission-contents: write
+      - name: Push the commit and the tag together
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          BASE: ${{ needs.raise.outputs.base }}
+          TAGS: ${{ needs.raise.outputs.tags }}
+        run: |
+          remote="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}.git"
+          git fetch version.bundle "refs/heads/main:refs/version/main"
+          refs=("refs/version/main:refs/heads/main")
+          for tag in ${TAGS}; do
+            git fetch version.bundle "+refs/tags/${tag}:refs/version/${tag}"
+            refs+=("refs/version/${tag}:refs/tags/${tag}")
+          done
+          if git -c credential.helper='!gh auth git-credential' push --atomic "${remote}" "${refs[@]}"; then
+            exit 0
+          fi
+          # If main moved, that merge started a run of its own, which starts from
+          # the last tag and includes this change.
+          if [[ "$(git ls-remote "${remote}" refs/heads/main | cut -f1)" != "${BASE}" ]]; then
+            echo "::notice::main moved meanwhile. The run of the newer merge raises the version."
+            exit 0
+          fi
+          exit 1

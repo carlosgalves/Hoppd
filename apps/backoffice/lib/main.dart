@@ -1,8 +1,31 @@
 import 'package:backoffice/app/app.dart';
+import 'package:backoffice/app/config.dart';
+import 'package:backoffice/app/dependencies.dart';
+import 'package:backoffice/app/router.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter/material.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
   HoppdTheme.registerLicenses();
-  runApp(const BackofficeApp());
+  final settings = Config.fromEnvironment();
+  Dependencies? dependencies;
+  if (settings is ConfigReady) {
+    try {
+      dependencies = await createDependencies(
+        url: settings.config.supabaseUrl,
+        publishableKey: settings.config.supabasePublishableKey,
+      );
+    } on Exception {
+      dependencies = null;
+    }
+  }
+  runApp(
+    BackofficeApp(
+      settings: settings,
+      accounts: dependencies?.accounts,
+      admins: dependencies?.admins,
+      runningOnLocalhost: isBackofficeHost(Uri.base),
+    ),
+  );
 }

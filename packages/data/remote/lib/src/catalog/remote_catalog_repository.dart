@@ -4,7 +4,6 @@ import 'package:data_remote/src/catalog/catalog_beer_detail_dto.dart';
 import 'package:data_remote/src/catalog/catalog_beer_dto.dart';
 import 'package:domain/catalog.dart';
 import 'package:domain/core.dart';
-import 'package:http/http.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 final _beerId = RegExp(
@@ -15,10 +14,14 @@ final _beerId = RegExp(
 class RemoteCatalogRepository implements CatalogRepository {
   RemoteCatalogRepository(
     this._client, {
+    required this.newReference,
     Future<void> Function(Duration duration)? wait,
   }) : _wait = wait ?? Future<void>.delayed;
 
   final SupabaseClient _client;
+
+  /// Names an unexpected failure, so that it can be found later.
+  final String Function() newReference;
   final Future<void> Function(Duration duration) _wait;
 
   @override
@@ -53,41 +56,90 @@ class RemoteCatalogRepository implements CatalogRepository {
     if (!_beerId.hasMatch(id)) {
       return const Failed(NotFound());
     }
-    var attempt = 0;
-    while (true) {
-      try {
-        final rows = await _client
-            .rpc<List<dynamic>>('get_verified_beer', params: {'p_beer_id': id})
-            .timeout(const Duration(seconds: 10));
-        if (rows.isEmpty) {
-          return const Failed(NotFound());
-        }
-        return Ok(
-          catalogBeerDetailFromJson(
-            Map<String, Object?>.from(rows.first as Map),
-          ),
-        );
-      } on TimeoutException {
-        if (attempt >= 2) return const Failed(NoConnection());
-      } on AuthRetryableFetchException {
-        if (attempt >= 2) return const Failed(NoConnection());
-      } on ClientException {
-        if (attempt >= 2) return const Failed(NoConnection());
-      } on PostgrestException catch (error) {
-        if (error.code == '22P02' || error.code == 'PGRST116') {
-          return const Failed(NotFound());
-        }
-        return Failed(Unexpected(reference: error.code ?? ''));
-      } on FormatException {
-        return const Failed(Unexpected(reference: ''));
-      } on Exception {
-        // Remaining package or platform failures, such as a lost socket.
-        // Errors stay uncaught, so a programming mistake reaches the app handler.
-        if (attempt >= 2) return const Failed(NoConnection());
-      }
-      attempt++;
-      await _wait(Duration(seconds: attempt));
-    }
+    final result = await _read(() async {
+      final rows = await _client.rpc<List<dynamic>>(
+        'get_verified_beer',
+        params: {'p_beer_id': id},
+      );
+      if (rows.isEmpty) return null;
+      return catalogBeerDetailFromJson(
+        Map<String, Object?>.from(rows.first as Map),
+      );
+    });
+    return switch (result) {
+      Ok(value: final beer?) => Ok(beer),
+      Ok() => const Failed(NotFound()),
+      Failed(:final failure) => Failed(failure),
+    };
+  }
+
+  @override
+  Future<Result<CatalogBeerPage>> searchVerifiedBeers({
+    required String query,
+    int? afterRank,
+    String? afterName,
+    String? afterId,
+  }) {
+    return _read(() async {
+      final rows = await _client.rpc<List<dynamic>>(
+        'search_verified_beers',
+        params: {
+          'p_query': query,
+          'p_after_rank': afterRank,
+          'p_after_name': afterName,
+          'p_after_id': afterId,
+          'p_limit': catalogPageSize,
+        },
+      );
+      final count = await _client.rpc<int>(
+        'count_matching_verified_beers',
+        params: {'p_query': query},
+      );
+      final beers = [
+        for (final row in rows)
+          catalogBeerFromJson(Map<String, Object?>.from(row as Map)),
+      ];
+      return CatalogBeerPage(
+        beers: beers,
+        totalCount: count,
+        hasMore: beers.length >= catalogPageSize,
+      );
+    });
+  }
+
+  @override
+  Future<Result<CatalogBreweryPage>> searchVerifiedBreweries({
+    required String query,
+    int limit = catalogPageSize,
+    int? afterRank,
+    String? afterName,
+    String? afterId,
+  }) {
+    return _read(() async {
+      final rows = await _client.rpc<List<dynamic>>(
+        'search_verified_breweries',
+        params: {
+          'p_query': query,
+          'p_after_rank': afterRank,
+          'p_after_name': afterName,
+          'p_after_id': afterId,
+          'p_limit': limit,
+        },
+      );
+      final count = await _client.rpc<int>(
+        'count_matching_verified_breweries',
+        params: {'p_query': query},
+      );
+      final breweries = [
+        for (final row in rows)
+          catalogBreweryFromJson(Map<String, Object?>.from(row as Map)),
+      ];
+      return CatalogBreweryPage(
+        breweries: breweries,
+        totalCount: count,
+        hasMore: breweries.length >= limit,
+      );
+    });
   }
 
   Future<Result<T>> _read<T>(Future<T> Function() run) async {
@@ -99,7 +151,13 @@ class RemoteCatalogRepository implements CatalogRepository {
       } on TimeoutException {
         if (attempt >= 2) return const Failed(NoConnection());
       } on PostgrestException {
-        return const Failed(NoConnection());
+        // The server answered, so this isn't the connection (ADR 0015).
+        if (attempt >= 2) {
+          return Failed(Unexpected(reference: newReference()));
+        }
+      } on FormatException {
+        // An answer that can't be read stays unreadable, so don't try again.
+        return Failed(Unexpected(reference: newReference()));
       } on Exception {
         if (attempt >= 2) return const Failed(NoConnection());
       }

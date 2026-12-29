@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:hoppd/app/config.dart';
 import 'package:hoppd/app/failure_messages.dart';
 import 'package:hoppd/l10n/generated/app_localizations.dart';
+import 'package:hoppd/presentation/catalog/beer_numbers.dart';
 import 'package:hoppd/presentation/catalog/home_bloc.dart';
 import 'package:hoppd/presentation/start/account_session_actions.dart';
 
@@ -62,7 +63,8 @@ class _HomeViewState extends State<_HomeView> {
             ? constraints.maxWidth
             : width;
         return Title(
-          title: l10n.navigationHome,
+          // Beside an open beer, the tab has the beer's title.
+          title: widget.besideOpenBeer ? l10n.beerTitle : l10n.navigationHome,
           color: HoppdColors.of(context).text,
           child: SafeArea(
             child: BlocListener<HomeBloc, HomeState>(
@@ -282,7 +284,7 @@ class _BeerSliver extends StatelessWidget {
             ? null
             : beer.classification(language),
         family: beer.classification(language),
-        abv: _abvLabel(beer.abv),
+        abv: formatAbv(beer.abv, language),
         countryCode: beer.countryCode.toLowerCase(),
         country: beer.countryName(language),
         image: _imageFor(beer, config),
@@ -357,13 +359,6 @@ HoppdBeerCardForm homeCardForm({
 bool _isWide(double width) {
   final size = HoppdWindow.sizeOf(width);
   return size == HoppdWindowSize.expanded || size == HoppdWindowSize.large;
-}
-
-String _abvLabel(double abv) {
-  final text = abv == abv.roundToDouble()
-      ? abv.toInt().toString()
-      : abv.toString();
-  return '$text%';
 }
 
 ImageProvider? _imageFor(CatalogBeer beer, Config? config) {

@@ -106,6 +106,49 @@
   "homeFailedTitle": "Não foi possível carregar as cervejas",
   "homeFailedMessage": "Verifique a ligação e tente novamente.",
   "homeLoadMoreFailed": "Não foi possível carregar mais cervejas.",
+  "searchFieldLabel": "Cerveja ou cervejeira",
+  "searchClear": "Limpar a pesquisa",
+  "searchBeforeTitle": "Encontrar uma cerveja ou uma cervejeira",
+  "searchBeforeMessage": "Escreva qualquer parte do nome.",
+  "searchNothingTitle": "Nada encontrado para \"{query}\"",
+  "@searchNothingTitle": {
+    "placeholders": {
+      "query": { "type": "String" }
+    }
+  },
+  "searchNothingMessage": "Verifique a ortografia.",
+  "searchAll": "Tudo",
+  "searchBeers": "Cervejas ({count})",
+  "@searchBeers": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "searchBreweries": "Cervejeiras ({count})",
+  "@searchBreweries": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "searchBreweriesHeading": "Cervejeiras",
+  "searchBeersHeading": "Cervejas",
+  "searchSeeAllBreweries": "Ver as {count} cervejeiras",
+  "@searchSeeAllBreweries": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "searchBeerCount": "{count, plural, =1{1 cerveja} other{{count} cervejas}}",
+  "@searchBeerCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "searchLoading": "A pesquisar",
+  "searchFailedTitle": "Não foi possível carregar os resultados",
+  "searchFailedMessage": "Verifique a ligação e tente novamente.",
+  "searchLoadMoreFailed": "Não foi possível carregar mais resultados.",
+  "breweryPlaceholderTitle": "Cervejeira",
   "ratingAroma": "Aroma",
   "ratingTaste": "Sabor",
   "ratingAftertaste": "Final de boca",

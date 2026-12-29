@@ -7,6 +7,13 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 ## [Unreleased]
 
 - Qualquer pessoa pode abrir uma cerveja verificada e ler os nomes, a fotografia, as cervejeiras, a família e o estilo, o teor alcoólico, o IBU, o país, os recipientes, as etiquetas e a descrição.
+
+## [0.2.0] - 2026-12-29
+
+- A pesquisa encontra cervejas e cervejeiras verificadas por qualquer parte do nome. Os resultados aparecem enquanto se escreve, em Tudo, Cervejas ou Cervejeiras, na mesma lista ou grelha do Início.
+
+## [0.1.0] - 2026-12-29
+
 - O Início lista todas as cervejas verificadas, por nome. Cada cartão mostra a fotografia, o nome a mostrar, a cervejeira, o estilo ou a família, o teor alcoólico e o país. As cervejas podem aparecer em lista ou em grelha, e essa escolha fica no dispositivo.
 - É possível criar uma conta com um endereço de email e uma palavra-passe, iniciar sessão e terminá-la neste dispositivo ou em todos.
 - É possível passar do Início para a pesquisa e voltar.

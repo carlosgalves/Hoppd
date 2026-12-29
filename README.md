@@ -51,14 +51,20 @@ cd apps/hoppd
 flutter run -d chrome --web-port 3000 -t lib/main_web.dart --dart-define-from-file=.env
 ```
 
+Copy the Backoffice settings, then fill `SUPABASE_PUBLISHABLE_KEY` from `supabase status`:
+
+```bash
+cp apps/backoffice/.env.example apps/backoffice/.env
+```
+
 The Backoffice in Chrome:
 
 ```bash
 cd apps/backoffice
-flutter run -d chrome
+flutter run -d chrome --dart-define-from-file=.env
 ```
 
-In Android Studio, open the repository root. The run configurations **Hoppd on Android**, **Hoppd in Chrome** and **Backoffice in Chrome** start the same three launches. Copy `apps/hoppd/.env` first. Choose an Android device or Chrome, then Run.
+In Android Studio, open the repository root. The run configurations **Hoppd on Android**, **Hoppd in Chrome** and **Backoffice in Chrome** start the same three launches. Copy `apps/hoppd/.env` and `apps/backoffice/.env` first. Choose an Android device or Chrome, then Run.
 
 The production Android app uses `--flavor production`. Its application ID is temporary: `app.hoppd.hoppd`. The local app is `app.hoppd.hoppd.local`, so both can be installed together.
 

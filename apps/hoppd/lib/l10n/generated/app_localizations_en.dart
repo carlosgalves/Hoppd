@@ -305,6 +305,76 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeLoadMoreFailed => 'More beers couldn\'t be loaded.';
 
   @override
+  String get searchFieldLabel => 'Beer or brewery';
+
+  @override
+  String get searchClear => 'Clear search';
+
+  @override
+  String get searchBeforeTitle => 'Find a beer or a brewery';
+
+  @override
+  String get searchBeforeMessage => 'Type any part of its name.';
+
+  @override
+  String searchNothingTitle(String query) {
+    return 'Nothing found for \"$query\"';
+  }
+
+  @override
+  String get searchNothingMessage => 'Check the spelling.';
+
+  @override
+  String get searchAll => 'All';
+
+  @override
+  String searchBeers(int count) {
+    return 'Beers ($count)';
+  }
+
+  @override
+  String searchBreweries(int count) {
+    return 'Breweries ($count)';
+  }
+
+  @override
+  String get searchBreweriesHeading => 'Breweries';
+
+  @override
+  String get searchBeersHeading => 'Beers';
+
+  @override
+  String searchSeeAllBreweries(int count) {
+    return 'See all $count breweries';
+  }
+
+  @override
+  String searchBeerCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count beers',
+      one: '1 beer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get searchLoading => 'Searching';
+
+  @override
+  String get searchFailedTitle => 'The results couldn\'t be loaded';
+
+  @override
+  String get searchFailedMessage => 'Check the connection, then try again.';
+
+  @override
+  String get searchLoadMoreFailed => 'More results couldn\'t be loaded.';
+
+  @override
+  String get breweryPlaceholderTitle => 'Brewery';
+
+  @override
   String get ratingAroma => 'Aroma';
 
   @override

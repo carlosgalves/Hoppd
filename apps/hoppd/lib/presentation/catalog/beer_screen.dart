@@ -8,6 +8,7 @@ import 'package:hoppd/app/config.dart';
 import 'package:hoppd/app/failure_messages.dart';
 import 'package:hoppd/l10n/generated/app_localizations.dart';
 import 'package:hoppd/presentation/catalog/beer_bloc.dart';
+import 'package:hoppd/presentation/catalog/beer_numbers.dart';
 
 /// One verified beer at `/beers/<id>` (UC-CAT-03).
 class BeerScreen extends StatelessWidget {
@@ -55,7 +56,8 @@ class _BeerView extends StatelessWidget {
                       child: HoppdIconButton(
                         icon: Icons.close,
                         label: l10n.beerClose,
-                        onPressed: () => context.go('/'),
+                        // Home or Search, whichever is under the beer.
+                        onPressed: () => context.pop(),
                       ),
                     ),
                   Expanded(
@@ -191,10 +193,13 @@ class _BeerFacts extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final colors = HoppdColors.of(context);
     final spacing = HoppdSpacing.of(context);
-    final abv = HoppdFact(name: l10n.beerAbv, value: _abvLabel(beer.abv));
+    final abv = HoppdFact(
+      name: l10n.beerAbv,
+      value: formatAbv(beer.abv, language),
+    );
     final ibu = beer.ibu == null
         ? null
-        : HoppdFact(name: l10n.beerIbu, value: _ibuLabel(beer.ibu!));
+        : HoppdFact(name: l10n.beerIbu, value: formatIbu(beer.ibu!, language));
     final country = HoppdFact(
       name: l10n.beerCountry,
       value: beer.countryName(language),
@@ -250,17 +255,6 @@ String _breweryLine(CatalogBeerDetail beer, AppLocalizations l10n) {
       .map((brewery) => brewery.displayName)
       .join(', ');
   return l10n.beerBrewedWith(beer.brewery.displayName, others);
-}
-
-String _abvLabel(double abv) {
-  final text = abv == abv.roundToDouble()
-      ? abv.toInt().toString()
-      : abv.toString();
-  return '$text%';
-}
-
-String _ibuLabel(double ibu) {
-  return ibu == ibu.roundToDouble() ? ibu.toInt().toString() : ibu.toString();
 }
 
 ImageProvider? _imageFor(CatalogBeerDetail beer, Config? config) {
