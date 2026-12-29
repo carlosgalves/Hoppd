@@ -381,6 +381,9 @@ if runs server; then
       ); then
         fail "Dart tests that need Supabase"
       fi
+      # The limit test spends this address's sign-in quota. Restarting Auth
+      # clears that count, so the next local sign-in is not refused.
+      docker restart "supabase_auth_$(awk -F'"' '/^project_id/ { print $2; exit }' "${root}/supabase/config.toml")" >/dev/null || true
     fi
   fi
 
