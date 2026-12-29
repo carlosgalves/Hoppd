@@ -54,88 +54,95 @@ class _SearchViewState extends State<_SearchView> {
       context.read<SearchBloc>().add(SearchWindowChanged(isWide: isWide));
     }
 
-    return Title(
-      title: l10n.navigationSearch,
-      color: HoppdColors.of(context).text,
-      child: SafeArea(
-        child: BlocListener<SearchBloc, SearchState>(
-          listenWhen: (previous, current) =>
-              current is SearchLoaded &&
-              ((current.beerToOpen != null &&
-                      (previous is! SearchLoaded ||
-                          previous.beerToOpen != current.beerToOpen)) ||
-                  (current.breweryToOpen != null &&
-                      (previous is! SearchLoaded ||
-                          previous.breweryToOpen != current.breweryToOpen))),
-          listener: (context, state) {
-            final loaded = state as SearchLoaded;
-            context.read<SearchBloc>().add(const SearchPlaceOpened());
-            final beerId = loaded.beerToOpen;
-            if (beerId != null) {
-              context.go('/search/beers/$beerId');
-              return;
-            }
-            final breweryId = loaded.breweryToOpen;
-            if (breweryId != null) {
-              context.go('/search/breweries/$breweryId');
-            }
-          },
-          child: Padding(
-            padding: EdgeInsets.all(HoppdWindow.sideMargin(width)),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                HoppdSearchField(
-                  key: const Key('search-kept-state'),
-                  label: l10n.searchFieldLabel,
-                  clearLabel: l10n.searchClear,
-                  controller: _text,
-                  onChanged: (value) =>
-                      context.read<SearchBloc>().add(SearchTextChanged(value)),
+    final page = SafeArea(
+      child: BlocListener<SearchBloc, SearchState>(
+        listenWhen: (previous, current) =>
+            current is SearchLoaded &&
+            ((current.beerToOpen != null &&
+                    (previous is! SearchLoaded ||
+                        previous.beerToOpen != current.beerToOpen)) ||
+                (current.breweryToOpen != null &&
+                    (previous is! SearchLoaded ||
+                        previous.breweryToOpen != current.breweryToOpen))),
+        listener: (context, state) {
+          final loaded = state as SearchLoaded;
+          context.read<SearchBloc>().add(const SearchPlaceOpened());
+          final beerId = loaded.beerToOpen;
+          if (beerId != null) {
+            context.go('/search/beers/$beerId');
+            return;
+          }
+          final breweryId = loaded.breweryToOpen;
+          if (breweryId != null) {
+            context.go('/search/breweries/$breweryId');
+          }
+        },
+        child: Padding(
+          padding: EdgeInsets.all(HoppdWindow.sideMargin(width)),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              HoppdSearchField(
+                key: const Key('search-kept-state'),
+                label: l10n.searchFieldLabel,
+                clearLabel: l10n.searchClear,
+                controller: _text,
+                onChanged: (value) =>
+                    context.read<SearchBloc>().add(SearchTextChanged(value)),
+              ),
+              SizedBox(height: HoppdSpacing.of(context).space16),
+              Expanded(
+                child: BlocBuilder<SearchBloc, SearchState>(
+                  builder: (context, state) {
+                    return switch (state) {
+                      SearchBeforeTyping() => HoppdNothingToShow(
+                        title: l10n.searchBeforeTitle,
+                        message: l10n.searchBeforeMessage,
+                      ),
+                      SearchLoading() => HoppdLoading(
+                        label: l10n.searchLoading,
+                      ),
+                      SearchNothingFound(:final query) => HoppdNothingToShow(
+                        title: l10n.searchNothingTitle(query.trim()),
+                        message: l10n.searchNothingMessage,
+                      ),
+                      SearchFailed(:final failure) => HoppdFailed(
+                        title: l10n.searchFailedTitle,
+                        message: failure is NoConnection
+                            ? l10n.searchFailedMessage
+                            : failureMessage(failure, l10n),
+                        tryAgainLabel: l10n.commonTryAgain,
+                        onTryAgain: () => context.read<SearchBloc>().add(
+                          const SearchRetried(),
+                        ),
+                        reference: failure is Unexpected
+                            ? failure.reference
+                            : null,
+                      ),
+                      SearchLoaded() => _LoadedSearch(
+                        state: state,
+                        width: width,
+                      ),
+                    };
+                  },
                 ),
-                SizedBox(height: HoppdSpacing.of(context).space16),
-                Expanded(
-                  child: BlocBuilder<SearchBloc, SearchState>(
-                    builder: (context, state) {
-                      return switch (state) {
-                        SearchBeforeTyping() => HoppdNothingToShow(
-                          title: l10n.searchBeforeTitle,
-                          message: l10n.searchBeforeMessage,
-                        ),
-                        SearchLoading() => HoppdLoading(
-                          label: l10n.searchLoading,
-                        ),
-                        SearchNothingFound(:final query) => HoppdNothingToShow(
-                          title: l10n.searchNothingTitle(query.trim()),
-                          message: l10n.searchNothingMessage,
-                        ),
-                        SearchFailed(:final failure) => HoppdFailed(
-                          title: l10n.searchFailedTitle,
-                          message: failure is NoConnection
-                              ? l10n.searchFailedMessage
-                              : failureMessage(failure, l10n),
-                          tryAgainLabel: l10n.commonTryAgain,
-                          onTryAgain: () => context.read<SearchBloc>().add(
-                            const SearchRetried(),
-                          ),
-                          reference: failure is Unexpected
-                              ? failure.reference
-                              : null,
-                        ),
-                        SearchLoaded() => _LoadedSearch(
-                          state: state,
-                          width: width,
-                        ),
-                      };
-                    },
-                  ),
-                ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),
     );
+
+    // Nested beer and brewery pages sit above Search. Reading isCurrent
+    // rebuilds this screen when it is shown again, so the tab title returns.
+    if (ModalRoute.of(context)?.isCurrent ?? true) {
+      return Title(
+        title: l10n.navigationSearch,
+        color: HoppdColors.of(context).text,
+        child: page,
+      );
+    }
+    return page;
   }
 }
 

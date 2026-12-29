@@ -37,6 +37,11 @@ void main() {
       expect(controller.text, isEmpty);
       expect(focus.hasFocus, isTrue);
       expect(find.byIcon(Icons.close), findsNothing);
+
+      await tester.enterText(find.byType(TextField), 'pils');
+      await tester.pump();
+      expect(controller.text, 'pils');
+      expect(focus.hasFocus, isTrue);
     },
   );
 

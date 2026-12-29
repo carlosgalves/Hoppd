@@ -59,7 +59,13 @@ class _HoppdSearchFieldState extends State<HoppdSearchField> {
   void _clear() {
     _controller.clear();
     widget.onChanged?.call('');
-    _focusNode.requestFocus();
+    // The cross leaves the tree on this frame. Asking for focus afterwards
+    // keeps the field ready for the next letters, including on the web.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        _focusNode.requestFocus();
+      }
+    });
   }
 
   @override
@@ -83,7 +89,7 @@ class _HoppdSearchFieldState extends State<HoppdSearchField> {
               label: widget.clearLabel,
               onPressed: _clear,
             )
-          : null,
+          : SizedBox(width: spacing.touchTarget, height: spacing.touchTarget),
     );
   }
 }
