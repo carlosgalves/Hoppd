@@ -162,7 +162,10 @@ select throws_ok(
 
 select isnt(pg_temp.add_rating(4, 4.5, 4), null, 'R-RAT-01: 4, 4.5 and 4 are stored');
 select is(
-  (select round(overall, 2) from public.ratings where taste = 4.5),
+  (
+    select round(overall, 2) from public.ratings
+    where taste = 4.5 and user_id = '18600000-0000-4000-8000-000000000001'
+  ),
   4.17,
   'R-RAT-02: 4, 4.5 and 4 give 4.17 overall'
 );
