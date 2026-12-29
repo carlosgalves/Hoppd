@@ -379,6 +379,14 @@ if runs server; then
         fail "Dart tests that need Supabase"
       fi
     fi
+
+    echo "Dart tests that need Supabase"
+    if ! (
+      cd packages/data/remote
+      flutter test --tags supabase
+    ); then
+      fail "Dart tests that need Supabase"
+    fi
   fi
 
   echo "Edge Functions"
