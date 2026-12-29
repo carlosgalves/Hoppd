@@ -24,6 +24,9 @@
   "failureNotAdult": "You need to be 18 or older.",
   "failureCaptchaFailed": "The check that you are a person failed. Try again.",
   "failureInvalidBarcode": "That barcode isn't valid.",
+  "failureScoreNotAllowed": "Give each score from 0.5 to 5, in half steps.",
+  "failureTastedOnInFuture": "Choose today or an earlier day.",
+  "failureVesselNotFound": "That vessel is no longer in Hoppd. Choose another, or none.",
   "failureLimitReached": "The limit is reached.",
   "failureTooManyAttempts": "Too many attempts. Try again later.",
   "failureAllowanceUsed": "The allowance is used up.",
@@ -79,6 +82,8 @@
   "beerNotAvailableMessage": "The link may be wrong, or the beer may no longer be in Hoppd.",
   "beerSearchBeers": "Search beers",
   "beerClose": "Close",
+  "beerRate": "Rate this beer",
+  "beerRateAgain": "Rate again",
   "beerAbv": "ABV",
   "beerIbu": "IBU",
   "beerCountry": "Country",
@@ -178,5 +183,25 @@
   "ratingNoRatingsYet": "No ratings yet",
   "ratingBeFirstToRate": "Be the first to rate this beer.",
   "ratingEdit": "Edit",
-  "ratingNotSpecified": "Not specified"
+  "ratingNotSpecified": "Not specified",
+  "rateBeerTitle": "Rate a beer",
+  "rateBeerClose": "Close",
+  "rateBeerTastedOn": "Tasted on",
+  "rateBeerToday": "Today, {date}",
+  "@rateBeerToday": {
+    "placeholders": {
+      "date": { "type": "String" }
+    }
+  },
+  "rateBeerVessel": "Vessel",
+  "rateBeerOptional": "Optional",
+  "rateBeerNoVessel": "None",
+  "rateBeerVesselsLoading": "Loading the vessels",
+  "rateBeerVesselsFailed": "The vessels couldn't be loaded.",
+  "rateBeerSubmitButton": "Save rating",
+  "rateBeerLeaveTitle": "Leave without saving?",
+  "rateBeerLeaveMessage": "Your scores will be lost.",
+  "rateBeerKeep": "Keep rating",
+  "rateBeerLeave": "Leave",
+  "rateBeerNotAvailableMessage": "It may no longer be in Hoppd. Your rating wasn't saved."
 }

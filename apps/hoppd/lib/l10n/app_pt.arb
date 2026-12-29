@@ -24,6 +24,9 @@
   "failureNotAdult": "Precisa de ter 18 anos ou mais.",
   "failureCaptchaFailed": "A verificação de que é uma pessoa falhou. Tente novamente.",
   "failureInvalidBarcode": "Esse código de barras não é válido.",
+  "failureScoreNotAllowed": "Dê cada pontuação de 0,5 a 5, de meio em meio ponto.",
+  "failureTastedOnInFuture": "Escolha hoje ou um dia anterior.",
+  "failureVesselNotFound": "Esse recipiente já não está no Hoppd. Escolha outro, ou nenhum.",
   "failureLimitReached": "O limite foi atingido.",
   "failureTooManyAttempts": "Demasiadas tentativas. Tente novamente mais tarde.",
   "failureAllowanceUsed": "O limite disponível esgotou-se.",
@@ -79,6 +82,8 @@
   "beerNotAvailableMessage": "A ligação pode estar errada, ou a cerveja pode já não estar no Hoppd.",
   "beerSearchBeers": "Pesquisar cervejas",
   "beerClose": "Fechar",
+  "beerRate": "Classificar esta cerveja",
+  "beerRateAgain": "Classificar novamente",
   "beerAbv": "Teor alcoólico",
   "beerIbu": "IBU",
   "beerCountry": "País",
@@ -178,5 +183,25 @@
   "ratingNoRatingsYet": "Ainda sem classificações",
   "ratingBeFirstToRate": "Seja a primeira pessoa a classificar esta cerveja.",
   "ratingEdit": "Editar",
-  "ratingNotSpecified": "Não especificado"
+  "ratingNotSpecified": "Não especificado",
+  "rateBeerTitle": "Classificar uma cerveja",
+  "rateBeerClose": "Fechar",
+  "rateBeerTastedOn": "Provada em",
+  "rateBeerToday": "Hoje, {date}",
+  "@rateBeerToday": {
+    "placeholders": {
+      "date": { "type": "String" }
+    }
+  },
+  "rateBeerVessel": "Recipiente",
+  "rateBeerOptional": "Opcional",
+  "rateBeerNoVessel": "Nenhum",
+  "rateBeerVesselsLoading": "A carregar os recipientes",
+  "rateBeerVesselsFailed": "Não foi possível carregar os recipientes.",
+  "rateBeerSubmitButton": "Guardar classificação",
+  "rateBeerLeaveTitle": "Sair sem guardar?",
+  "rateBeerLeaveMessage": "As suas pontuações vão perder-se.",
+  "rateBeerKeep": "Continuar a classificar",
+  "rateBeerLeave": "Sair",
+  "rateBeerNotAvailableMessage": "Pode já não estar no Hoppd. A sua classificação não foi guardada."
 }

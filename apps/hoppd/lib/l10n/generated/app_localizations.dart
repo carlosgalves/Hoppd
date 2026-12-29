@@ -212,6 +212,24 @@ abstract class AppLocalizations {
   /// **'That barcode isn\'t valid.'**
   String get failureInvalidBarcode;
 
+  /// No description provided for @failureScoreNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Give each score from 0.5 to 5, in half steps.'**
+  String get failureScoreNotAllowed;
+
+  /// No description provided for @failureTastedOnInFuture.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose today or an earlier day.'**
+  String get failureTastedOnInFuture;
+
+  /// No description provided for @failureVesselNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'That vessel is no longer in Hoppd. Choose another, or none.'**
+  String get failureVesselNotFound;
+
   /// No description provided for @failureLimitReached.
   ///
   /// In en, this message translates to:
@@ -542,6 +560,18 @@ abstract class AppLocalizations {
   /// **'Close'**
   String get beerClose;
 
+  /// No description provided for @beerRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate this beer'**
+  String get beerRate;
+
+  /// No description provided for @beerRateAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate again'**
+  String get beerRateAgain;
+
   /// No description provided for @beerAbv.
   ///
   /// In en, this message translates to:
@@ -823,6 +853,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not specified'**
   String get ratingNotSpecified;
+
+  /// No description provided for @rateBeerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate a beer'**
+  String get rateBeerTitle;
+
+  /// No description provided for @rateBeerClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get rateBeerClose;
+
+  /// No description provided for @rateBeerTastedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasted on'**
+  String get rateBeerTastedOn;
+
+  /// No description provided for @rateBeerToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today, {date}'**
+  String rateBeerToday(String date);
+
+  /// No description provided for @rateBeerVessel.
+  ///
+  /// In en, this message translates to:
+  /// **'Vessel'**
+  String get rateBeerVessel;
+
+  /// No description provided for @rateBeerOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get rateBeerOptional;
+
+  /// No description provided for @rateBeerNoVessel.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get rateBeerNoVessel;
+
+  /// No description provided for @rateBeerVesselsLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the vessels'**
+  String get rateBeerVesselsLoading;
+
+  /// No description provided for @rateBeerVesselsFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The vessels couldn\'t be loaded.'**
+  String get rateBeerVesselsFailed;
+
+  /// No description provided for @rateBeerSubmitButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Save rating'**
+  String get rateBeerSubmitButton;
+
+  /// No description provided for @rateBeerLeaveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave without saving?'**
+  String get rateBeerLeaveTitle;
+
+  /// No description provided for @rateBeerLeaveMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your scores will be lost.'**
+  String get rateBeerLeaveMessage;
+
+  /// No description provided for @rateBeerKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep rating'**
+  String get rateBeerKeep;
+
+  /// No description provided for @rateBeerLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get rateBeerLeave;
+
+  /// No description provided for @rateBeerNotAvailableMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'It may no longer be in Hoppd. Your rating wasn\'t saved.'**
+  String get rateBeerNotAvailableMessage;
 }
 
 class _AppLocalizationsDelegate

@@ -28,6 +28,9 @@ String _ruleMessage(String code, AppLocalizations l10n) {
     'admin_only_backoffice' => l10n.signInAdminOnly,
     'others_still_signed_in' => l10n.signOutOthersStay,
     'invalid_barcode' => l10n.failureInvalidBarcode,
+    'score_not_allowed' => l10n.failureScoreNotAllowed,
+    'tasted_on_in_future' => l10n.failureTastedOnInFuture,
+    'vessel_not_found' => l10n.failureVesselNotFound,
     _ => l10n.failureBreaksRule,
   };
 }

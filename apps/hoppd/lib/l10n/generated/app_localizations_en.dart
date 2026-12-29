@@ -72,6 +72,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get failureInvalidBarcode => 'That barcode isn\'t valid.';
 
   @override
+  String get failureScoreNotAllowed =>
+      'Give each score from 0.5 to 5, in half steps.';
+
+  @override
+  String get failureTastedOnInFuture => 'Choose today or an earlier day.';
+
+  @override
+  String get failureVesselNotFound =>
+      'That vessel is no longer in Hoppd. Choose another, or none.';
+
+  @override
   String get failureLimitReached => 'The limit is reached.';
 
   @override
@@ -245,6 +256,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get beerClose => 'Close';
+
+  @override
+  String get beerRate => 'Rate this beer';
+
+  @override
+  String get beerRateAgain => 'Rate again';
 
   @override
   String get beerAbv => 'ABV';
@@ -430,4 +447,52 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ratingNotSpecified => 'Not specified';
+
+  @override
+  String get rateBeerTitle => 'Rate a beer';
+
+  @override
+  String get rateBeerClose => 'Close';
+
+  @override
+  String get rateBeerTastedOn => 'Tasted on';
+
+  @override
+  String rateBeerToday(String date) {
+    return 'Today, $date';
+  }
+
+  @override
+  String get rateBeerVessel => 'Vessel';
+
+  @override
+  String get rateBeerOptional => 'Optional';
+
+  @override
+  String get rateBeerNoVessel => 'None';
+
+  @override
+  String get rateBeerVesselsLoading => 'Loading the vessels';
+
+  @override
+  String get rateBeerVesselsFailed => 'The vessels couldn\'t be loaded.';
+
+  @override
+  String get rateBeerSubmitButton => 'Save rating';
+
+  @override
+  String get rateBeerLeaveTitle => 'Leave without saving?';
+
+  @override
+  String get rateBeerLeaveMessage => 'Your scores will be lost.';
+
+  @override
+  String get rateBeerKeep => 'Keep rating';
+
+  @override
+  String get rateBeerLeave => 'Leave';
+
+  @override
+  String get rateBeerNotAvailableMessage =>
+      'It may no longer be in Hoppd. Your rating wasn\'t saved.';
 }
