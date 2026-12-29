@@ -1,0 +1,316 @@
+import 'package:design_system/design_system.dart';
+import 'package:domain/catalog.dart';
+import 'package:domain/core.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:hoppd/l10n/generated/app_localizations.dart';
+import 'package:hoppd/presentation/catalog/beer_screen.dart';
+import 'package:hoppd/presentation/catalog/brewery_screen.dart';
+import 'package:hoppd/presentation/catalog/search_screen.dart';
+import 'package:test_support/test_support.dart';
+
+Future<void> _pumpSearch(
+  WidgetTester tester, {
+  required FakeCatalogRepository catalog,
+  FakeCatalogViewStore? views,
+  Size size = const Size(390, 844),
+  Locale locale = const Locale('en'),
+  double textScale = 1,
+}) async {
+  tester.view.physicalSize = size;
+  tester.view.devicePixelRatio = 1;
+  tester.platformDispatcher.localeTestValue = locale;
+  tester.platformDispatcher.localesTestValue = [locale];
+  tester.platformDispatcher.textScaleFactorTestValue = textScale;
+  addTearDown(tester.view.resetPhysicalSize);
+  addTearDown(tester.view.resetDevicePixelRatio);
+  addTearDown(tester.platformDispatcher.clearLocaleTestValue);
+  addTearDown(tester.platformDispatcher.clearLocalesTestValue);
+  addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+
+  final router = GoRouter(
+    initialLocation: '/search',
+    routes: [
+      GoRoute(
+        path: '/search',
+        builder: (_, _) => const SearchScreen(),
+        routes: [
+          GoRoute(
+            path: 'beers/:beerId',
+            builder: (context, state) =>
+                BeerScreen(beerId: state.pathParameters['beerId']!),
+          ),
+          GoRoute(
+            path: 'breweries/:breweryId',
+            builder: (context, state) =>
+                BreweryScreen(breweryId: state.pathParameters['breweryId']!),
+          ),
+        ],
+      ),
+    ],
+  );
+
+  await tester.pumpWidget(
+    MultiRepositoryProvider(
+      providers: [
+        RepositoryProvider<CatalogRepository>.value(value: catalog),
+        RepositoryProvider<CatalogViewStore>.value(
+          value: views ?? FakeCatalogViewStore(),
+        ),
+      ],
+      child: MaterialApp.router(
+        theme: HoppdTheme.light(),
+        locale: locale,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        routerConfig: router,
+        builder: (context, child) =>
+            Scaffold(body: child ?? const SizedBox.shrink()),
+      ),
+    ),
+  );
+}
+
+FakeCatalogRepository _catalog() {
+  return FakeCatalogRepository(
+    beers: [
+      fakeCatalogBeer(id: 'beer-1', displayName: 'Bock Damm'),
+      fakeCatalogBeer(id: 'beer-2', displayName: 'Double Bock'),
+      fakeCatalogBeer(id: 'beer-3', displayName: '<b>Markup Bock</b>'),
+      fakeCatalogBeer(id: 'beer-4', displayName: 'Pier Pils'),
+    ],
+    breweries: [
+      fakeCatalogBrewery(id: 'brewery-1', displayName: 'Bock House'),
+      fakeCatalogBrewery(
+        id: 'brewery-2',
+        displayName: 'North Pier Brewing',
+        beerCount: 3,
+      ),
+    ],
+  );
+}
+
+void main() {
+  testWidgets('Search: before typing, loading, nothing found, failed, loaded', (
+    tester,
+  ) async {
+    final catalog = _catalog();
+    await _pumpSearch(tester, catalog: catalog);
+    await tester.pumpAndSettle();
+    expect(find.text('Find a beer or a brewery'), findsOneWidget);
+    expect(find.text('Bock Damm'), findsNothing);
+
+    catalog.searchGate = CompleterGate()
+      ..hold(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+    await tester.enterText(find.byType(TextField), 'bock');
+    await tester.pump();
+    expect(find.byType(HoppdLoading), findsOneWidget);
+    catalog.searchGate!.release();
+    await tester.pumpAndSettle();
+    expect(find.text('Bock Damm'), findsOneWidget);
+    expect(find.text('Bock House'), findsOneWidget);
+    expect(find.text('All'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField), 'zzz');
+    await tester.pumpAndSettle();
+    expect(find.text('Nothing found for "zzz"'), findsOneWidget);
+    expect(find.text('Add a missing beer'), findsNothing);
+
+    catalog.nextFailure = const NoConnection();
+    await tester.enterText(find.byType(TextField), 'pils');
+    await tester.pumpAndSettle();
+    expect(find.text("The results couldn't be loaded"), findsOneWidget);
+    expect(find.text('pils'), findsOneWidget);
+    await tester.tap(find.text('Try again'));
+    await tester.pumpAndSettle();
+    expect(find.text('Pier Pils'), findsOneWidget);
+  });
+
+  testWidgets(
+    'R-CAT-54: All shows up to 3 breweries and then beers, and hides a kind without matches',
+    (tester) async {
+      final catalog = FakeCatalogRepository(
+        beers: [fakeCatalogBeer(id: 'beer-1', displayName: 'Bock Damm')],
+        breweries: [
+          for (var i = 1; i <= 4; i++)
+            fakeCatalogBrewery(id: 'brewery-$i', displayName: 'Bock $i'),
+        ],
+      );
+      await _pumpSearch(tester, catalog: catalog);
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), 'bock');
+      await tester.pumpAndSettle();
+      expect(find.byType(HoppdBreweryCard), findsNWidgets(3));
+      expect(find.text('See all 4 breweries'), findsOneWidget);
+      expect(find.text('Bock Damm'), findsOneWidget);
+
+      await tester.enterText(find.byType(TextField), 'damm');
+      await tester.pumpAndSettle();
+      expect(find.text('Breweries'), findsNothing);
+      expect(find.text('Bock Damm'), findsOneWidget);
+
+      await tester.enterText(find.byType(TextField), 'Bock 1');
+      await tester.pumpAndSettle();
+      expect(find.byType(HoppdBreweryCard), findsOneWidget);
+      expect(find.text('Beers'), findsNothing);
+
+      await tester.enterText(find.byType(TextField), 'bock');
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Beers (1)'));
+      await tester.pumpAndSettle();
+      expect(find.byType(HoppdBreweryCard), findsNothing);
+      expect(find.text('Bock Damm'), findsOneWidget);
+
+      await tester.tap(find.text('Breweries (4)'));
+      await tester.pumpAndSettle();
+      expect(find.byType(HoppdBreweryCard), findsNWidgets(4));
+      expect(find.text('Bock Damm'), findsNothing);
+    },
+  );
+
+  testWidgets('R-CAT-06: a card shows the display name, never an alias', (
+    tester,
+  ) async {
+    await _pumpSearch(tester, catalog: _catalog());
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'pils');
+    await tester.pumpAndSettle();
+    expect(find.text('Pier Pils'), findsOneWidget);
+    expect(find.text('Saison Commune'), findsNothing);
+  });
+
+  testWidgets('a brewery without a photo shows its first letter', (
+    tester,
+  ) async {
+    await _pumpSearch(tester, catalog: _catalog());
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'bock');
+    await tester.pumpAndSettle();
+    expect(find.text('B'), findsWidgets);
+  });
+
+  testWidgets('NFR-05: a name with markup shows as plain text', (tester) async {
+    await _pumpSearch(tester, catalog: _catalog());
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'markup');
+    await tester.pumpAndSettle();
+    expect(find.text('<b>Markup Bock</b>'), findsOneWidget);
+  });
+
+  testWidgets('Search at 320, 600, 1,024 and 1,440 px', (tester) async {
+    for (final width in [320.0, 600.0, 1024.0, 1440.0]) {
+      await _pumpSearch(tester, catalog: _catalog(), size: Size(width, 900));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), 'bock');
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      expect(find.text('Bock Damm'), findsOneWidget);
+
+      await _pumpSearch(
+        tester,
+        catalog: _catalog(),
+        size: Size(width, 900),
+        locale: const Locale('pt'),
+      );
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), 'bock');
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      expect(find.text('Tudo'), findsOneWidget);
+    }
+  });
+
+  testWidgets(
+    'the grid on a phone uses small cards; large text that no longer fits uses one column',
+    (tester) async {
+      expect(
+        searchColumnCount(
+          width: 390,
+          view: CatalogView.grid,
+          textScale: 1,
+          underAll: false,
+        ),
+        2,
+      );
+      expect(
+        searchColumnCount(
+          width: 390,
+          view: CatalogView.grid,
+          textScale: 2,
+          underAll: false,
+        ),
+        1,
+      );
+      expect(
+        searchColumnCount(
+          width: 1440,
+          view: CatalogView.grid,
+          textScale: 1,
+          underAll: true,
+        ),
+        5,
+      );
+
+      await _pumpSearch(
+        tester,
+        catalog: _catalog(),
+        views: FakeCatalogViewStore(CatalogView.grid),
+      );
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), 'pils');
+      await tester.pumpAndSettle();
+      expect(
+        tester.widget<HoppdBeerCard>(find.byType(HoppdBeerCard)).form,
+        HoppdBeerCardForm.small,
+      );
+    },
+  );
+
+  testWidgets(
+    'choosing a beer opens the beer from Search; choosing a brewery opens it',
+    (tester) async {
+      await _pumpSearch(tester, catalog: _catalog());
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), 'bock');
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Bock Damm'));
+      await tester.pumpAndSettle();
+      expect(find.text('Beer beer-1'), findsOneWidget);
+      final beerContext = tester.element(find.text('Beer beer-1'));
+      expect(
+        GoRouter.of(beerContext).routeInformationProvider.value.uri.path,
+        '/search/beers/beer-1',
+      );
+
+      await _pumpSearch(tester, catalog: _catalog());
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), 'bock');
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Bock House'));
+      await tester.pumpAndSettle();
+      expect(find.text('Brewery brewery-1'), findsOneWidget);
+      final breweryContext = tester.element(find.text('Brewery brewery-1'));
+      expect(
+        GoRouter.of(breweryContext).routeInformationProvider.value.uri.path,
+        '/search/breweries/brewery-1',
+      );
+    },
+  );
+
+  testWidgets(
+    "Filters, the sort button, ratings, scanning and Add a missing beer aren't shown",
+    (tester) async {
+      await _pumpSearch(tester, catalog: _catalog());
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), 'bock');
+      await tester.pumpAndSettle();
+      expect(find.text('Filters'), findsNothing);
+      expect(find.text('Best match'), findsNothing);
+      expect(find.text('Everyone'), findsNothing);
+      expect(find.byIcon(Icons.qr_code_scanner), findsNothing);
+      expect(find.text('Add a missing beer'), findsNothing);
+    },
+  );
+}

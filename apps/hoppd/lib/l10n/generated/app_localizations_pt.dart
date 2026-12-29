@@ -267,6 +267,77 @@ class AppLocalizationsPt extends AppLocalizations {
   String get homeLoadMoreFailed => 'Não foi possível carregar mais cervejas.';
 
   @override
+  String get searchFieldLabel => 'Cerveja ou cervejeira';
+
+  @override
+  String get searchClear => 'Limpar a pesquisa';
+
+  @override
+  String get searchBeforeTitle => 'Encontrar uma cerveja ou uma cervejeira';
+
+  @override
+  String get searchBeforeMessage => 'Escreva qualquer parte do nome.';
+
+  @override
+  String searchNothingTitle(String query) {
+    return 'Nada encontrado para \"$query\"';
+  }
+
+  @override
+  String get searchNothingMessage => 'Verifique a ortografia.';
+
+  @override
+  String get searchAll => 'Tudo';
+
+  @override
+  String searchBeers(int count) {
+    return 'Cervejas ($count)';
+  }
+
+  @override
+  String searchBreweries(int count) {
+    return 'Cervejeiras ($count)';
+  }
+
+  @override
+  String get searchBreweriesHeading => 'Cervejeiras';
+
+  @override
+  String get searchBeersHeading => 'Cervejas';
+
+  @override
+  String searchSeeAllBreweries(int count) {
+    return 'Ver as $count cervejeiras';
+  }
+
+  @override
+  String searchBeerCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cervejas',
+      one: '1 cerveja',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get searchLoading => 'A pesquisar';
+
+  @override
+  String get searchFailedTitle => 'Não foi possível carregar os resultados';
+
+  @override
+  String get searchFailedMessage => 'Verifique a ligação e tente novamente.';
+
+  @override
+  String get searchLoadMoreFailed =>
+      'Não foi possível carregar mais resultados.';
+
+  @override
+  String get breweryPlaceholderTitle => 'Cervejeira';
+
+  @override
   String get ratingAroma => 'Aroma';
 
   @override
