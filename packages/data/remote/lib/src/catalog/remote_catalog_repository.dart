@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:data_remote/src/catalog/catalog_beer_detail_dto.dart';
 import 'package:data_remote/src/catalog/catalog_beer_dto.dart';
+import 'package:data_remote/src/catalog/vessel_dto.dart';
 import 'package:domain/catalog.dart';
 import 'package:domain/core.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -71,6 +72,19 @@ class RemoteCatalogRepository implements CatalogRepository {
       Ok() => const Failed(NotFound()),
       Failed(:final failure) => Failed(failure),
     };
+  }
+
+  @override
+  Future<Result<List<Vessel>>> getVessels(String beerId) {
+    return _read(() async {
+      final rows = await _client
+          .from('vessels')
+          .select('id, name_en, name_pt, beer_vessels(beer_id)')
+          .eq('beer_vessels.beer_id', beerId)
+          .order('name_en', ascending: true)
+          .order('id', ascending: true);
+      return [for (final row in rows) vesselFromJson(row)];
+    });
   }
 
   @override

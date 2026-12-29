@@ -9,3 +9,4 @@ export 'src/api/start_remote.dart';
 export 'src/backoffice/remote_admin_repository.dart';
 export 'src/catalog/catalog_beer_detail_dto.dart';
 export 'src/catalog/remote_catalog_repository.dart';
+export 'src/ratings/remote_rating_repository.dart';

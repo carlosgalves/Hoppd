@@ -7,6 +7,7 @@ class FakeCatalogRepository implements CatalogRepository {
     List<CatalogBeer>? beers,
     List<CatalogBeerDetail>? details,
     List<CatalogBrewery>? breweries,
+    this.vessels = fakeVessels,
     this.pageSize = catalogPageSize,
     this.hiddenNames = const {},
   }) : beers = beers ?? [],
@@ -16,6 +17,7 @@ class FakeCatalogRepository implements CatalogRepository {
   final List<CatalogBeer> beers;
   final List<CatalogBeerDetail> details;
   final List<CatalogBrewery> breweries;
+  final List<Vessel> vessels;
   final int pageSize;
 
   /// Original names and aliases by ID. They match, and are never shown.
@@ -23,6 +25,7 @@ class FakeCatalogRepository implements CatalogRepository {
   Failure? nextFailure;
   Failure? nextLoadMoreFailure;
   Failure? nextDetailFailure;
+  Failure? nextVesselsFailure;
   int listCalls = 0;
   int detailCalls = 0;
   int searchCalls = 0;
@@ -71,6 +74,14 @@ class FakeCatalogRepository implements CatalogRepository {
       if (beer.id == id) return Ok(fakeCatalogBeerDetailFromCard(beer));
     }
     return const Failed(NotFound());
+  }
+
+  @override
+  Future<Result<List<Vessel>>> getVessels(String beerId) async {
+    final failure = nextVesselsFailure;
+    nextVesselsFailure = null;
+    if (failure != null) return Failed(failure);
+    return Ok(vessels);
   }
 
   @override
@@ -191,6 +202,18 @@ class FakeCatalogViewStore implements CatalogViewStore {
     chosen = view;
   }
 }
+
+/// The Catalog's vessels, for a beer that comes only in cans.
+const fakeVessels = [
+  Vessel(id: 'bottle', nameEnglish: 'Bottle', namePortuguese: 'Garrafa'),
+  Vessel(
+    id: 'can',
+    nameEnglish: 'Can',
+    namePortuguese: 'Lata',
+    beerComesInIt: true,
+  ),
+  Vessel(id: 'draft', nameEnglish: 'Draft', namePortuguese: 'Pressão'),
+];
 
 /// Invented beers for Home tests.
 CatalogBeer fakeCatalogBeer({
