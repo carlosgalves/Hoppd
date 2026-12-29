@@ -6,9 +6,9 @@ import 'package:design_system/src/widgets/hoppd_focus_ring.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-enum HoppdButtonKind { main, second }
+enum HoppdButtonKind { main, second, danger }
 
-/// Main and second buttons, with focus, pressed and working states.
+/// Main, second and danger buttons, with focus, pressed and working states.
 class HoppdButton extends StatefulWidget {
   const new({
     required this.label,
@@ -34,6 +34,14 @@ class HoppdButton extends StatefulWidget {
     this.expand = true,
     super.key,
   }) : kind = HoppdButtonKind.second;
+
+  const new danger({
+    required this.label,
+    required this.onPressed,
+    this.isWorking = false,
+    this.expand = true,
+    super.key,
+  }) : kind = HoppdButtonKind.danger;
 
   final String label;
   final VoidCallback? onPressed;
@@ -67,10 +75,18 @@ class _HoppdButtonState extends State<HoppdButton> {
     final fill = isMain
         ? (_pressed && _enabled ? colors.primaryPressed : colors.primary)
         : (_pressed && _enabled ? colors.surface : colors.background);
-    final foreground = isMain ? colors.onPrimary : colors.text;
-    final border = isMain
-        ? Border.all(color: fill)
-        : Border.all(color: colors.outline);
+    final foreground = switch (widget.kind) {
+      HoppdButtonKind.main => colors.onPrimary,
+      HoppdButtonKind.second => colors.text,
+      HoppdButtonKind.danger => colors.error,
+    };
+    final border = Border.all(
+      color: switch (widget.kind) {
+        HoppdButtonKind.main => fill,
+        HoppdButtonKind.second => colors.outline,
+        HoppdButtonKind.danger => colors.error,
+      },
+    );
 
     final label = Text(
       widget.label,
@@ -174,4 +190,15 @@ class HoppdSecondButton extends HoppdButton {
     super.expand,
     super.key,
   }) : super.second();
+}
+
+/// For what can't be undone, such as losing what was entered.
+class HoppdDangerButton extends HoppdButton {
+  const new({
+    required super.label,
+    required super.onPressed,
+    super.isWorking,
+    super.expand,
+    super.key,
+  }) : super.danger();
 }

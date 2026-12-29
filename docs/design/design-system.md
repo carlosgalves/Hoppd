@@ -74,6 +74,7 @@ Those that the sign-in and sign-up screens need. Others are added with the scree
 | **Buttons** | Four states. Focus: a 2 px `link` ring, 4 px outside. Pressed: a darker fill. Working: a progress mark in place of the label, at the same size, and a screen reader still hears the label. |
 | **Main button** | `primary`, across the form |
 | **Second button** | `background` with an `outline` border |
+| **Danger button** | `background` with an `error` border and text. For what can't be undone, such as leaving without saving. |
 | **Google button** | Google's [own colours, logo and wording](https://developers.google.com/identity/branding-guidelines), at the size of the main button |
 | **Text field** | Label above, always visible. `surface` with an `outline` border. Focus: a 2 px `link` border. Error: a 2 px `error` border. |
 | **Note** | Below a field: a hint, then a tick when it is right, or an icon and what to do when it is wrong. A rule that is met keeps its words and gets the tick: "8 to 64 characters". |
