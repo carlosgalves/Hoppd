@@ -35,13 +35,15 @@ class HoppdStars extends StatelessWidget {
                 size: spacing.smallStar,
               ),
             ],
-            SizedBox(width: spacing.space8),
-            Text(
-              scoreText,
-              style: typography.bodyStrong.copyWith(
-                fontFeatures: HoppdTypography.tabularFigures,
+            if (scoreText.isNotEmpty) ...[
+              SizedBox(width: spacing.space8),
+              Text(
+                scoreText,
+                style: typography.bodyStrong.copyWith(
+                  fontFeatures: HoppdTypography.tabularFigures,
+                ),
               ),
-            ),
+            ],
           ],
         ),
       ),
