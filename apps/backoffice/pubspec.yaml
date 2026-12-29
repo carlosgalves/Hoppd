@@ -8,13 +8,21 @@ environment:
   sdk: ^3.13.4
 
 dependencies:
+  bloc: 9.2.2
+  data_remote:
   design_system:
+  domain:
+  equatable: 3.0.0
   flutter:
     sdk: flutter
+  flutter_bloc: 9.1.2
+  go_router: 18.2.1
 
 dev_dependencies:
+  bloc_test: 10.0.0
   flutter_test:
     sdk: flutter
+  test_support:
 
 flutter:
   uses-material-design: true

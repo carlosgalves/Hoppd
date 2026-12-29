@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:data_remote/src/accounts/admin_role.dart';
 import 'package:domain/accounts.dart';
 import 'package:domain/core.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' hide Session;
@@ -22,7 +23,8 @@ class RemoteAccountRepository implements AccountRepository {
     if (user == null) return null;
     return Session(
       userId: user.id,
-      isAdmin: user.appMetadata['role'] == 'admin',
+      isAdmin: isAdminRole(user.appMetadata),
+      email: user.email ?? '',
     );
   }
 

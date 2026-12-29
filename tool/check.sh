@@ -372,12 +372,27 @@ if runs server; then
         warn "Database advisor warnings"
       fi
       echo "Dart tests that need Supabase"
-      if ! (
+      # R-ACC-10: local Auth applies the sign-in limit only after this.
+      if ! "${root}/tool/enable_local_auth_limits.sh"; then
+        fail "Local Auth sign-in limit"
+      elif ! (
         cd "${root}/packages/data/remote"
-        flutter test --tags supabase
+        # Sign-out needs a successful Admin sign-in. The limit test spends
+        # this address's quota, so every other Supabase test runs before it.
+        flutter test test/accounts/sign_out_without_connection_test.dart &&
+        while IFS= read -r file; do
+          case "${file}" in
+            test/accounts/sign_out_without_connection_test.dart | test/accounts/sign_in_limit_test.dart) continue ;;
+          esac
+          flutter test "${file}" || exit 1
+        done < <(grep -rl "@Tags(\\['supabase'\\])" test | sort) &&
+        flutter test test/accounts/sign_in_limit_test.dart
       ); then
         fail "Dart tests that need Supabase"
       fi
+      # The limit test spends this address's sign-in quota. Restarting Auth
+      # clears that count, so the next local sign-in is not refused.
+      docker restart "supabase_auth_$(awk -F'"' '/^project_id/ { print $2; exit }' "${root}/supabase/config.toml")" >/dev/null || true
     fi
   fi
 
@@ -417,6 +432,7 @@ if runs web; then
     fi
   }
   prepare_env apps/hoppd/.env.example apps/hoppd/.env
+  prepare_env apps/backoffice/.env.example apps/backoffice/.env
   if ! (
     cd apps/hoppd
     flutter build web --release -t lib/main_web.dart --dart-define-from-file=.env
@@ -425,7 +441,7 @@ if runs web; then
   fi
   if ! (
     cd apps/backoffice
-    flutter build web --release
+    flutter build web --release --dart-define-from-file=.env
   ); then
     fail "Web build of the Backoffice"
   fi
