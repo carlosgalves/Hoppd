@@ -1,6 +1,6 @@
 # CI/CD
 
-Status: Draft (2026-12-29). `checks.yml` runs on pull requests. Versioning, releases and backups are not set up yet.
+Status: Draft (2026-12-29). `checks.yml` and `version_label.yml` run on pull requests, and `version.yml` after each merge. Releases and backups are not set up yet.
 
 How a change is checked, merged and released. The decisions are in ADRs [0010](../adr/0010-local-and-production-environments.md) (GitHub Actions), [0017](../adr/0017-release-strategy.md) (releases), [0022](../adr/0022-branches-and-pull-requests.md) (branches) and [0023](../adr/0023-code-analysis.md) (analysis tools).
 
@@ -42,9 +42,12 @@ If `main` moved meanwhile, update the branch first. Two migrations written at th
 2. `tool/bump_version.dart` raises the version and the Android build number, and moves what is under `Unreleased` in both changelogs to the new version, with its date. If nothing is there, it writes the line that says so.
 3. It commits this to `main` as `Version 0.5.0`, and tags that commit `v0.5.0`. Both are pushed together or not at all.
 
-- **If it fails, or `main` moved meanwhile, it can run again.** It always starts from the last tag, so no change is missed or counted twice. Its own commit has no pull request, so it doesn't start another version.
+- **If it fails, or `main` moved meanwhile, it can run again.** It always starts from the last tag, so no change is missed or counted twice. Its own commit has no pull request, so it doesn't start another version. If `main` moved, the run of the newer merge takes over.
+- **A version commit without its tag** gets the tag, and the version isn't raised again.
+- **With no version tag at all**, it records the version already in the apps, without raising it.
+- **It stops if a merged pull request has no version label.** Add the label, then run it again.
 - **It pushes as a GitHub App**, made only for this and installed only in this repository. `main` accepts changes only through pull requests, and [an app can be allowed around that](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository). It may write contents and read pull requests, nothing else.
-- **Its key can change `main` without a check**, so it is in an environment that only `main` can use, and only the step that pushes gets it.
+- **Its key can change `main` without a check**, so it is in an environment that only `main` can use. The version is raised in a job without it, and a second job only pushes the result.
 - Open branches have to be updated afterwards, as after any merge.
 
 ## Workflows
@@ -126,7 +129,7 @@ CI and the maintainer's computer use the same exact versions. Flutter's is in th
 
 ## What is still missing
 
-`tool/check.sh` runs the same checks as a pull request, and CI calls the same commands, so the two can't drift apart. `version_label.yml`, `version.yml`, `release.yml` and `backup.yml` are still to be written. There are no releases, backups or real Users yet. Setting up starts with [what is done by hand](environments.md#set-up-by-hand).
+`tool/check.sh` runs the same checks as a pull request, and CI calls the same commands, so the two can't drift apart. `release.yml` and `backup.yml` are still to be written. There are no releases, backups or real Users yet. Setting up starts with [what is done by hand](environments.md#set-up-by-hand).
 
 ## Assumptions to confirm
 
