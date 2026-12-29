@@ -65,6 +65,8 @@ final class SearchLoaded extends SearchState {
     this.loadMoreFailure,
     this.beerToOpen,
     this.breweryToOpen,
+    this.scores = const {},
+    this.ownOverall = const {},
   });
 
   final List<CatalogBeer> beers;
@@ -77,6 +79,8 @@ final class SearchLoaded extends SearchState {
   final Failure? loadMoreFailure;
   final String? beerToOpen;
   final String? breweryToOpen;
+  final Map<String, BeerScores> scores;
+  final Map<String, double> ownOverall;
 
   /// Breweries shown under All, at most 3 (R-CAT-54).
   List<CatalogBrewery> get previewBreweries =>
@@ -96,6 +100,8 @@ final class SearchLoaded extends SearchState {
     Failure? loadMoreFailure,
     String? beerToOpen,
     String? breweryToOpen,
+    Map<String, BeerScores>? scores,
+    Map<String, double>? ownOverall,
     bool clearLoadMoreFailure = false,
     bool clearBeerToOpen = false,
     bool clearBreweryToOpen = false,
@@ -118,6 +124,8 @@ final class SearchLoaded extends SearchState {
       breweryToOpen: clearBreweryToOpen
           ? null
           : breweryToOpen ?? this.breweryToOpen,
+      scores: scores ?? this.scores,
+      ownOverall: ownOverall ?? this.ownOverall,
     );
   }
 
@@ -136,5 +144,7 @@ final class SearchLoaded extends SearchState {
     loadMoreFailure,
     beerToOpen,
     breweryToOpen,
+    scores,
+    ownOverall,
   ];
 }

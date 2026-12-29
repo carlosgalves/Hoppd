@@ -58,3 +58,11 @@ final class HomeBeerOpened extends HomeEvent {
   @override
   List<Object?> get props => [];
 }
+
+/// A rating was saved, or the person signed in or out.
+final class HomeRatingsRefresh extends HomeEvent {
+  const new();
+
+  @override
+  List<Object?> get props => [];
+}

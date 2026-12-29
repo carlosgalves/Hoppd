@@ -10,6 +10,8 @@ import 'package:test_support/test_support.dart';
 void main() {
   late FakeCatalogRepository catalog;
   late FakeCatalogViewStore views;
+  late FakeRatingRepository ratings;
+  late FakeAccountRepository accounts;
 
   final beers = [
     fakeCatalogBeer(id: 'beer-1', displayName: 'Bock Damm'),
@@ -32,9 +34,16 @@ void main() {
       pageSize: 2,
     );
     views = FakeCatalogViewStore();
+    ratings = FakeRatingRepository();
+    accounts = FakeAccountRepository();
   });
 
-  SearchBloc build() => SearchBloc(catalog: catalog, views: views);
+  SearchBloc build() => SearchBloc(
+    catalog: catalog,
+    views: views,
+    ratings: ratings,
+    accounts: accounts,
+  );
 
   blocTest<SearchBloc, SearchState>(
     'before typing, then loading, then the results',

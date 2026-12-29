@@ -1,6 +1,7 @@
 import 'package:design_system/src/theme/hoppd_colors.dart';
 import 'package:design_system/src/theme/hoppd_spacing.dart';
 import 'package:design_system/src/theme/hoppd_typography.dart';
+import 'package:design_system/src/widgets/hoppd_average.dart';
 import 'package:design_system/src/widgets/hoppd_card_surface.dart';
 import 'package:design_system/src/widgets/hoppd_flag.dart';
 import 'package:design_system/src/widgets/hoppd_link.dart';
@@ -9,7 +10,7 @@ import 'package:flutter/material.dart';
 
 enum HoppdBeerCardForm { low, tall, small }
 
-/// One beer in a list. Ratings are left out until they are built.
+/// One beer in a list. A beer nobody rated shows no ratings.
 class HoppdBeerCard extends StatelessWidget {
   const new({
     required this.name,
@@ -23,6 +24,12 @@ class HoppdBeerCard extends StatelessWidget {
     this.country,
     this.form = HoppdBeerCardForm.low,
     this.isChosen = false,
+    this.everyoneLabel,
+    this.everyoneText,
+    this.everyoneSemanticLabel,
+    this.youLabel,
+    this.youText,
+    this.youSemanticLabel,
     super.key,
   });
 
@@ -37,6 +44,12 @@ class HoppdBeerCard extends StatelessWidget {
   final String? country;
   final HoppdBeerCardForm form;
   final bool isChosen;
+  final String? everyoneLabel;
+  final String? everyoneText;
+  final String? everyoneSemanticLabel;
+  final String? youLabel;
+  final String? youText;
+  final String? youSemanticLabel;
 
   String? get classification => style ?? family;
 
@@ -85,6 +98,12 @@ class HoppdBeerCard extends StatelessWidget {
       if (country != null) {
         parts.add(country!);
       }
+    }
+    if (everyoneSemanticLabel != null) {
+      parts.add(everyoneSemanticLabel!);
+    }
+    if (youSemanticLabel != null) {
+      parts.add(youSemanticLabel!);
     }
     return parts.join(', ');
   }
@@ -200,6 +219,81 @@ class _BeerText extends StatelessWidget {
             ],
           ),
         ],
+        if (card.everyoneText != null) ...[
+          SizedBox(height: spacing.space8),
+          _CardRatings(card: card, compact: compact),
+        ],
+      ],
+    );
+  }
+}
+
+class _CardRatings extends StatelessWidget {
+  const new({required this.card, required this.compact});
+
+  final HoppdBeerCard card;
+  final bool compact;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = HoppdColors.of(context);
+    final spacing = HoppdSpacing.of(context);
+    final typography = HoppdTypography.of(context);
+    final everyone = _CardAverage(
+      label: card.everyoneLabel,
+      text: card.everyoneText!,
+      semanticLabel: card.everyoneSemanticLabel ?? card.everyoneText!,
+    );
+    final you = card.youText == null
+        ? null
+        : _CardAverage(
+            label: card.youLabel,
+            text: card.youText!,
+            semanticLabel: card.youSemanticLabel ?? card.youText!,
+          );
+
+    if (compact) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          everyone,
+          if (you != null) ...[SizedBox(height: spacing.space4), you],
+        ],
+      );
+    }
+
+    return Wrap(
+      spacing: spacing.space16,
+      runSpacing: spacing.space4,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [everyone, ?you],
+    );
+  }
+}
+
+class _CardAverage extends StatelessWidget {
+  const new({required this.text, required this.semanticLabel, this.label});
+
+  final String? label;
+  final String text;
+  final String semanticLabel;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = HoppdColors.of(context);
+    final spacing = HoppdSpacing.of(context);
+    final typography = HoppdTypography.of(context);
+
+    return Wrap(
+      spacing: spacing.space8,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        if (label != null)
+          Text(
+            label!,
+            style: typography.note.copyWith(color: colors.textMuted),
+          ),
+        HoppdAverage(scoreText: text, semanticLabel: semanticLabel),
       ],
     );
   }

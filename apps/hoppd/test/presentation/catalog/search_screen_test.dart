@@ -17,6 +17,8 @@ Future<void> _pumpSearch(
   WidgetTester tester, {
   required FakeCatalogRepository catalog,
   FakeCatalogViewStore? views,
+  FakeRatingRepository? ratings,
+  FakeAccountRepository? accounts,
   Size size = const Size(390, 844),
   Locale locale = const Locale('en'),
   double textScale = 1,
@@ -60,10 +62,10 @@ Future<void> _pumpSearch(
           value: views ?? FakeCatalogViewStore(),
         ),
         RepositoryProvider<AccountRepository>.value(
-          value: FakeAccountRepository(),
+          value: accounts ?? FakeAccountRepository(),
         ),
         RepositoryProvider<RatingRepository>.value(
-          value: FakeRatingRepository(),
+          value: ratings ?? FakeRatingRepository(),
         ),
       ],
       child: MaterialApp.router(
@@ -500,6 +502,57 @@ void main() {
       expect(find.text('Everyone'), findsNothing);
       expect(find.byIcon(Icons.qr_code_scanner), findsNothing);
       expect(find.text('Add a missing beer'), findsNothing);
+    },
+  );
+
+  testWidgets(
+    'Search cards show Everyone, and You if the User rated the beer',
+    (tester) async {
+      final ratings = FakeRatingRepository(
+        scores: {
+          'beer-1': const BeerScores(
+            beerId: 'beer-1',
+            overall: 4.083333333333333,
+            aroma: 4.25,
+            taste: 4,
+            aftertaste: 4,
+            ratingsCount: 3,
+            ratersCount: 2,
+          ),
+        },
+        ratings: [
+          Rating(
+            id: 'rating-1',
+            beerId: 'beer-1',
+            aroma: Score.check(4) as Score,
+            taste: Score.check(4.5) as Score,
+            aftertaste: Score.check(4) as Score,
+            tastedOn: const Day(2026, 9, 5),
+          ),
+          Rating(
+            id: 'rating-2',
+            beerId: 'beer-1',
+            aroma: Score.check(3) as Score,
+            taste: Score.check(3.5) as Score,
+            aftertaste: Score.check(3) as Score,
+            tastedOn: const Day(2026, 10, 9),
+          ),
+        ],
+      );
+      await _pumpSearch(
+        tester,
+        catalog: _catalog(),
+        ratings: ratings,
+        accounts: FakeAccountRepository()
+          ..setSession(const Session(userId: 'ana', isAdmin: false)),
+      );
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), 'bock');
+      await tester.pumpAndSettle();
+      expect(find.text('Everyone'), findsOneWidget);
+      expect(find.text('4.08'), findsOneWidget);
+      expect(find.text('You'), findsOneWidget);
+      expect(find.text('3.67'), findsOneWidget);
     },
   );
 }

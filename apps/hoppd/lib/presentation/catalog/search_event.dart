@@ -85,3 +85,11 @@ final class SearchPlaceOpened extends SearchEvent {
   @override
   List<Object?> get props => [];
 }
+
+/// A rating was saved, or the person signed in or out.
+final class SearchRatingsRefresh extends SearchEvent {
+  const new();
+
+  @override
+  List<Object?> get props => [];
+}

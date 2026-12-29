@@ -1,6 +1,8 @@
 import 'package:design_system/design_system.dart';
+import 'package:domain/accounts.dart';
 import 'package:domain/catalog.dart';
 import 'package:domain/core.dart';
+import 'package:domain/ratings.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -8,6 +10,8 @@ import 'package:hoppd/app/config.dart';
 import 'package:hoppd/app/failure_messages.dart';
 import 'package:hoppd/l10n/generated/app_localizations.dart';
 import 'package:hoppd/presentation/catalog/beer_numbers.dart';
+import 'package:hoppd/presentation/catalog/card_ratings.dart';
+import 'package:hoppd/presentation/catalog/catalog_ratings.dart';
 import 'package:hoppd/presentation/catalog/home_bloc.dart';
 import 'package:hoppd/presentation/start/account_session_actions.dart';
 
@@ -25,6 +29,8 @@ class HomeScreen extends StatelessWidget {
       create: (context) => HomeBloc(
         catalog: context.read<CatalogRepository>(),
         views: context.read<CatalogViewStore>(),
+        ratings: context.read<RatingRepository>(),
+        accounts: context.read<AccountRepository>(),
       )..add(HomeStarted(isWide: _isWide(width))),
       child: _HomeView(besideOpenBeer: besideOpenBeer),
     );
@@ -42,14 +48,31 @@ class _HomeView extends StatefulWidget {
 
 class _HomeViewState extends State<_HomeView> {
   bool? _wasWide;
+  CatalogRatings? _ratings;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    final ratings = CatalogRatings.maybeOf(context);
+    if (!identical(ratings, _ratings)) {
+      _ratings?.removeListener(_refreshRatings);
+      _ratings = ratings;
+      _ratings?.addListener(_refreshRatings);
+    }
     final isWide = _isWide(MediaQuery.sizeOf(context).width);
     if (_wasWide == isWide) return;
     _wasWide = isWide;
     context.read<HomeBloc>().add(HomeWindowChanged(isWide: isWide));
+  }
+
+  void _refreshRatings() {
+    context.read<HomeBloc>().add(const HomeRatingsRefresh());
+  }
+
+  @override
+  void dispose() {
+    _ratings?.removeListener(_refreshRatings);
+    super.dispose();
   }
 
   @override
@@ -175,6 +198,8 @@ class _LoadedHome extends StatelessWidget {
             padding: EdgeInsets.only(top: spacing.space16),
             sliver: _BeerSliver(
               beers: state.beers,
+              scores: state.scores,
+              ownOverall: state.ownOverall,
               view: besideOpenBeer ? CatalogView.list : state.view,
               width: width,
               language: language,
@@ -247,6 +272,8 @@ class _HomeHeading extends StatelessWidget {
 class _BeerSliver extends StatelessWidget {
   const new({
     required this.beers,
+    required this.scores,
+    required this.ownOverall,
     required this.view,
     required this.width,
     required this.language,
@@ -255,6 +282,8 @@ class _BeerSliver extends StatelessWidget {
   });
 
   final List<CatalogBeer> beers;
+  final Map<String, BeerScores> scores;
+  final Map<String, double> ownOverall;
   final CatalogView view;
   final double width;
   final String language;
@@ -276,6 +305,12 @@ class _BeerSliver extends StatelessWidget {
     final spacing = HoppdSpacing.of(context);
 
     Widget card(CatalogBeer beer) {
+      final ratings = cardRatings(
+        l10n: AppLocalizations.of(context),
+        language: language,
+        scores: scores[beer.id],
+        ownOverall: ownOverall[beer.id],
+      );
       return HoppdBeerCard(
         key: Key('beer-${beer.id}'),
         name: beer.displayName,
@@ -289,6 +324,16 @@ class _BeerSliver extends StatelessWidget {
         country: beer.countryName(language),
         image: _imageFor(beer, config),
         form: form,
+        everyoneLabel: ratings == null
+            ? null
+            : AppLocalizations.of(context).ratingEveryone,
+        everyoneText: ratings?.everyoneText,
+        everyoneSemanticLabel: ratings?.everyoneSemanticLabel,
+        youLabel: ratings?.youText == null
+            ? null
+            : AppLocalizations.of(context).ratingYou,
+        youText: ratings?.youText,
+        youSemanticLabel: ratings?.youSemanticLabel,
         onPressed: () => context.read<HomeBloc>().add(HomeBeerChosen(beer.id)),
       );
     }

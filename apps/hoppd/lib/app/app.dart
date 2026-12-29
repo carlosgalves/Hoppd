@@ -11,6 +11,7 @@ import 'package:hoppd/app/config.dart';
 import 'package:hoppd/app/new_reference.dart';
 import 'package:hoppd/app/router.dart';
 import 'package:hoppd/l10n/generated/app_localizations.dart';
+import 'package:hoppd/presentation/catalog/catalog_ratings.dart';
 import 'package:hoppd/presentation/start/missing_settings_screen.dart';
 import 'package:hoppd/presentation/start/unexpected_error_screen.dart';
 
@@ -153,7 +154,7 @@ class _HoppdAppState extends State<HoppdApp> {
           if (settings is ConfigReady)
             RepositoryProvider<Config>.value(value: settings.config),
         ],
-        child: child,
+        child: CatalogRatings.provide(child: child),
       );
     }
 

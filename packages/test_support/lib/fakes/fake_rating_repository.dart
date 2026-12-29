@@ -41,8 +41,42 @@ class FakeRatingRepository implements RatingRepository {
     final failure = nextFailure;
     nextFailure = null;
     if (failure != null) return Failed(failure);
-    if (_appliedChangeIds.add(changeId)) ratings.add(rating);
+    if (_appliedChangeIds.add(changeId)) {
+      ratings.add(rating);
+      _rememberScores(rating.beerId);
+    }
     return const Ok(null);
+  }
+
+  /// A beer nobody had rated gets averages from this User's ratings, so a
+  /// test can rate it and see the average appear.
+  void _rememberScores(String beerId) {
+    if (scores[beerId] != null) return;
+    final ofBeer = [
+      for (final rating in ratings)
+        if (rating.beerId == beerId) rating,
+    ];
+    if (ofBeer.isEmpty) return;
+    var aroma = 0.0;
+    var taste = 0.0;
+    var aftertaste = 0.0;
+    var overall = 0.0;
+    for (final rating in ofBeer) {
+      aroma += rating.aroma.value;
+      taste += rating.taste.value;
+      aftertaste += rating.aftertaste.value;
+      overall += rating.overall;
+    }
+    final count = ofBeer.length;
+    scores[beerId] = BeerScores(
+      beerId: beerId,
+      overall: overall / count,
+      aroma: aroma / count,
+      taste: taste / count,
+      aftertaste: aftertaste / count,
+      ratingsCount: count,
+      ratersCount: 1,
+    );
   }
 
   @override

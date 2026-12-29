@@ -662,5 +662,41 @@ void main() {
         expect(find.text('Rate again'), findsOneWidget);
       },
     );
+
+    testWidgets('Find a beer, rate it and see the average change', (
+      tester,
+    ) async {
+      final ratings = FakeRatingRepository();
+      await _pumpApp(
+        tester,
+        catalog: _catalog(),
+        accounts: user(),
+        ratings: ratings,
+      );
+      expect(find.text('Harbour Lager'), findsOneWidget);
+      expect(find.text('Everyone'), findsNothing);
+
+      await tester.tap(find.text('Harbour Lager'));
+      await tester.pumpAndSettle();
+      expect(find.text('No ratings yet'), findsOneWidget);
+
+      await tester.tap(find.text('Rate this beer'));
+      await tester.pumpAndSettle();
+      await giveScores(tester);
+      await tester.tap(find.text('Save rating'));
+      await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(
+        find.text('Ratings'),
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(find.text('No ratings yet'), findsNothing);
+      expect(find.text('1 rating from 1 person'), findsOneWidget);
+
+      await tester.tap(find.byTooltip('Back'));
+      await tester.pumpAndSettle();
+      expect(find.text('Everyone'), findsOneWidget);
+      expect(find.text('You'), findsOneWidget);
+    });
   });
 }

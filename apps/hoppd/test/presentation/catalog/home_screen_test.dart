@@ -3,6 +3,7 @@ import 'package:domain/accounts.dart';
 import 'package:domain/catalog.dart';
 import 'package:domain/core.dart';
 import 'package:domain/ratings.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -16,6 +17,8 @@ Future<void> _pumpHome(
   WidgetTester tester, {
   required FakeCatalogRepository catalog,
   FakeCatalogViewStore? views,
+  FakeRatingRepository? ratings,
+  FakeAccountRepository? accounts,
   Size size = const Size(390, 844),
   Locale locale = const Locale('en'),
   double textScale = 1,
@@ -50,10 +53,10 @@ Future<void> _pumpHome(
           value: views ?? FakeCatalogViewStore(),
         ),
         RepositoryProvider<AccountRepository>.value(
-          value: FakeAccountRepository(),
+          value: accounts ?? FakeAccountRepository(),
         ),
         RepositoryProvider<RatingRepository>.value(
-          value: FakeRatingRepository(),
+          value: ratings ?? FakeRatingRepository(),
         ),
       ],
       child: MaterialApp.router(
@@ -235,4 +238,109 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Beer 3'), findsOneWidget);
   });
+
+  testWidgets(
+    'cards show Everyone, You if the User rated the beer, and nothing if nobody rated it',
+    (tester) async {
+      final catalog = FakeCatalogRepository(
+        beers: [
+          fakeCatalogBeer(id: 'beer-3', displayName: 'Shared Saison'),
+          fakeCatalogBeer(id: 'beer-2', displayName: 'Harbour Lager'),
+        ],
+      );
+      final score = Score.check(4) as Score;
+      final ratings = FakeRatingRepository(
+        scores: {
+          'beer-3': const BeerScores(
+            beerId: 'beer-3',
+            overall: 4.083333333333333,
+            aroma: 4.25,
+            taste: 4,
+            aftertaste: 4,
+            ratingsCount: 3,
+            ratersCount: 2,
+          ),
+        },
+        ratings: [
+          Rating(
+            id: 'rating-1',
+            beerId: 'beer-3',
+            aroma: Score.check(4) as Score,
+            taste: Score.check(4.5) as Score,
+            aftertaste: score,
+            tastedOn: const Day(2026, 9, 5),
+          ),
+          Rating(
+            id: 'rating-2',
+            beerId: 'beer-3',
+            aroma: Score.check(3) as Score,
+            taste: Score.check(3.5) as Score,
+            aftertaste: Score.check(3) as Score,
+            tastedOn: const Day(2026, 10, 9),
+          ),
+        ],
+      );
+      final accounts = FakeAccountRepository()
+        ..setSession(const Session(userId: 'ana', isAdmin: false));
+
+      await _pumpHome(
+        tester,
+        catalog: catalog,
+        ratings: ratings,
+        accounts: accounts,
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Everyone'), findsOneWidget);
+      expect(find.text('4.08'), findsOneWidget);
+      expect(find.text('You'), findsOneWidget);
+      expect(find.text('3.67'), findsOneWidget);
+      expect(find.text('Harbour Lager'), findsOneWidget);
+
+      await _pumpHome(tester, catalog: catalog, ratings: ratings);
+      await tester.pumpAndSettle();
+      expect(find.text('Everyone'), findsOneWidget);
+      expect(find.text('4.08'), findsOneWidget);
+      expect(find.text('You'), findsNothing);
+      expect(find.text('3.67'), findsNothing);
+    },
+  );
+
+  for (final width in [320.0, 600.0, 1024.0, 1440.0]) {
+    for (final locale in [const Locale('en'), const Locale('pt')]) {
+      testWidgets(
+        'cards with ratings work at ${width.toInt()} px in ${locale.languageCode}',
+        (tester) async {
+          await _pumpHome(
+            tester,
+            catalog: FakeCatalogRepository(
+              beers: [
+                fakeCatalogBeer(id: 'beer-3', displayName: 'Shared Saison'),
+              ],
+            ),
+            ratings: FakeRatingRepository(
+              scores: {
+                'beer-3': const BeerScores(
+                  beerId: 'beer-3',
+                  overall: 4.083333333333333,
+                  aroma: 4.25,
+                  taste: 4,
+                  aftertaste: 4,
+                  ratingsCount: 3,
+                  ratersCount: 2,
+                ),
+              },
+            ),
+            size: Size(width, 900),
+            locale: locale,
+          );
+          await tester.pumpAndSettle();
+          expect(
+            find.text(locale.languageCode == 'pt' ? '4,08' : '4.08'),
+            findsOneWidget,
+          );
+          expect(tester.takeException(), isNull);
+        },
+      );
+    }
+  }
 }
