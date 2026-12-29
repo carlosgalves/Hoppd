@@ -126,6 +126,13 @@ void main() {
     await tester.tap(find.text('Try again'));
     await tester.pumpAndSettle();
     expect(find.text('Pier Pils'), findsOneWidget);
+
+    await tester.tap(find.byIcon(Icons.close));
+    await tester.pumpAndSettle();
+    expect(find.text('Find a beer or a brewery'), findsOneWidget);
+    await tester.enterText(find.byType(TextField), 'pils');
+    await tester.pumpAndSettle();
+    expect(find.text('Pier Pils'), findsOneWidget);
   });
 
   testWidgets(
