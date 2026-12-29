@@ -1,0 +1,186 @@
+name: Checks
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_call:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 6 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  changes:
+    if: github.event_name != 'schedule' && (github.event_name != 'pull_request' || github.event.pull_request.draft == false)
+    runs-on: ubuntu-latest
+    outputs:
+      docs_only: ${{ steps.filter.outputs.docs_only }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: filter
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          docs_only=false
+          if [[ "${EVENT_NAME}" == "pull_request" ]]; then
+            docs_only=true
+            while IFS= read -r file; do
+              [[ -z "${file}" ]] && continue
+              case "${file}" in
+                docs/*) ;;
+                *) docs_only=false ;;
+              esac
+            done < <(git diff --name-only "${BASE_SHA}...HEAD")
+          fi
+          echo "docs_only=${docs_only}" >> "${GITHUB_OUTPUT}"
+
+  dart:
+    needs: changes
+    if: needs.changes.result == 'success' && needs.changes.outputs.docs_only != 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          flutter-version-file: pubspec.yaml
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: dart pub global activate bloc_tools 0.1.0-dev.26
+      - run: echo "${HOME}/.pub-cache/bin" >> "${GITHUB_PATH}"
+      - run: tool/check.sh --job dart
+
+  dart-tests:
+    needs: changes
+    if: needs.changes.result == 'success' && needs.changes.outputs.docs_only != 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          flutter-version-file: pubspec.yaml
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: tool/check.sh --job dart-tests
+
+  server:
+    needs: changes
+    if: needs.changes.result == 'success' && needs.changes.outputs.docs_only != 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          flutter-version-file: pubspec.yaml
+          channel: stable
+          cache: true
+      - uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # v3.2.0
+        with:
+          version: 3.8.0
+      - uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2.0.5
+        with:
+          deno-version: 2.9.10
+      - run: flutter pub get
+      - run: cp supabase/functions/.env.example supabase/functions/.env
+      - run: supabase start
+      - run: tool/check.sh --job server
+
+  web:
+    needs: changes
+    if: needs.changes.result == 'success' && needs.changes.outputs.docs_only != 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          flutter-version-file: pubspec.yaml
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: tool/check.sh --job web
+
+  security:
+    needs: changes
+    if: always() && (github.event_name != 'pull_request' || github.event.pull_request.draft == false)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          flutter-version-file: pubspec.yaml
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: tool/ci_setup.sh security
+      - run: echo "${HOME}/.local/bin" >> "${GITHUB_PATH}"
+      - run: tool/check.sh --job security
+
+  docs:
+    needs: changes
+    if: needs.changes.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          flutter-version-file: pubspec.yaml
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: tool/check.sh --job docs
+
+  checks-passed:
+    if: always() && github.event_name != 'schedule'
+    needs: [changes, dart, dart-tests, server, web, security, docs]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require a ready pull request and successful jobs
+        env:
+          DRAFT: ${{ github.event.pull_request.draft }}
+          CHANGES: ${{ needs.changes.result }}
+          DART: ${{ needs.dart.result }}
+          DART_TESTS: ${{ needs.dart-tests.result }}
+          SERVER: ${{ needs.server.result }}
+          WEB: ${{ needs.web.result }}
+          SECURITY: ${{ needs.security.result }}
+          DOCS: ${{ needs.docs.result }}
+        run: |
+          if [[ "${DRAFT}" == "true" ]]; then
+            echo "checks-passed fails while the pull request is a draft."
+            exit 1
+          fi
+          failed=0
+          for result in "${CHANGES}" "${DART}" "${DART_TESTS}" "${SERVER}" "${WEB}" "${SECURITY}" "${DOCS}"; do
+            if [[ "${result}" == "failure" || "${result}" == "cancelled" ]]; then
+              failed=1
+            fi
+          done
+          if (( failed == 1 )); then
+            echo "A check failed or was cancelled."
+            exit 1
+          fi
+          echo "Every check that ran has passed."
