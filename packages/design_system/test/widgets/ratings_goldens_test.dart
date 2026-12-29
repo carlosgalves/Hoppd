@@ -64,12 +64,12 @@ void main() {
                   large: true,
                 ),
                 const SizedBox(height: 16),
-                HoppdRatingSummary(
+                const HoppdRatingSummary(
                   overall: 4.08,
                   overallText: '4.08',
                   overallLabel: '4.08',
                   countsText: '3 ratings from 2 people',
-                  lines: const [
+                  lines: [
                     HoppdScoreLine(
                       name: 'Aroma',
                       score: 4.25,

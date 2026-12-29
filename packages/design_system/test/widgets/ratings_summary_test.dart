@@ -57,12 +57,12 @@ void main() {
 
       await tester.pumpWidget(
         hoppdApp(
-          child: HoppdRatingSummary(
+          child: const HoppdRatingSummary(
             overall: 4.08,
             overallText: '4.08',
             overallLabel: '4.08',
             countsText: '3 ratings from 2 people',
-            lines: const [
+            lines: [
               HoppdScoreLine(
                 name: 'Aroma',
                 score: 4.25,

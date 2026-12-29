@@ -1,7 +1,6 @@
 import 'package:design_system/src/theme/hoppd_colors.dart';
 import 'package:design_system/src/theme/hoppd_spacing.dart';
 import 'package:design_system/src/theme/hoppd_typography.dart';
-import 'package:design_system/src/widgets/hoppd_average.dart';
 import 'package:design_system/src/widgets/hoppd_stars.dart';
 import 'package:flutter/material.dart';
 

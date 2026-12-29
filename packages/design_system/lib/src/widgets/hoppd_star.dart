@@ -30,7 +30,7 @@ class HoppdStar extends StatelessWidget {
 }
 
 class _StarPainter extends CustomPainter {
-  const _StarPainter({
+  const new({
     required this.fill,
     required this.fillColor,
     required this.edgeColor,
