@@ -5,13 +5,16 @@ import 'package:domain/core.dart';
 class FakeCatalogRepository implements CatalogRepository {
   FakeCatalogRepository({
     List<CatalogBeer>? beers,
+    List<CatalogBeerDetail>? details,
     List<CatalogBrewery>? breweries,
     this.pageSize = catalogPageSize,
     this.hiddenNames = const {},
   }) : beers = beers ?? [],
+       details = details ?? [],
        breweries = breweries ?? [];
 
   final List<CatalogBeer> beers;
+  final List<CatalogBeerDetail> details;
   final List<CatalogBrewery> breweries;
   final int pageSize;
 
@@ -19,7 +22,9 @@ class FakeCatalogRepository implements CatalogRepository {
   final Map<String, List<String>> hiddenNames;
   Failure? nextFailure;
   Failure? nextLoadMoreFailure;
+  Failure? nextDetailFailure;
   int listCalls = 0;
+  int detailCalls = 0;
   int searchCalls = 0;
   CompleterGate? searchGate;
 
@@ -50,6 +55,22 @@ class FakeCatalogRepository implements CatalogRepository {
         hasMore: start + page.length < beers.length,
       ),
     );
+  }
+
+  @override
+  Future<Result<CatalogBeerDetail>> getVerifiedBeer(String id) async {
+    detailCalls++;
+    final failure = nextDetailFailure;
+    nextDetailFailure = null;
+    if (failure != null) return Failed(failure);
+
+    for (final beer in details) {
+      if (beer.id == id) return Ok(beer);
+    }
+    for (final beer in beers) {
+      if (beer.id == id) return Ok(fakeCatalogBeerDetailFromCard(beer));
+    }
+    return const Failed(NotFound());
   }
 
   @override
@@ -224,5 +245,73 @@ CatalogBrewery fakeCatalogBrewery({
     imageName: imageName,
     beerCount: beerCount,
     matchRank: matchRank,
+  );
+}
+
+/// A page built from a Home card, for tests that only open a beer.
+CatalogBeerDetail fakeCatalogBeerDetailFromCard(CatalogBeer beer) {
+  return CatalogBeerDetail(
+    id: beer.id,
+    displayName: beer.displayName,
+    brewery: CatalogBreweryName(
+      id: 'brewery-${beer.id}',
+      displayName: beer.breweryName,
+    ),
+    familyNameEnglish: beer.familyNameEnglish,
+    familyNamePortuguese: beer.familyNamePortuguese,
+    styleNameEnglish: beer.styleNameEnglish,
+    styleNamePortuguese: beer.styleNamePortuguese,
+    countryCode: beer.countryCode,
+    countryNameEnglish: beer.countryNameEnglish,
+    countryNamePortuguese: beer.countryNamePortuguese,
+    abv: beer.abv,
+    imageName: beer.imageName,
+  );
+}
+
+/// Invented beer details for the beer page.
+CatalogBeerDetail fakeCatalogBeerDetail({
+  required String id,
+  required String displayName,
+  String? originalName,
+  String breweryName = 'North Pier Brewing',
+  List<CatalogBreweryName> collaborators = const [],
+  String familyNameEnglish = 'Pale Lager',
+  String? familyNamePortuguese = 'Lager clara',
+  String? styleNameEnglish = 'Pilsner',
+  String? styleNamePortuguese = 'Pilsner',
+  String countryCode = 'PT',
+  String countryNameEnglish = 'Portugal',
+  String? countryNamePortuguese = 'Portugal',
+  double abv = 5.2,
+  double? ibu = 32,
+  List<CatalogNamedDetail> vessels = const [
+    CatalogNamedDetail(nameEnglish: 'Bottle', namePortuguese: 'Garrafa'),
+  ],
+  List<CatalogNamedDetail> propertyTags = const [],
+  String? descriptionEnglish = 'A dry pilsner with a firm bitterness.',
+  String? descriptionPortuguese = 'Uma pilsner seca, com amargor firme.',
+  String? imageName,
+}) {
+  return CatalogBeerDetail(
+    id: id,
+    displayName: displayName,
+    originalName: originalName,
+    brewery: CatalogBreweryName(id: 'brewery-$id', displayName: breweryName),
+    collaborators: collaborators,
+    familyNameEnglish: familyNameEnglish,
+    familyNamePortuguese: familyNamePortuguese,
+    styleNameEnglish: styleNameEnglish,
+    styleNamePortuguese: styleNamePortuguese,
+    countryCode: countryCode,
+    countryNameEnglish: countryNameEnglish,
+    countryNamePortuguese: countryNamePortuguese,
+    abv: abv,
+    ibu: ibu,
+    vessels: vessels,
+    propertyTags: propertyTags,
+    descriptionEnglish: descriptionEnglish,
+    descriptionPortuguese: descriptionPortuguese,
+    imageName: imageName,
   );
 }

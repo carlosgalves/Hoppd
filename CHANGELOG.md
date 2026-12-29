@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+- Anyone can open a verified beer and read its names, photo, breweries, family and style, ABV, IBU, country, vessels, property tags and description.
+
 ## [0.2.0] - 2026-12-29
 
 - Search finds verified beers and breweries by any part of their names. Results show while typing, as All, Beers or Breweries, in the same list or grid as Home.

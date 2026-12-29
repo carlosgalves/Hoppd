@@ -71,8 +71,26 @@
   "addMenuRateBeer": "Classificar uma cerveja",
   "addMenuAddBeer": "Adicionar uma cerveja em falta",
   "addMenuScanBeer": "Ler um código de barras",
-  "beerPlaceholderTitle": "Cerveja",
-  "beerPlaceholderOpen": "Abrir uma cerveja",
+  "beerTitle": "Cerveja",
+  "beerLoading": "A carregar a cerveja",
+  "beerFailedTitle": "Não foi possível carregar a cerveja",
+  "beerFailedMessage": "Verifique a ligação e tente novamente.",
+  "beerNotAvailableTitle": "Esta cerveja não está disponível",
+  "beerNotAvailableMessage": "A ligação pode estar errada, ou a cerveja pode já não estar no Hoppd.",
+  "beerSearchBeers": "Pesquisar cervejas",
+  "beerClose": "Fechar",
+  "beerAbv": "Teor alcoólico",
+  "beerIbu": "IBU",
+  "beerCountry": "País",
+  "beerVessels": "Recipientes",
+  "beerTags": "Etiquetas",
+  "beerBrewedWith": "{brewery} com {collaborators}",
+  "@beerBrewedWith": {
+    "placeholders": {
+      "brewery": { "type": "String" },
+      "collaborators": { "type": "String" }
+    }
+  },
   "homeAllBeers": "Todas as cervejas",
   "homeBeerCount": "{count, plural, =1{1 cerveja} other{{count} cervejas}}",
   "@homeBeerCount": {

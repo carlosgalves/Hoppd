@@ -1,14 +1,19 @@
 import 'package:domain/core.dart';
 import 'package:domain/src/catalog/catalog_beer.dart';
+import 'package:domain/src/catalog/catalog_beer_detail.dart';
 import 'package:domain/src/catalog/catalog_brewery.dart';
 
-/// Reads verified beers for Home and Search.
+/// Reads verified beers for Home, Search and a beer's page.
 abstract class CatalogRepository {
   /// The next page after [afterName] and [afterId], or the first page.
   Future<Result<CatalogBeerPage>> listVerifiedBeers({
     String? afterName,
     String? afterId,
   });
+
+  /// One verified beer. Missing, pending, rejected and invalid IDs are
+  /// [NotFound], including a User's own pending or rejected beer.
+  Future<Result<CatalogBeerDetail>> getVerifiedBeer(String id);
 
   /// Matching verified beers, best match first, in pages of 30.
   Future<Result<CatalogBeerPage>> searchVerifiedBeers({

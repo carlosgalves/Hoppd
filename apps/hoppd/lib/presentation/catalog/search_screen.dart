@@ -9,12 +9,15 @@ import 'package:go_router/go_router.dart';
 import 'package:hoppd/app/config.dart';
 import 'package:hoppd/app/failure_messages.dart';
 import 'package:hoppd/l10n/generated/app_localizations.dart';
+import 'package:hoppd/presentation/catalog/beer_numbers.dart';
 import 'package:hoppd/presentation/catalog/home_screen.dart';
 import 'package:hoppd/presentation/catalog/search_bloc.dart';
 
-/// Search: verified beers and breweries by name (UC-CAT-01, 1f).
-class SearchScreen extends StatelessWidget {
-  const new({super.key});
+/// Keeps one search for the results and for the beer opened beside them.
+class SearchScope extends StatelessWidget {
+  const new({required this.child, super.key});
+
+  final Widget child;
 
   @override
   Widget build(BuildContext context) {
@@ -24,20 +27,27 @@ class SearchScreen extends StatelessWidget {
         catalog: context.read<CatalogRepository>(),
         views: context.read<CatalogViewStore>(),
       )..add(SearchStarted(isWide: _isWide(width))),
-      child: const _SearchView(),
+      child: child,
     );
   }
 }
 
-class _SearchView extends StatefulWidget {
-  const new();
+/// Search: verified beers and breweries by name (UC-CAT-01, 1f). It needs a
+/// [SearchScope] above it.
+class SearchScreen extends StatefulWidget {
+  const new({this.besideOpenBeer = false, super.key});
+
+  /// When a beer is open beside the results, they are one column of low cards.
+  final bool besideOpenBeer;
 
   @override
-  State<_SearchView> createState() => _SearchViewState();
+  State<SearchScreen> createState() => _SearchScreenState();
 }
 
-class _SearchViewState extends State<_SearchView> {
-  final _text = TextEditingController();
+class _SearchScreenState extends State<SearchScreen> {
+  late final _text = TextEditingController(
+    text: context.read<SearchBloc>().state.query,
+  );
   bool? _wasWide;
 
   @override
@@ -50,6 +60,8 @@ class _SearchViewState extends State<_SearchView> {
     }
     _wasWide = isWide;
   }
+
+  bool get _isShown => ModalRoute.of(context)?.isCurrent ?? true;
 
   @override
   void dispose() {
@@ -73,12 +85,21 @@ class _SearchViewState extends State<_SearchView> {
                     (previous is! SearchLoaded ||
                         previous.breweryToOpen != current.breweryToOpen))),
         listener: (context, state) {
+          // The results under an open beer hear the same search.
+          if (!_isShown) return;
           final loaded = state as SearchLoaded;
           context.read<SearchBloc>().add(const SearchPlaceOpened());
           // Pushed, not gone to, so that they open over the results.
           final beerId = loaded.beerToOpen;
           if (beerId != null) {
-            unawaited(context.push('/beers/$beerId'));
+            final address = '/beers/$beerId';
+            // Beside an open beer, the new one takes its place, so that Close
+            // still returns to the results.
+            if (widget.besideOpenBeer) {
+              context.replace(address);
+            } else {
+              unawaited(context.push(address));
+            }
             return;
           }
           final breweryId = loaded.breweryToOpen;
@@ -101,7 +122,13 @@ class _SearchViewState extends State<_SearchView> {
               ),
               SizedBox(height: HoppdSpacing.of(context).space16),
               Expanded(
-                child: BlocBuilder<SearchBloc, SearchState>(
+                child: BlocConsumer<SearchBloc, SearchState>(
+                  listenWhen: (previous, current) =>
+                      previous.query != current.query,
+                  // Typed beside an open beer: the results under it follow.
+                  listener: (context, state) {
+                    if (!_isShown) _text.text = state.query;
+                  },
                   builder: (context, state) {
                     return switch (state) {
                       SearchBeforeTyping() => HoppdNothingToShow(
@@ -131,6 +158,7 @@ class _SearchViewState extends State<_SearchView> {
                       SearchLoaded() => _LoadedSearch(
                         state: state,
                         width: width,
+                        besideOpenBeer: widget.besideOpenBeer,
                       ),
                     };
                   },
@@ -144,7 +172,8 @@ class _SearchViewState extends State<_SearchView> {
 
     // Nested beer and brewery pages sit above Search. Reading isCurrent
     // rebuilds this screen when it is shown again, so the tab title returns.
-    if (ModalRoute.of(context)?.isCurrent ?? true) {
+    // Beside an open beer, the title is the beer's.
+    if (!widget.besideOpenBeer && (ModalRoute.of(context)?.isCurrent ?? true)) {
       return Title(
         title: l10n.navigationSearch,
         color: HoppdColors.of(context).text,
@@ -156,10 +185,15 @@ class _SearchViewState extends State<_SearchView> {
 }
 
 class _LoadedSearch extends StatelessWidget {
-  const new({required this.state, required this.width});
+  const new({
+    required this.state,
+    required this.width,
+    required this.besideOpenBeer,
+  });
 
   final SearchLoaded state;
   final double width;
+  final bool besideOpenBeer;
 
   @override
   Widget build(BuildContext context) {
@@ -280,6 +314,7 @@ class _LoadedSearch extends StatelessWidget {
                 language: language,
                 config: config,
                 underAll: state.kind == CatalogSearchKind.all,
+                besideOpenBeer: besideOpenBeer,
               ),
             ),
           ],
@@ -358,6 +393,7 @@ class _SearchBeerSliver extends StatelessWidget {
     required this.language,
     required this.config,
     required this.underAll,
+    required this.besideOpenBeer,
   });
 
   final List<CatalogBeer> beers;
@@ -366,16 +402,21 @@ class _SearchBeerSliver extends StatelessWidget {
   final String language;
   final Config? config;
   final bool underAll;
+  final bool besideOpenBeer;
 
   @override
   Widget build(BuildContext context) {
-    final columns = searchColumnCount(
-      width: width,
-      view: view,
-      textScale: MediaQuery.textScalerOf(context).scale(1),
-      underAll: underAll,
-    );
-    final form = homeCardForm(width: width, view: view);
+    final columns = besideOpenBeer
+        ? 1
+        : searchColumnCount(
+            width: width,
+            view: view,
+            textScale: MediaQuery.textScalerOf(context).scale(1),
+            underAll: underAll,
+          );
+    final form = besideOpenBeer
+        ? HoppdBeerCardForm.low
+        : homeCardForm(width: width, view: view);
     final spacing = HoppdSpacing.of(context);
 
     Widget card(CatalogBeer beer) {
@@ -387,7 +428,7 @@ class _SearchBeerSliver extends StatelessWidget {
             ? null
             : beer.classification(language),
         family: beer.classification(language),
-        abv: _abvLabel(beer.abv),
+        abv: formatAbv(beer.abv, language),
         countryCode: beer.countryCode.toLowerCase(),
         country: beer.countryName(language),
         image: _beerImage(beer, config),
@@ -446,13 +487,6 @@ int searchColumnCount({
 bool _isWide(double width) {
   final size = HoppdWindow.sizeOf(width);
   return size == HoppdWindowSize.expanded || size == HoppdWindowSize.large;
-}
-
-String _abvLabel(double abv) {
-  final text = abv == abv.roundToDouble()
-      ? abv.toInt().toString()
-      : abv.toString();
-  return '$text%';
 }
 
 ImageProvider? _beerImage(CatalogBeer beer, Config? config) {

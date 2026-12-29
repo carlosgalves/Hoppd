@@ -6,6 +6,8 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Unreleased]
 
+- Qualquer pessoa pode abrir uma cerveja verificada e ler os nomes, a fotografia, as cervejeiras, a família e o estilo, o teor alcoólico, o IBU, o país, os recipientes, as etiquetas e a descrição.
+
 ## [0.2.0] - 2026-12-29
 
 - A pesquisa encontra cervejas e cervejeiras verificadas por qualquer parte do nome. Os resultados aparecem enquanto se escreve, em Tudo, Cervejas ou Cervejeiras, na mesma lista ou grelha do Início.

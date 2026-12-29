@@ -71,8 +71,26 @@
   "addMenuRateBeer": "Rate a beer",
   "addMenuAddBeer": "Add a missing beer",
   "addMenuScanBeer": "Scan a beer",
-  "beerPlaceholderTitle": "Beer",
-  "beerPlaceholderOpen": "Open a beer",
+  "beerTitle": "Beer",
+  "beerLoading": "Loading the beer",
+  "beerFailedTitle": "The beer couldn't be loaded",
+  "beerFailedMessage": "Check the connection, then try again.",
+  "beerNotAvailableTitle": "This beer isn't available",
+  "beerNotAvailableMessage": "The link may be wrong, or the beer may no longer be in Hoppd.",
+  "beerSearchBeers": "Search beers",
+  "beerClose": "Close",
+  "beerAbv": "ABV",
+  "beerIbu": "IBU",
+  "beerCountry": "Country",
+  "beerVessels": "Vessels",
+  "beerTags": "Tags",
+  "beerBrewedWith": "{brewery} with {collaborators}",
+  "@beerBrewedWith": {
+    "placeholders": {
+      "brewery": { "type": "String" },
+      "collaborators": { "type": "String" }
+    }
+  },
   "homeAllBeers": "All beers",
   "homeBeerCount": "{count, plural, =1{1 beer} other{{count} beers}}",
   "@homeBeerCount": {

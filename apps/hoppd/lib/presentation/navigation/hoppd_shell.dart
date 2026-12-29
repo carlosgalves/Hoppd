@@ -127,7 +127,9 @@ class _HoppdShellState extends State<HoppdShell> {
     final size = HoppdWindow.sizeOf(width);
     final destinations = _destinations(l10n);
     final currentIndex = widget.navigationShell.currentIndex;
-    final nestedOnPhone = _isNested && size == HoppdWindowSize.compact;
+    final nestedOnPhone =
+        _isNested &&
+        (size == HoppdWindowSize.compact || size == HoppdWindowSize.medium);
     final phoneBar = size == HoppdWindowSize.compact && !nestedOnPhone;
 
     Widget navigation;
@@ -181,6 +183,32 @@ class _HoppdShellState extends State<HoppdShell> {
           ],
         );
       case HoppdWindowSize.medium:
+        body = Row(
+          children: [
+            HoppdNavigationRail(
+              destinations: destinations,
+              currentIndex: currentIndex,
+              onDestinationSelected: _selectPlace,
+              addButton: _addButton(l10n, HoppdAddButtonSize.phone),
+            ),
+            Expanded(
+              child: Column(
+                children: [
+                  if (nestedOnPhone)
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: IconButton(
+                        tooltip: l10n.commonBack,
+                        onPressed: _goBack,
+                        icon: const Icon(Icons.arrow_back),
+                      ),
+                    ),
+                  Expanded(child: widget.navigationShell),
+                ],
+              ),
+            ),
+          ],
+        );
       case HoppdWindowSize.expanded:
         body = Row(
           children: [

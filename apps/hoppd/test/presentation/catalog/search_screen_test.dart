@@ -33,7 +33,10 @@ Future<void> _pumpSearch(
   final router = GoRouter(
     initialLocation: '/search',
     routes: [
-      GoRoute(path: '/search', builder: (_, _) => const SearchScreen()),
+      GoRoute(
+        path: '/search',
+        builder: (_, _) => const SearchScope(child: SearchScreen()),
+      ),
       GoRoute(
         path: '/beers/:beerId',
         builder: (context, state) =>
@@ -454,8 +457,9 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('Bock Damm'));
       await tester.pumpAndSettle();
-      expect(find.text('Beer beer-1'), findsOneWidget);
-      final beerContext = tester.element(find.text('Beer beer-1'));
+      expect(find.byType(BeerScreen), findsOneWidget);
+      expect(find.text('Bock Damm'), findsOneWidget);
+      final beerContext = tester.element(find.byType(BeerScreen));
       expect(
         GoRouter.of(beerContext).routeInformationProvider.value.uri.path,
         '/beers/beer-1',

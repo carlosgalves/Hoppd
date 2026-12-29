@@ -106,6 +106,70 @@ void main() {
     expect(names, sorted);
   });
 
+  test('the remote repository reads one verified beer, with its details, from a real local Supabase', () async {
+    final result = await catalog.getVerifiedBeer(
+      '30000000-0000-4000-8000-000000000003',
+    );
+    expect(result, isA<Ok<CatalogBeerDetail>>());
+    final beer = (result as Ok<CatalogBeerDetail>).value;
+    expect(beer.displayName, 'Shared Saison');
+    expect(beer.originalName, 'Saison Commune');
+    expect(beer.brewery.displayName, 'Hill Farmhouse');
+    expect(
+      beer.collaborators.map((brewery) => brewery.displayName),
+      contains('North Pier Brewing'),
+    );
+    expect(beer.familyNameEnglish, 'Belgian Ale');
+    expect(beer.styleNameEnglish, 'Saison');
+    expect(beer.countryCode, 'BE');
+    expect(beer.abv, 6.1);
+    expect(beer.ibu, 24);
+    expect(
+      beer.vessels.map((vessel) => vessel.nameEnglish),
+      contains('Bottle'),
+    );
+    expect(beer.descriptionEnglish, 'Brewed together by two farmhouses.');
+    expect(beer.displayName, isNot('Farmhouse Twin'));
+    expect(beer.originalName, isNot('Farmhouse Twin'));
+    expect(beer.descriptionEnglish, isNot(contains('Farmhouse Twin')));
+  });
+
+  test('the remote repository treats a missing, pending or rejected beer as not found', () async {
+    expect(
+      await catalog.getVerifiedBeer('30000000-0000-4000-8000-000000009999'),
+      isA<Failed<CatalogBeerDetail>>().having(
+        (result) => result.failure,
+        'failure',
+        isA<NotFound>(),
+      ),
+    );
+    expect(
+      await catalog.getVerifiedBeer('not-a-beer'),
+      isA<Failed<CatalogBeerDetail>>().having(
+        (result) => result.failure,
+        'failure',
+        isA<NotFound>(),
+      ),
+    );
+
+    expect(
+      await catalog.getVerifiedBeer('30000000-0000-4000-8000-000000000006'),
+      isA<Failed<CatalogBeerDetail>>().having(
+        (result) => result.failure,
+        'failure',
+        isA<NotFound>(),
+      ),
+    );
+    expect(
+      await catalog.getVerifiedBeer('30000000-0000-4000-8000-000000000007'),
+      isA<Failed<CatalogBeerDetail>>().having(
+        (result) => result.failure,
+        'failure',
+        isA<NotFound>(),
+      ),
+    );
+  });
+
   test('the remote repository searches beers and breweries from a real local Supabase', () async {
     final beers = await catalog.searchVerifiedBeers(query: 'pils');
     expect(beers, isA<Ok<CatalogBeerPage>>());

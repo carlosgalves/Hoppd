@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import 'package:hoppd/app/app.dart';
 import 'package:hoppd/app/config.dart';
 import 'package:hoppd/app/router.dart';
+import 'package:hoppd/presentation/catalog/beer_screen.dart';
 import 'package:test_support/test_support.dart';
 
 final _catalog = FakeCatalogRepository(
@@ -265,7 +266,8 @@ void main() {
       await tester.tap(find.text('Pier Pils'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Beer beer-1'), findsOneWidget);
+      expect(find.text('Pier Pils'), findsWidgets);
+      expect(find.text('North Pier Brewing'), findsWidgets);
       expect(find.byType(HoppdNavigationBar), findsNothing);
       expect(find.byTooltip('Back'), findsOneWidget);
 
@@ -292,9 +294,9 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('Pier Pils'));
       await tester.pumpAndSettle();
-      expect(find.text('Beer beer-1'), findsOneWidget);
+      expect(find.byType(BeerScreen), findsOneWidget);
       expect(find.byType(HoppdNavigationBar), findsNothing);
-      expect(_address(tester, find.text('Beer beer-1')), '/beers/beer-1');
+      expect(_address(tester, find.byType(BeerScreen)), '/beers/beer-1');
 
       await tester.tap(find.byTooltip('Back'));
       await tester.pumpAndSettle();
@@ -384,7 +386,7 @@ void main() {
         (_) {},
       );
       await tester.pumpAndSettle();
-      expect(find.text('Beer beer-1'), findsNothing);
+      expect(find.byType(BeerScreen), findsNothing);
       expect(find.text('Pier'), findsOneWidget);
       expect(find.text('Pier Pils'), findsOneWidget);
     },

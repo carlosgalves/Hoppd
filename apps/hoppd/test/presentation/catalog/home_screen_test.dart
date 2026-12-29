@@ -187,7 +187,8 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Pier Pils'));
     await tester.pumpAndSettle();
-    expect(find.text('Beer beer-1'), findsOneWidget);
+    expect(find.text('Pier Pils'), findsWidgets);
+    expect(find.text('North Pier Brewing'), findsWidgets);
   });
 
   testWidgets('R-CAT-05: Portuguese names show when they exist', (

@@ -69,6 +69,26 @@ void main() {
     expect(pauses, const [Duration(seconds: 1)]);
   });
 
+  test("a beer's page the server refuses is unexpected, with a reference, after two more tries", () async {
+    failures = 100;
+    final result = await catalog.getVerifiedBeer(
+      '30000000-0000-4000-8000-000000000001',
+    );
+    expect(
+      (result as Failed<CatalogBeerDetail>).failure,
+      const Unexpected(reference: '7F3A-21'),
+    );
+    expect(requests, 3);
+  });
+
+  test("a beer that isn't there is not found, without trying again", () async {
+    final result = await catalog.getVerifiedBeer(
+      '30000000-0000-4000-8000-000000000001',
+    );
+    expect((result as Failed<CatalogBeerDetail>).failure, const NotFound());
+    expect(requests, 1);
+  });
+
   test(
     'without a connection, it is no connection after two more tries',
     () async {
