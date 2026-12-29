@@ -63,7 +63,7 @@ If `main` moved meanwhile, update the branch first. Two migrations written at th
 |---|---|---|---|
 | **Dart** | Formatting, lints, imports, generated files, and translations in both languages | ✓ | ✓ |
 | **Dart tests** | All packages and both apps, except tests that need Supabase | ✓ | ✓ |
-| **Server** | Every migration on an empty database and on seed data, database linters, pgTAP and Edge Functions. Dart tests that need Supabase wait for the first such test | ✓ | ✓ |
+| **Server** | Every migration on an empty database and on seed data, database linters, pgTAP, Edge Functions, and the Dart tests that need Supabase | ✓ | ✓ |
 | **Web** | A release build of the app and the Backoffice. The main flows in Chrome wait for the first `integration_test` | ✓ | ✓ |
 | **Security** | Secrets, vulnerable packages, workflows and shell scripts | ✓ | ✓ |
 | **Docs** | Links between files in the repository, and that both changelogs have the same versions and number of entries | ✓ | ✓ |

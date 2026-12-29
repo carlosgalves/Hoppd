@@ -129,7 +129,7 @@ installed_zizmor() {
 }
 
 echo "Checking tools"
-if runs dart || runs dart-tests || runs web; then
+if runs dart || runs dart-tests || runs server || runs web; then
   require_tool "Flutter" flutter "${flutter_version}" installed_flutter || true
 fi
 if runs dart || runs dart-tests || runs server || runs web || runs security ||
@@ -286,6 +286,9 @@ if runs dart-tests; then
     if [[ "${name}" == "design_system" ]]; then
       extra=("${golden_args[@]}")
     fi
+    if [[ "${name}" == "data_remote" ]]; then
+      extra=(--exclude-tags supabase)
+    fi
     if ! (
       cd "${package_dir}"
       flutter test --coverage --coverage-path="${coverage_dir}/${name}.info" "${extra[@]}"
@@ -368,6 +371,14 @@ if runs server; then
       elif ! supabase db advisors --fail-on warn >/dev/null; then
         warn "Database advisor warnings"
       fi
+    fi
+
+    echo "Dart tests that need Supabase"
+    if ! (
+      cd packages/data/remote
+      flutter test --tags supabase
+    ); then
+      fail "Dart tests that need Supabase"
     fi
   fi
 
