@@ -33,6 +33,7 @@ Future<void> _pumpApp(
   double textScale = 1,
   bool canAdd = false,
   bool? canScan,
+  FakeCatalogRepository? catalog,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -51,12 +52,15 @@ Future<void> _pumpApp(
       key: UniqueKey(),
       settings: _ready,
       router: createRouter(canAdd: canAdd, canScan: canScan),
-      catalog: _catalog,
+      catalog: catalog ?? _catalog,
       catalogViews: _views,
     ),
   );
   await tester.pumpAndSettle();
 }
+
+String _address(WidgetTester tester, Finder page) =>
+    GoRouter.of(tester.element(page)).routeInformationProvider.value.uri.path;
 
 bool _focusedNav(String label) {
   final context = FocusManager.instance.primaryFocus?.context;
@@ -290,6 +294,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Beer beer-1'), findsOneWidget);
       expect(find.byType(HoppdNavigationBar), findsNothing);
+      expect(_address(tester, find.text('Beer beer-1')), '/beers/beer-1');
 
       await tester.tap(find.byTooltip('Back'));
       await tester.pumpAndSettle();
@@ -302,6 +307,142 @@ void main() {
             .uri
             .path,
         '/search',
+      );
+    },
+  );
+
+  testWidgets(
+    'a brewery opens at its own address, from Search and from a link, and back shows Search',
+    (tester) async {
+      final catalog = FakeCatalogRepository(
+        breweries: [
+          fakeCatalogBrewery(id: 'brewery-1', displayName: 'Bock House'),
+        ],
+      );
+      await _pumpApp(tester, catalog: catalog);
+      await tester.tap(find.text('Search').last);
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), 'bock');
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Bock House'));
+      await tester.pumpAndSettle();
+      final page = find.text('Brewery brewery-1');
+      expect(_address(tester, page), '/breweries/brewery-1');
+      expect(find.byType(HoppdNavigationBar), findsNothing);
+
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.text('bock'), findsOneWidget);
+      expect(find.text('Bock House'), findsOneWidget);
+
+      await _pumpApp(tester, catalog: catalog);
+      GoRouter.of(tester.element(find.text('Home').last))
+          .go('/breweries/brewery-1');
+      await tester.pumpAndSettle();
+      expect(page, findsOneWidget);
+      await tester.tap(find.byTooltip('Back'));
+      await tester.pumpAndSettle();
+      expect(find.text('Find a beer or a brewery'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    "the browser shows a beer's address, and its Back button returns to the results",
+    (tester) async {
+      final reported = <Map<Object?, Object?>>[];
+      final messenger = tester.binding.defaultBinaryMessenger
+        ..setMockMethodCallHandler(SystemChannels.navigation, (call) async {
+          if (call.method == 'routeInformationUpdated') {
+            reported.add(call.arguments as Map<Object?, Object?>);
+          }
+          return null;
+        });
+      addTearDown(
+        () =>
+            messenger.setMockMethodCallHandler(SystemChannels.navigation, null),
+      );
+      await _pumpApp(tester);
+      await tester.tap(find.text('Search').last);
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), 'Pier');
+      await tester.pumpAndSettle();
+      final search = reported.last;
+      expect(search['uri'], '/search');
+
+      await tester.tap(find.text('Pier Pils'));
+      await tester.pumpAndSettle();
+      expect(reported.last['uri'], '/beers/beer-1');
+
+      await messenger.handlePlatformMessage(
+        SystemChannels.navigation.name,
+        SystemChannels.navigation.codec.encodeMethodCall(
+          MethodCall('pushRouteInformation', {
+            'location': search['uri'],
+            'state': search['state'],
+          }),
+        ),
+        (_) {},
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Beer beer-1'), findsNothing);
+      expect(find.text('Pier'), findsOneWidget);
+      expect(find.text('Pier Pils'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'R-CAT-52: leaving Search and returning keeps the text, the kind, the view and the scroll position',
+    (tester) async {
+      await _pumpApp(
+        tester,
+        catalog: FakeCatalogRepository(
+          beers: [
+            for (var i = 1; i <= 20; i++)
+              fakeCatalogBeer(id: 'beer-$i', displayName: 'Scroll beer $i'),
+          ],
+        ),
+      );
+      await tester.tap(find.text('Search').last);
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), 'scroll');
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Beers (20)'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.bySemanticsLabel('Show as grid'));
+      await tester.pumpAndSettle();
+      final results = find.byKey(const PageStorageKey('search-results'));
+      await tester.drag(results, const Offset(0, -900));
+      await tester.pumpAndSettle();
+      double scrolled() => tester
+          .state<ScrollableState>(
+            find
+                .descendant(of: results, matching: find.byType(Scrollable))
+                .first,
+          )
+          .position
+          .pixels;
+      final before = scrolled();
+      expect(before, greaterThan(0));
+
+      await tester.tap(find.text('Home').last);
+      await tester.pumpAndSettle();
+      expect(results, findsNothing);
+      await tester.tap(find.text('Search').last);
+      await tester.pumpAndSettle();
+
+      expect(find.text('scroll'), findsOneWidget);
+      expect(scrolled(), before);
+      expect(
+        tester.widget<HoppdBeerCard>(find.byType(HoppdBeerCard).first).form,
+        HoppdBeerCardForm.small,
+      );
+      await tester.drag(results, const Offset(0, 2000));
+      await tester.pumpAndSettle();
+      expect(
+        tester
+            .widget<HoppdChoice>(find.widgetWithText(HoppdChoice, 'Beers (20)'))
+            .isChosen,
+        isTrue,
       );
     },
   );

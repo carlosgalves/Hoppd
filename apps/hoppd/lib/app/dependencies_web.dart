@@ -1,6 +1,7 @@
 import 'package:data_remote/data_remote.dart';
 import 'package:hoppd/app/config.dart';
 import 'package:hoppd/app/dependencies.dart';
+import 'package:hoppd/app/new_reference.dart';
 import 'package:hoppd/device/preferences.dart';
 
 /// Creates the web app's dependencies. Does not import `data_local`.
@@ -13,10 +14,10 @@ Future<Dependencies> createDependencies(Config config) async {
     apiClient: ApiClient(
       transport: const _UnimplementedTransport(),
       wait: Future<void>.delayed,
-      newReference: () => '0000-00',
+      newReference: newReference,
     ),
     accounts: RemoteAccountRepository(remoteClient),
-    catalog: RemoteCatalogRepository(remoteClient),
+    catalog: RemoteCatalogRepository(remoteClient, newReference: newReference),
     catalogViews: await DeviceCatalogViewStore.open(),
   );
 }

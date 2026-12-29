@@ -9,10 +9,14 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 class RemoteCatalogRepository implements CatalogRepository {
   RemoteCatalogRepository(
     this._client, {
+    required this.newReference,
     Future<void> Function(Duration duration)? wait,
   }) : _wait = wait ?? Future<void>.delayed;
 
   final SupabaseClient _client;
+
+  /// Names an unexpected failure, so that it can be found later.
+  final String Function() newReference;
   final Future<void> Function(Duration duration) _wait;
 
   @override
@@ -120,7 +124,10 @@ class RemoteCatalogRepository implements CatalogRepository {
       } on TimeoutException {
         if (attempt >= 2) return const Failed(NoConnection());
       } on PostgrestException {
-        return const Failed(NoConnection());
+        // The server answered, so this isn't the connection (ADR 0015).
+        if (attempt >= 2) {
+          return Failed(Unexpected(reference: newReference()));
+        }
       } on Exception {
         if (attempt >= 2) return const Failed(NoConnection());
       }

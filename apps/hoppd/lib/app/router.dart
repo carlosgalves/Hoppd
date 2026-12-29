@@ -16,6 +16,9 @@ GoRouter createRouter({
   bool canAdd = hoppdCanAdd,
   bool? canScan,
 }) {
+  // Search pushes `/beers/<id>` over its results. Without this, the browser
+  // would keep showing `/search`.
+  GoRouter.optionURLReflectsImperativeAPIs = true;
   return GoRouter(
     routes: [
       StatefulShellRoute.indexedStack(
@@ -48,19 +51,12 @@ GoRouter createRouter({
               GoRoute(
                 path: '/search',
                 builder: (context, state) => const SearchScreen(),
-                routes: [
-                  GoRoute(
-                    path: 'beers/:beerId',
-                    builder: (context, state) =>
-                        BeerScreen(beerId: state.pathParameters['beerId']!),
-                  ),
-                  GoRoute(
-                    path: 'breweries/:breweryId',
-                    builder: (context, state) => BreweryScreen(
-                      breweryId: state.pathParameters['breweryId']!,
-                    ),
-                  ),
-                ],
+              ),
+              GoRoute(
+                path: '/breweries/:breweryId',
+                builder: (context, state) => BreweryScreen(
+                  breweryId: state.pathParameters['breweryId']!,
+                ),
               ),
             ],
           ),

@@ -68,7 +68,7 @@ class FakeAccountRepository implements AccountRepository {
     )) {
       return const Failed(BreaksRule(code: 'username_taken'));
     }
-    setSession(const Session(userId: 'user-1', isAdmin: false));
+    setSession(Session(userId: 'user-1', isAdmin: false, email: email));
     passwords[email.toLowerCase()] = password;
     return const Ok(null);
   }
@@ -90,6 +90,7 @@ class FakeAccountRepository implements AccountRepository {
         isAdmin: adminEmails.any(
           (value) => value.toLowerCase() == email.toLowerCase(),
         ),
+        email: email,
       ),
     );
     return const Ok(null);

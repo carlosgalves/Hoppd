@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:design_system/design_system.dart';
 import 'package:domain/catalog.dart';
 import 'package:domain/core.dart';
@@ -39,6 +41,17 @@ class _SearchViewState extends State<_SearchView> {
   bool? _wasWide;
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final isWide = _isWide(MediaQuery.sizeOf(context).width);
+    // SearchStarted already carries the first width.
+    if (_wasWide != null && _wasWide != isWide) {
+      context.read<SearchBloc>().add(SearchWindowChanged(isWide: isWide));
+    }
+    _wasWide = isWide;
+  }
+
+  @override
   void dispose() {
     _text.dispose();
     super.dispose();
@@ -48,11 +61,6 @@ class _SearchViewState extends State<_SearchView> {
   Widget build(BuildContext context) {
     final width = MediaQuery.sizeOf(context).width;
     final l10n = AppLocalizations.of(context);
-    final isWide = _isWide(width);
-    if (_wasWide != isWide) {
-      _wasWide = isWide;
-      context.read<SearchBloc>().add(SearchWindowChanged(isWide: isWide));
-    }
 
     final page = SafeArea(
       child: BlocListener<SearchBloc, SearchState>(
@@ -67,14 +75,15 @@ class _SearchViewState extends State<_SearchView> {
         listener: (context, state) {
           final loaded = state as SearchLoaded;
           context.read<SearchBloc>().add(const SearchPlaceOpened());
+          // Pushed, not gone to, so that they open over the results.
           final beerId = loaded.beerToOpen;
           if (beerId != null) {
-            context.go('/search/beers/$beerId');
+            unawaited(context.push('/beers/$beerId'));
             return;
           }
           final breweryId = loaded.breweryToOpen;
           if (breweryId != null) {
-            context.go('/search/breweries/$breweryId');
+            unawaited(context.push('/breweries/$breweryId'));
           }
         },
         child: Padding(

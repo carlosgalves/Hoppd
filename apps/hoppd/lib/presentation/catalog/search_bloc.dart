@@ -31,6 +31,10 @@ class SearchBloc extends Bloc<SearchEvent, SearchState> {
   CatalogView? _chosen;
   var _isWide = false;
   var _generation = 0;
+
+  /// The search whose next page is on its way, for each kind.
+  int? _loadingBeersOf;
+  int? _loadingBreweriesOf;
   var _kind = CatalogSearchKind.all;
   var _query = '';
 
@@ -75,12 +79,8 @@ class SearchBloc extends Bloc<SearchEvent, SearchState> {
     _kind = event.kind;
     final current = state;
     if (current is SearchLoaded) {
-      emit(current.copyWith(kind: _kind));
-      if (_kind == CatalogSearchKind.breweries &&
-          current.breweries.length < current.breweryCount &&
-          current.breweries.length <= catalogSearchBreweryPreview) {
-        await _loadMoreBreweries(emit, replace: true);
-      }
+      emit(current.copyWith(kind: _kind, clearLoadMoreFailure: true));
+      await _replaceBreweryPreview(emit);
       return;
     }
     emit(_withKind(current, _kind));
@@ -161,7 +161,9 @@ class SearchBloc extends Bloc<SearchEvent, SearchState> {
     }
     final breweries = await _catalog.searchVerifiedBreweries(
       query: query,
-      limit: catalogSearchBreweryPreview,
+      limit: _kind == CatalogSearchKind.breweries
+          ? catalogPageSize
+          : catalogSearchBreweryPreview,
     );
     if (generation != _generation) return;
     if (breweries is Failed<CatalogBreweryPage>) {
@@ -181,11 +183,19 @@ class SearchBloc extends Bloc<SearchEvent, SearchState> {
       emit(SearchNothingFound(view: _view, query: _query, kind: _kind));
       return;
     }
+    // R-CAT-54: a kind without matches isn't shown, so All shows the other one.
+    // The choice is kept for the next search.
+    final hasMatches = switch (_kind) {
+      CatalogSearchKind.all => true,
+      CatalogSearchKind.beers => beerPage.totalCount > 0,
+      CatalogSearchKind.breweries => breweryPage.totalCount > 0,
+    };
+    final shownKind = hasMatches ? _kind : CatalogSearchKind.all;
     emit(
       SearchLoaded(
         view: _view,
         query: _query,
-        kind: _kind,
+        kind: shownKind,
         beers: beerPage.beers,
         breweries: breweryPage.breweries,
         beerCount: beerPage.totalCount,
@@ -194,16 +204,33 @@ class SearchBloc extends Bloc<SearchEvent, SearchState> {
         hasMoreBreweries: breweryPage.totalCount > breweryPage.breweries.length,
       ),
     );
+    // Breweries may have been chosen after its preview was asked for.
+    await _replaceBreweryPreview(emit);
   }
 
   Future<void> _loadMore(Emitter<SearchState> emit) async {
     final current = state;
-    if (current is! SearchLoaded || current.isLoadingMore) return;
+    if (current is! SearchLoaded) return;
     if (current.kind == CatalogSearchKind.breweries) {
       await _loadMoreBreweries(emit);
+    } else {
+      await _loadMoreBeers(emit);
+    }
+  }
+
+  // Events run at the same time, so the text, the kind or the view may change
+  // while a page is on its way. The page is added to the state of that moment,
+  // or dropped if there is a newer search.
+
+  Future<void> _loadMoreBeers(Emitter<SearchState> emit) async {
+    final current = state;
+    final generation = _generation;
+    if (current is! SearchLoaded ||
+        !current.hasMoreBeers ||
+        _loadingBeersOf == generation) {
       return;
     }
-    if (!current.hasMoreBeers) return;
+    _loadingBeersOf = generation;
     emit(current.copyWith(isLoadingMore: true, clearLoadMoreFailure: true));
     final last = current.beers.last;
     final result = await _catalog.searchVerifiedBeers(
@@ -212,56 +239,88 @@ class SearchBloc extends Bloc<SearchEvent, SearchState> {
       afterName: last.displayName,
       afterId: last.id,
     );
+    if (generation != _generation) return;
+    _loadingBeersOf = null;
+    final latest = state;
+    if (latest is! SearchLoaded) return;
+    final isLoadingMore = _loadingBreweriesOf == generation;
     switch (result) {
       case Ok(:final value):
         emit(
-          current.copyWith(
-            beers: [...current.beers, ...value.beers],
+          latest.copyWith(
+            beers: [...latest.beers, ...value.beers],
             beerCount: value.totalCount,
             hasMoreBeers: value.hasMore,
-            isLoadingMore: false,
-            clearLoadMoreFailure: true,
+            isLoadingMore: isLoadingMore,
           ),
         );
       case Failed(:final failure):
-        emit(current.copyWith(isLoadingMore: false, loadMoreFailure: failure));
+        emit(
+          latest.copyWith(
+            isLoadingMore: isLoadingMore,
+            loadMoreFailure: latest.kind == CatalogSearchKind.breweries
+                ? null
+                : failure,
+          ),
+        );
     }
   }
 
-  Future<void> _loadMoreBreweries(
-    Emitter<SearchState> emit, {
-    bool replace = false,
-  }) async {
+  Future<void> _loadMoreBreweries(Emitter<SearchState> emit) async {
     final current = state;
-    if (current is! SearchLoaded) return;
-    if (!replace && (!current.hasMoreBreweries || current.isLoadingMore)) {
+    final generation = _generation;
+    if (current is! SearchLoaded ||
+        !current.hasMoreBreweries ||
+        _loadingBreweriesOf == generation) {
       return;
     }
+    _loadingBreweriesOf = generation;
     emit(current.copyWith(isLoadingMore: true, clearLoadMoreFailure: true));
-    final last = replace || current.breweries.isEmpty
-        ? null
-        : current.breweries.last;
+    // All asks only for its preview, so the first whole page replaces it.
+    final isPreview = current.breweries.length <= catalogSearchBreweryPreview;
+    final last = isPreview ? null : current.breweries.last;
     final result = await _catalog.searchVerifiedBreweries(
       query: current.query.trim(),
       afterRank: last?.matchRank,
       afterName: last?.displayName,
       afterId: last?.id,
     );
+    if (generation != _generation) return;
+    _loadingBreweriesOf = null;
+    final latest = state;
+    if (latest is! SearchLoaded) return;
+    final isLoadingMore = _loadingBeersOf == generation;
     switch (result) {
       case Ok(:final value):
         emit(
-          current.copyWith(
-            breweries: replace
+          latest.copyWith(
+            breweries: isPreview
                 ? value.breweries
-                : [...current.breweries, ...value.breweries],
+                : [...latest.breweries, ...value.breweries],
             breweryCount: value.totalCount,
             hasMoreBreweries: value.hasMore,
-            isLoadingMore: false,
-            clearLoadMoreFailure: true,
+            isLoadingMore: isLoadingMore,
           ),
         );
       case Failed(:final failure):
-        emit(current.copyWith(isLoadingMore: false, loadMoreFailure: failure));
+        emit(
+          latest.copyWith(
+            isLoadingMore: isLoadingMore,
+            loadMoreFailure: latest.kind == CatalogSearchKind.breweries
+                ? failure
+                : null,
+          ),
+        );
+    }
+  }
+
+  /// Breweries shows pages of 30, and All only a preview.
+  Future<void> _replaceBreweryPreview(Emitter<SearchState> emit) async {
+    final current = state;
+    if (current is SearchLoaded &&
+        current.kind == CatalogSearchKind.breweries &&
+        current.breweries.length <= catalogSearchBreweryPreview) {
+      await _loadMoreBreweries(emit);
     }
   }
 

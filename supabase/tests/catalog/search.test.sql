@@ -1,7 +1,7 @@
 -- Search finds verified beers and breweries by name (R-CAT-32, R-CAT-33).
 
 begin;
-select plan(29);
+select plan(35);
 
 create function pg_temp.add_auth_user(
   p_id uuid,
@@ -334,7 +334,8 @@ insert into public.beers (
 )
 select
   ('35000000-0000-4000-8000-' || lpad(n::text, 12, '0'))::uuid,
-  'Page Search Beer ' || lpad(n::text, 2, '0'),
+  -- Two share each name, so that a page can end between them.
+  'Page Search Beer ' || lpad(((n + 1) / 2)::text, 2, '0'),
   '21000000-0000-4000-8000-000000000009'::uuid,
   families.id,
   countries.id,
@@ -498,8 +499,28 @@ select is_empty(
   'R-CAT-15, R-CAT-16, NFR-01: a visitor is refused pending and rejected breweries'
 );
 
+select is_empty(
+  $$ select id from public.search_verified_beers(p_query => 'Ana Rejected Search Beer') $$,
+  'R-CAT-16: a visitor never finds a rejected beer'
+);
+
+select is_empty(
+  $$ select id from public.search_verified_breweries(p_query => 'Ana Rejected Search Brewery') $$,
+  'R-CAT-16: a visitor never finds a rejected brewery'
+);
+
 reset role;
 select pg_temp.as_user('15000000-0000-4000-8000-000000000001');
+
+select is_empty(
+  $$ select id from public.search_verified_beers(p_query => 'Ana Rejected Search Beer') $$,
+  'R-CAT-16: a User never finds their own rejected beer'
+);
+
+select is_empty(
+  $$ select id from public.search_verified_breweries(p_query => 'Ana Rejected Search Brewery') $$,
+  'R-CAT-16: a User never finds their own rejected brewery'
+);
 
 select is(
   (
@@ -657,7 +678,7 @@ select is_empty(
     intersect
     select id from search_page_two
   $$,
-  'Loading more neither repeats a beer'
+  'Loading more doesn''t repeat a beer'
 );
 
 select results_eq(
@@ -670,7 +691,66 @@ select results_eq(
     union all
     select id from search_page_two
   $$,
-  'Loading more neither skips a beer, including when two share a name'
+  'Loading more doesn''t skip a beer, including when two share a name'
+);
+
+-- Four breweries in pairs that share a name, read in pages of 1.
+insert into public.breweries (id, display_name, country_id, status)
+select
+  ('21000000-0000-4000-8000-' || lpad(n::text, 12, '0'))::uuid,
+  'Paged House ' || (n / 2),
+  countries.id,
+  'verified'
+from generate_series(20, 23) as n
+cross join public.countries
+where countries.code = 'PT';
+
+create temporary table paged_breweries as
+with recursive pages as (
+  select 1 as page, first_page.*
+  from public.search_verified_breweries(
+    p_query => 'paged house',
+    p_limit => 1
+  ) as first_page
+  union all
+  select pages.page + 1, next_page.*
+  from pages
+  cross join lateral public.search_verified_breweries(
+    p_query => 'paged house',
+    p_after_rank => pages.match_rank,
+    p_after_name => pages.display_name,
+    p_after_id => pages.id,
+    p_limit => 1
+  ) as next_page
+  where pages.page < 10
+)
+select page, id, display_name from pages;
+
+select results_eq(
+  $$ select id from paged_breweries order by page $$,
+  $$
+    values
+      ('21000000-0000-4000-8000-000000000020'::uuid),
+      ('21000000-0000-4000-8000-000000000021'::uuid),
+      ('21000000-0000-4000-8000-000000000022'::uuid),
+      ('21000000-0000-4000-8000-000000000023'::uuid)
+  $$,
+  'Loading more neither repeats nor skips a brewery, including when two share a name'
+);
+
+select is(
+  (
+    select count(distinct display_name)::integer
+    from (
+      select display_name from search_page_one where id = (
+        select id from search_page_one offset 2 limit 1
+      )
+      union all
+      (select display_name from search_page_two limit 1)
+    ) as around_the_break
+  ),
+  1,
+  'The page of beers ends between two that share a name'
 );
 
 select ok(

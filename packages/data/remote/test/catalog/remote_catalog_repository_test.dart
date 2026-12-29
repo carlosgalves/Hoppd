@@ -68,7 +68,10 @@ void main() {
         detectSessionInUri: false,
       ),
     );
-    catalog = RemoteCatalogRepository(Supabase.instance.client);
+    catalog = RemoteCatalogRepository(
+      Supabase.instance.client,
+      newReference: () => '7F3A-21',
+    );
   });
 
   test(

@@ -107,7 +107,7 @@ What isn't secret is a GitHub variable. The private `age` key is never on GitHub
 | Environment | Used by | Runs from | Approval | Secrets |
 |---|---|---|---|---|
 | `production` | `release.yml` | Tags `v*` | The maintainer | Supabase access, Cloudflare Pages, Android signing key, and those of `backup` |
-| `version` | `version.yml` | `main` | None, since it runs after every merge | The key of the GitHub App that raises the version |
+| `version` | `version.yml` | `main` | None, since it runs after merges | The key of the GitHub App that raises the version |
 | `backup` | `backup.yml` | `main` | None, since it runs every day | Database connection, access to the images and the R2 bucket |
 
 - A job sees an environment's secrets [only after it is approved](https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments). Checks on pull requests use no environment and no secrets.
@@ -133,7 +133,7 @@ Everything else comes from files in the repository. These can't, or are done onl
 | **Google and Firebase** | The Hoppd email address, with two-factor sign-in and an app password. The Google sign-in clients for web and Android, and the push project |
 | **Sentry** | The organisation, in the EU: this can't be changed later. The uptime and backup monitors. |
 | **Splitwise** | The registered app |
-| **GitHub** | The rulesets ([ADR 0022](../adr/0022-branches-and-pull-requests.md)), the three environments, the version labels, the GitHub App that raises the version, secret scanning and push protection |
+| **GitHub** | The rulesets ([ADR 0022](../adr/0022-branches-and-pull-requests.md)), the three environments, the version labels, the GitHub App that raises the version ([step by step](#the-github-app-that-raises-the-version-step-by-step)), secret scanning and push protection |
 
 ### Production Supabase, step by step
 
@@ -163,6 +163,16 @@ The email server, and a check that a reset email arrives, wait for [issue 358](h
 - **The web address** in `config.toml` is the local one. Once the web app has a public address, production needs its own `site_url`, in a [`[remotes.production]`](https://supabase.com/docs/guides/deployment/branching/configuration) block. Until then, links in production emails lead to localhost.
 - **A job in the database that calls an Edge Function** reads the secret key [from Vault](https://supabase.com/docs/guides/functions/schedule-functions). The key is added by hand with the first such job.
 
+### The GitHub App that raises the version, step by step
+
+Do steps 1 to 4 before `version.yml` first runs. If the environment `version` is missing, [GitHub creates it](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments) without the limit to `main`.
+
+1. **App:** [register it](https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/registering-a-github-app), without a webhook, for this account only. Its repository permissions are Contents: read and write, and Pull requests: read. Create a private key.
+2. **Installation:** install it only in this repository.
+3. **Environment:** create `version`, allow only the branch `main`, and add the secret `VERSION_APP_PRIVATE_KEY`, with the whole key file, and the variable `VERSION_APP_ID`. Then delete the file.
+4. **Ruleset for `main`:** add the app to the bypass list, as "Always allow".
+5. **Required check:** in the same ruleset, require `version-label` from GitHub Actions, once it has run on a pull request.
+
 ## Assumptions to confirm
 
 - At most 20 emails an hour, and 60 sign-ins and session renewals in 5 minutes from one address. The rest are Supabase's defaults.
@@ -183,7 +193,7 @@ The email server, and a check that a reset email arrives, wait for [issue 358](h
 
 - Supabase: [settings as code](https://supabase.com/docs/guides/local-development/config-as-code), [available regions](https://supabase.com/docs/guides/platform/regions), [rate limits](https://supabase.com/docs/guides/auth/rate-limits) and [scheduled functions](https://supabase.com/docs/guides/functions/schedule-functions)
 - [Supabase local development](https://supabase.com/docs/guides/local-development) and [managing environments](https://supabase.com/docs/guides/deployment/managing-environments)
-- [GitHub: deployments and environments](https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments)
+- GitHub: [deployments and environments](https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments), [managing environments](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments) and [registering a GitHub App](https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/registering-a-github-app)
 - Supabase: [Edge Function secrets](https://supabase.com/docs/guides/functions/secrets), [`config.toml`](https://supabase.com/docs/guides/local-development/managing-config) and [Storage access keys](https://supabase.com/docs/guides/storage/s3/authentication)
 - Firebase: [API keys](https://firebase.google.com/docs/projects/api-keys) and [push in Flutter](https://firebase.google.com/docs/cloud-messaging/flutter/client)
 - Cloudflare: [Wrangler's variables](https://developers.cloudflare.com/workers/wrangler/system-environment-variables/) and [R2 tokens](https://developers.cloudflare.com/r2/api/tokens/)

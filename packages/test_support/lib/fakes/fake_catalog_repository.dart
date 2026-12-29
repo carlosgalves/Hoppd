@@ -7,12 +7,16 @@ class FakeCatalogRepository implements CatalogRepository {
     List<CatalogBeer>? beers,
     List<CatalogBrewery>? breweries,
     this.pageSize = catalogPageSize,
+    this.hiddenNames = const {},
   }) : beers = beers ?? [],
        breweries = breweries ?? [];
 
   final List<CatalogBeer> beers;
   final List<CatalogBrewery> breweries;
   final int pageSize;
+
+  /// Original names and aliases by ID. They match, and are never shown.
+  final Map<String, List<String>> hiddenNames;
   Failure? nextFailure;
   Failure? nextLoadMoreFailure;
   int listCalls = 0;
@@ -123,7 +127,10 @@ class FakeCatalogRepository implements CatalogRepository {
 
   bool _matchesBeer(CatalogBeer beer, String query) {
     return _contains(beer.displayName, query) ||
-        _contains(beer.breweryName, query);
+        _contains(beer.breweryName, query) ||
+        (hiddenNames[beer.id] ?? const []).any(
+          (name) => _contains(name, query),
+        );
   }
 
   bool _contains(String value, String query) {

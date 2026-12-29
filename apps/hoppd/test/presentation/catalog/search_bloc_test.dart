@@ -230,4 +230,178 @@ void main() {
       expect(loaded.loadMoreFailure, const NoConnection());
     },
   );
+
+  group('while the next page is on its way', () {
+    late Completer<void> nextPage;
+
+    SearchBloc buildWithPages() {
+      catalog = FakeCatalogRepository(
+        beers: [
+          for (var i = 1; i <= 4; i++)
+            fakeCatalogBeer(id: 'beer-$i', displayName: 'Bock $i'),
+          fakeCatalogBeer(id: 'pils', displayName: 'Pier Pils'),
+        ],
+        breweries: [
+          for (var i = 1; i <= 5; i++)
+            fakeCatalogBrewery(id: 'brewery-$i', displayName: 'Bock House $i'),
+        ],
+        pageSize: 2,
+      );
+      return build();
+    }
+
+    Future<void> askForMore(SearchBloc bloc) async {
+      bloc.add(const SearchStarted(isWide: false));
+      await Future<void>.delayed(Duration.zero);
+      bloc.add(const SearchTextChanged('bock'));
+      await Future<void>.delayed(Duration.zero);
+      nextPage = Completer<void>();
+      catalog.searchGate = CompleterGate()..hold(() => nextPage.future);
+      bloc.add(const SearchMoreAsked());
+      await Future<void>.delayed(Duration.zero);
+      catalog.searchGate = null;
+    }
+
+    blocTest<SearchBloc, SearchState>(
+      'R-CAT-52: a newer search is not replaced by it',
+      build: buildWithPages,
+      act: (bloc) async {
+        await askForMore(bloc);
+        bloc.add(const SearchTextChanged('pils'));
+        await Future<void>.delayed(Duration.zero);
+        nextPage.complete();
+        await Future<void>.delayed(Duration.zero);
+      },
+      verify: (bloc) {
+        final loaded = bloc.state as SearchLoaded;
+        expect(loaded.query, 'pils');
+        expect(loaded.beers.map((beer) => beer.id), ['pils']);
+        expect(loaded.isLoadingMore, isFalse);
+      },
+    );
+
+    blocTest<SearchBloc, SearchState>(
+      'the kind and the view chosen meanwhile stay, and the page is added',
+      build: buildWithPages,
+      act: (bloc) async {
+        await askForMore(bloc);
+        bloc
+          ..add(const SearchKindChosen(CatalogSearchKind.beers))
+          ..add(const SearchViewToggled());
+        await Future<void>.delayed(Duration.zero);
+        nextPage.complete();
+        await Future<void>.delayed(Duration.zero);
+      },
+      verify: (bloc) {
+        final loaded = bloc.state as SearchLoaded;
+        expect(loaded.kind, CatalogSearchKind.beers);
+        expect(loaded.view, CatalogView.grid);
+        expect(loaded.beers.map((beer) => beer.id), [
+          'beer-1',
+          'beer-2',
+          'beer-3',
+          'beer-4',
+        ]);
+        expect(loaded.isLoadingMore, isFalse);
+      },
+    );
+
+    blocTest<SearchBloc, SearchState>(
+      'choosing Breweries loads them too, and neither page is lost',
+      build: buildWithPages,
+      act: (bloc) async {
+        await askForMore(bloc);
+        bloc.add(const SearchKindChosen(CatalogSearchKind.breweries));
+        await Future<void>.delayed(Duration.zero);
+        nextPage.complete();
+        await Future<void>.delayed(Duration.zero);
+      },
+      verify: (bloc) {
+        final loaded = bloc.state as SearchLoaded;
+        expect(loaded.kind, CatalogSearchKind.breweries);
+        expect(loaded.breweries, hasLength(5));
+        expect(loaded.beers, hasLength(4));
+        expect(loaded.isLoadingMore, isFalse);
+      },
+    );
+
+    blocTest<SearchBloc, SearchState>(
+      'when it fails after choosing Breweries, no failure shows there',
+      build: buildWithPages,
+      act: (bloc) async {
+        catalog.nextLoadMoreFailure = const NoConnection();
+        await askForMore(bloc);
+        bloc.add(const SearchKindChosen(CatalogSearchKind.breweries));
+        await Future<void>.delayed(Duration.zero);
+        nextPage.complete();
+        await Future<void>.delayed(Duration.zero);
+      },
+      verify: (bloc) {
+        final loaded = bloc.state as SearchLoaded;
+        expect(loaded.breweries, hasLength(5));
+        expect(loaded.loadMoreFailure, isNull);
+      },
+    );
+  });
+
+  group('Breweries has pages of 30', () {
+    SearchBloc buildWithBreweries() {
+      catalog = FakeCatalogRepository(
+        breweries: [
+          for (var i = 10; i < 50; i++)
+            fakeCatalogBrewery(id: 'brewery-$i', displayName: 'Bock House $i'),
+        ],
+      );
+      return build();
+    }
+
+    blocTest<SearchBloc, SearchState>(
+      'when the text changes while it is chosen, and then loads the rest',
+      build: buildWithBreweries,
+      act: (bloc) async {
+        bloc.add(const SearchStarted(isWide: false));
+        await Future<void>.delayed(Duration.zero);
+        bloc.add(const SearchTextChanged('bock'));
+        await Future<void>.delayed(Duration.zero);
+        bloc.add(const SearchKindChosen(CatalogSearchKind.breweries));
+        await Future<void>.delayed(Duration.zero);
+        bloc.add(const SearchTextChanged('bock house'));
+        await Future<void>.delayed(Duration.zero);
+        expect((bloc.state as SearchLoaded).breweries, hasLength(30));
+        bloc.add(const SearchMoreAsked());
+        await Future<void>.delayed(Duration.zero);
+      },
+      verify: (bloc) {
+        final ids = (bloc.state as SearchLoaded).breweries.map((b) => b.id);
+        expect(ids, [for (var i = 10; i < 50; i++) 'brewery-$i']);
+      },
+    );
+
+    blocTest<SearchBloc, SearchState>(
+      'when it is chosen while the search is still loading',
+      build: buildWithBreweries,
+      act: (bloc) async {
+        bloc.add(const SearchStarted(isWide: false));
+        await Future<void>.delayed(Duration.zero);
+        final gate = Completer<void>();
+        catalog.searchGate = CompleterGate()..hold(() => gate.future);
+        bloc.add(const SearchTextChanged('bock'));
+        await Future<void>.delayed(Duration.zero);
+        bloc.add(const SearchKindChosen(CatalogSearchKind.breweries));
+        await Future<void>.delayed(Duration.zero);
+        gate.complete();
+        await Future<void>.delayed(Duration.zero);
+      },
+      verify: (bloc) {
+        expect((bloc.state as SearchLoaded).breweries, hasLength(30));
+      },
+    );
+  });
+
+  blocTest<SearchBloc, SearchState>(
+    'R-CAT-51: until someone chooses, a wide window starts with the grid',
+    build: build,
+    act: (bloc) => bloc.add(const SearchStarted(isWide: true)),
+    expect: () => [const SearchBeforeTyping(view: CatalogView.grid)],
+  );
 }
