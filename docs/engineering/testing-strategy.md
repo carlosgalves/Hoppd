@@ -52,6 +52,7 @@ What Hoppd tests, with which tool, and when. Why is in [ADR 0024](../adr/0024-te
 - **Each test creates its own data** and doesn't depend on another test or its order.
 - **Time and random values are given to the code**, never read directly, so that tests control them.
 - **All test data is invented**, as in the seed data ([ADR 0010](../adr/0010-local-and-production-environments.md)).
+- **A feature that adds a table also adds its own rows to `supabase/seed.sql`**, so that its screens have something to show locally. Only the `seed.test.sql` files may depend on the seed.
 
 ### Black box and white box
 
