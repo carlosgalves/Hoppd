@@ -4,6 +4,10 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    labels:
+      - dependencies
+      - dart
+      - patch
     groups:
       pub:
         patterns:
@@ -12,6 +16,9 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    labels:
+      - dependencies
+      - internal
     groups:
       actions:
         patterns:
