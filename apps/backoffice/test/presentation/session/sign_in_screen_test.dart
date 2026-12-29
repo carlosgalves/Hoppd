@@ -203,6 +203,12 @@ void main() {
 
     expect(find.text('Production'), findsOneWidget);
     expect(find.text('Local'), findsNothing);
+
+    await _signIn(tester, 'admin@example.com', 'password');
+
+    expect(find.text('Overview'), findsWidgets);
+    expect(find.text('Production'), findsOneWidget);
+    expect(find.text('Local'), findsNothing);
   });
 
   testWidgets('only places that exist are in the menu', (tester) async {

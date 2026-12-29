@@ -107,11 +107,12 @@ class _BackofficeAppState extends State<BackofficeApp> {
         darkTheme: HoppdTheme.dark(),
         home: MissingSettingsScreen(name: name, appEnvironment: appEnvironment),
       ),
-      ConfigReady() when widget.accounts == null || widget.admins == null =>
+      ConfigReady(:final config)
+          when widget.accounts == null || widget.admins == null =>
         MaterialApp(
           theme: HoppdTheme.light(),
           darkTheme: HoppdTheme.dark(),
-          home: const _StartFailedScreen(),
+          home: _StartFailedScreen(config: config),
         ),
       ConfigReady(:final config) when !widget.runningOnLocalhost => MaterialApp(
         theme: HoppdTheme.light(),
@@ -194,16 +195,26 @@ class _RestoringScreen extends StatelessWidget {
 }
 
 class _StartFailedScreen extends StatelessWidget {
-  const new();
+  const new({required this.config});
+
+  final Config config;
 
   @override
   Widget build(BuildContext context) {
+    final spacing = HoppdSpacing.of(context);
     return Scaffold(
       body: Padding(
-        padding: EdgeInsets.all(HoppdSpacing.of(context).space32),
-        child: Text(
-          "The Backoffice can't start",
-          style: HoppdTypography.of(context).screenTitle,
+        padding: EdgeInsets.all(spacing.space32),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            EnvironmentBanner(config: config),
+            SizedBox(height: spacing.space16),
+            Text(
+              "The Backoffice can't start",
+              style: HoppdTypography.of(context).screenTitle,
+            ),
+          ],
         ),
       ),
     );

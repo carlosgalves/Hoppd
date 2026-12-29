@@ -51,4 +51,12 @@ void main() {
       expect(find.text('The setting SUPABASE_URL is missing.'), findsOneWidget);
     },
   );
+
+  testWidgets('a start failure still shows the environment', (tester) async {
+    await tester.pumpWidget(const BackofficeApp(settings: _ready));
+
+    expect(find.text("The Backoffice can't start"), findsOneWidget);
+    expect(find.text('Local'), findsOneWidget);
+    expect(find.text('Sign in'), findsNothing);
+  });
 }
