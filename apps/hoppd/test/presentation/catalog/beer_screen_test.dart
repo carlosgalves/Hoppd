@@ -62,7 +62,7 @@ final CatalogBeerDetail _clear = fakeCatalogBeerDetail(
   abv: 0,
   ibu: 0,
   descriptionEnglish: null,
-  descriptionPortuguese: 'Uma helles sem álcool, leve e maltada.',
+  descriptionPortuguese: '<i>Uma helles sem álcool, leve e maltada.</i>',
 );
 
 FakeCatalogRepository _catalog() {
@@ -139,11 +139,16 @@ Future<void> _pumpApp(
   required FakeCatalogRepository catalog,
   Size size = const Size(390, 844),
   String location = '/',
+  Locale locale = const Locale('en'),
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
+  tester.platformDispatcher.localeTestValue = locale;
+  tester.platformDispatcher.localesTestValue = [locale];
   addTearDown(tester.view.resetPhysicalSize);
   addTearDown(tester.view.resetDevicePixelRatio);
+  addTearDown(tester.platformDispatcher.clearLocaleTestValue);
+  addTearDown(tester.platformDispatcher.clearLocalesTestValue);
 
   final router = createRouter();
   await tester.pumpWidget(
@@ -178,7 +183,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Shared Saison'), findsOneWidget);
       expect(find.text('Saison Commune'), findsOneWidget);
-      expect(find.textContaining('alias'), findsNothing);
+      expect(find.text('Farmhouse Twin'), findsNothing);
     },
   );
 
@@ -226,6 +231,15 @@ void main() {
     await _pumpBeer(tester, catalog: _catalog());
     await tester.pumpAndSettle();
     expect(find.byType(HoppdPhoto), findsOneWidget);
+    expect(
+      find.byWidgetPredicate((widget) {
+        return widget is Image &&
+            widget.image is AssetImage &&
+            (widget.image as AssetImage).assetName.contains('placeholder_beer');
+      }),
+      findsOneWidget,
+    );
+    expect(tester.widget<HoppdPhoto>(find.byType(HoppdPhoto)).image, isNull);
   });
 
   testWidgets('US-CAT-03, 03.1: the main brewery and each collaborator show', (
@@ -242,7 +256,7 @@ void main() {
       await _pumpBeer(tester, catalog: _catalog(), beerId: 'beer-4');
       await tester.pumpAndSettle();
       expect(
-        find.text('Uma helles sem álcool, leve e maltada.'),
+        find.text('<i>Uma helles sem álcool, leve e maltada.</i>'),
         findsOneWidget,
       );
     },
@@ -292,22 +306,56 @@ void main() {
     await _pumpBeer(tester, catalog: _catalog(), beerId: 'beer-4');
     await tester.pumpAndSettle();
     expect(find.text('<b>Clear Morning</b>'), findsOneWidget);
+    expect(
+      find.text('<i>Uma helles sem álcool, leve e maltada.</i>'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('the page at 320, 600, 1,024 and 1,440 px (NFR-31)', (
     tester,
   ) async {
-    for (final width in [320.0, 600.0, 1024.0, 1440.0]) {
-      await _pumpBeer(tester, catalog: _catalog(), size: Size(width, 900));
-      await tester.pumpAndSettle();
-      expect(tester.takeException(), isNull);
-      expect(find.text('Pier Pils'), findsOneWidget);
+    for (final locale in [const Locale('en'), const Locale('pt')]) {
+      for (final width in [320.0, 600.0, 1024.0, 1440.0]) {
+        await _pumpApp(
+          tester,
+          catalog: _catalog(),
+          size: Size(width, 900),
+          location: '/beers/beer-1',
+          locale: locale,
+        );
+        expect(tester.takeException(), isNull);
+        expect(find.text('Pier Pils'), findsWidgets);
+        if (width >= 1024) {
+          expect(
+            find.text(
+              locale.languageCode == 'pt' ? 'Todas as cervejas' : 'All beers',
+            ),
+            findsOneWidget,
+          );
+        }
+      }
     }
 
-    await _pumpBeer(tester, catalog: _catalog(), size: const Size(320, 900));
-    await tester.pumpAndSettle();
+    await _pumpApp(
+      tester,
+      catalog: _catalog(),
+      size: const Size(320, 900),
+      location: '/beers/beer-1',
+    );
     final country = tester.renderObject<RenderBox>(find.text('Portugal'));
     expect(country.size.height, lessThan(28));
+
+    await _pumpApp(
+      tester,
+      catalog: _catalog(),
+      size: const Size(1440, 900),
+      location: '/beers/beer-1',
+    );
+    final description = tester.renderObject<RenderBox>(
+      find.text('A dry pilsner with a firm bitterness.'),
+    );
+    expect(description.size.width, lessThanOrEqualTo(640));
   });
 
   testWidgets(
@@ -328,6 +376,9 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byTooltip('Back'), findsOneWidget);
       expect(find.text('All beers'), findsNothing);
+      await tester.tap(find.byTooltip('Back'));
+      await tester.pumpAndSettle();
+      expect(find.text('All beers'), findsOneWidget);
 
       await _pumpApp(tester, catalog: catalog, size: const Size(1024, 900));
       await tester.tap(find.text('Pier Pils'));

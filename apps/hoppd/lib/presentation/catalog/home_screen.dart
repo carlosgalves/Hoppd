@@ -43,14 +43,18 @@ class _HomeViewState extends State<_HomeView> {
   bool? _wasWide;
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final isWide = _isWide(MediaQuery.sizeOf(context).width);
+    if (_wasWide == isWide) return;
+    _wasWide = isWide;
+    context.read<HomeBloc>().add(HomeWindowChanged(isWide: isWide));
+  }
+
+  @override
   Widget build(BuildContext context) {
     final width = MediaQuery.sizeOf(context).width;
     final l10n = AppLocalizations.of(context);
-    final isWide = _isWide(width);
-    if (_wasWide != isWide) {
-      _wasWide = isWide;
-      context.read<HomeBloc>().add(HomeWindowChanged(isWide: isWide));
-    }
 
     return LayoutBuilder(
       builder: (context, constraints) {

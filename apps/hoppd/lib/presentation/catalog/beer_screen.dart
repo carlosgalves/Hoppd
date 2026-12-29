@@ -167,7 +167,13 @@ class _LoadedBeer extends StatelessWidget {
         ],
         if (description != null) ...[
           SizedBox(height: spacing.space24),
-          Text(description, style: typography.body),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 640),
+              child: Text(description, style: typography.body),
+            ),
+          ),
         ],
       ],
     );

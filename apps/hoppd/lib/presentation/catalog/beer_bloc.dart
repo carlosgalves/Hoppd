@@ -34,10 +34,18 @@ class BeerBloc extends Bloc<BeerEvent, BeerState> {
       case Ok(:final value):
         emit(BeerLoaded(beer: value));
       case Failed(:final failure):
-        if (failure is NotFound) {
-          emit(const BeerNotAvailable());
-        } else {
-          emit(BeerFailed(failure: failure));
+        switch (failure) {
+          case NotFound():
+            emit(const BeerNotAvailable());
+          case NoConnection() ||
+              SignedOut() ||
+              Changed() ||
+              BreaksRule() ||
+              LimitReached() ||
+              OutsideServiceFailed() ||
+              TemporarilyUnavailable() ||
+              Unexpected():
+            emit(BeerFailed(failure: failure));
         }
     }
   }
