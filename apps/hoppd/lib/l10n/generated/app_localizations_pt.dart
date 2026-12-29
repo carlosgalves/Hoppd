@@ -227,4 +227,100 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get beerPlaceholderOpen => 'Abrir uma cerveja';
+
+  @override
+  String get homeAllBeers => 'Todas as cervejas';
+
+  @override
+  String homeBeerCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cervejas',
+      one: '1 cerveja',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeShowAsGrid => 'Mostrar em grelha';
+
+  @override
+  String get homeShowAsList => 'Mostrar em lista';
+
+  @override
+  String get homeLoading => 'A carregar as cervejas';
+
+  @override
+  String get homeEmptyTitle => 'Ainda não há cervejas';
+
+  @override
+  String get homeEmptyMessage => 'Ainda não há cervejas no catálogo.';
+
+  @override
+  String get homeFailedTitle => 'Não foi possível carregar as cervejas';
+
+  @override
+  String get homeFailedMessage => 'Verifique a ligação e tente novamente.';
+
+  @override
+  String get homeLoadMoreFailed => 'Não foi possível carregar mais cervejas.';
+
+  @override
+  String get ratingAroma => 'Aroma';
+
+  @override
+  String get ratingTaste => 'Sabor';
+
+  @override
+  String get ratingAftertaste => 'Final de boca';
+
+  @override
+  String get ratingOverall => 'Geral';
+
+  @override
+  String get ratingNoScore => 'Sem pontuação';
+
+  @override
+  String get ratingGiveAllThreeScores => 'Dê as três pontuações';
+
+  @override
+  String ratingMissingScore(String name) {
+    return 'Escolha uma pontuação para $name';
+  }
+
+  @override
+  String ratingOutOfFive(String name, String score) {
+    return '$name, $score em 5';
+  }
+
+  @override
+  String ratingCounts(int ratingCount, int peopleCount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      ratingCount,
+      locale: localeName,
+      other: '$ratingCount classificações',
+      one: '$ratingCount classificação',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      peopleCount,
+      locale: localeName,
+      other: '$peopleCount pessoas',
+      one: '$peopleCount pessoa',
+    );
+    return '$_temp0 de $_temp1';
+  }
+
+  @override
+  String get ratingNoRatingsYet => 'Ainda sem classificações';
+
+  @override
+  String get ratingBeFirstToRate =>
+      'Seja a primeira pessoa a classificar esta cerveja.';
+
+  @override
+  String get ratingEdit => 'Editar';
+
+  @override
+  String get ratingNotSpecified => 'Não especificado';
 }

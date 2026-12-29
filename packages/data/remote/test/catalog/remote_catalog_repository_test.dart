@@ -1,0 +1,102 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:data_remote/data_remote.dart';
+import 'package:domain/catalog.dart';
+import 'package:domain/core.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+class _NetworkBinding extends AutomatedTestWidgetsFlutterBinding {
+  @override
+  bool get overrideHttpClient => false;
+}
+
+class _MemoryAsyncStorage extends GotrueAsyncStorage {
+  final _values = <String, String>{};
+
+  @override
+  Future<String?> getItem({required String key}) async => _values[key];
+
+  @override
+  Future<void> setItem({required String key, required String value}) async {
+    _values[key] = value;
+  }
+
+  @override
+  Future<void> removeItem({required String key}) async {
+    _values.remove(key);
+  }
+}
+
+Future<({String url, String key})> _localSupabase() async {
+  final url = Platform.environment['SUPABASE_URL'];
+  final key =
+      Platform.environment['SUPABASE_PUBLISHABLE_KEY'] ??
+      Platform.environment['SUPABASE_ANON_KEY'];
+  if (url != null && url.isNotEmpty && key != null && key.isNotEmpty) {
+    return (url: url, key: key);
+  }
+
+  final result = await Process.run('supabase', ['status', '-o', 'json']);
+  if (result.exitCode != 0) {
+    fail('Local Supabase is not running. Start it with supabase start.');
+  }
+  final json = jsonDecode(result.stdout as String) as Map<String, dynamic>;
+  return (
+    url: json['API_URL'] as String,
+    key: (json['PUBLISHABLE_KEY'] ?? json['ANON_KEY']) as String,
+  );
+}
+
+void main() {
+  _NetworkBinding();
+
+  late RemoteCatalogRepository catalog;
+
+  setUpAll(() async {
+    final local = await _localSupabase();
+    await Supabase.initialize(
+      url: local.url,
+      publishableKey: local.key,
+      authOptions: FlutterAuthClientOptions(
+        localStorage: const EmptyLocalStorage(),
+        pkceAsyncStorage: _MemoryAsyncStorage(),
+        detectSessionInUri: false,
+      ),
+    );
+    catalog = RemoteCatalogRepository(Supabase.instance.client);
+  });
+
+  test(
+    'the remote repository reads a page of beers from a real local Supabase',
+    () async {
+      final result = await catalog.listVerifiedBeers();
+      expect(result, isA<Ok<CatalogBeerPage>>());
+      final page = (result as Ok<CatalogBeerPage>).value;
+      expect(page.totalCount, greaterThanOrEqualTo(5));
+      expect(page.beers, isNotEmpty);
+      expect(page.beers.length, lessThanOrEqualTo(catalogPageSize));
+      expect(
+        page.beers.map((beer) => beer.displayName),
+        containsAll(['Clear Morning', 'Harbour Lager', 'Pier Pils']),
+      );
+      final harbour = page.beers.firstWhere(
+        (beer) => beer.displayName == 'Harbour Lager',
+      );
+      expect(harbour.styleNameEnglish, isNull);
+      expect(harbour.familyNameEnglish, 'Pale Lager');
+      expect(harbour.breweryName, 'North Pier Brewing');
+      expect(harbour.countryCode, 'PT');
+    },
+  );
+
+  test('R-CAT-38: the remote repository returns beers by name', () async {
+    final result = await catalog.listVerifiedBeers();
+    final page = (result as Ok<CatalogBeerPage>).value;
+    final names = page.beers.map((beer) => beer.displayName).toList();
+    final sorted = [...names]
+      ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
+    expect(names, sorted);
+  });
+}

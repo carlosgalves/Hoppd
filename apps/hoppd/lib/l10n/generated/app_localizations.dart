@@ -505,6 +505,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open a beer'**
   String get beerPlaceholderOpen;
+
+  /// No description provided for @homeAllBeers.
+  ///
+  /// In en, this message translates to:
+  /// **'All beers'**
+  String get homeAllBeers;
+
+  /// No description provided for @homeBeerCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 beer} other{{count} beers}}'**
+  String homeBeerCount(int count);
+
+  /// No description provided for @homeShowAsGrid.
+  ///
+  /// In en, this message translates to:
+  /// **'Show as grid'**
+  String get homeShowAsGrid;
+
+  /// No description provided for @homeShowAsList.
+  ///
+  /// In en, this message translates to:
+  /// **'Show as list'**
+  String get homeShowAsList;
+
+  /// No description provided for @homeLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading beers'**
+  String get homeLoading;
+
+  /// No description provided for @homeEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No beers yet'**
+  String get homeEmptyTitle;
+
+  /// No description provided for @homeEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no beers in the Catalog yet.'**
+  String get homeEmptyMessage;
+
+  /// No description provided for @homeFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The beers couldn\'t be loaded'**
+  String get homeFailedTitle;
+
+  /// No description provided for @homeFailedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the connection, then try again.'**
+  String get homeFailedMessage;
+
+  /// No description provided for @homeLoadMoreFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'More beers couldn\'t be loaded.'**
+  String get homeLoadMoreFailed;
+
+  /// No description provided for @ratingAroma.
+  ///
+  /// In en, this message translates to:
+  /// **'Aroma'**
+  String get ratingAroma;
+
+  /// No description provided for @ratingTaste.
+  ///
+  /// In en, this message translates to:
+  /// **'Taste'**
+  String get ratingTaste;
+
+  /// No description provided for @ratingAftertaste.
+  ///
+  /// In en, this message translates to:
+  /// **'Aftertaste'**
+  String get ratingAftertaste;
+
+  /// No description provided for @ratingOverall.
+  ///
+  /// In en, this message translates to:
+  /// **'Overall'**
+  String get ratingOverall;
+
+  /// No description provided for @ratingNoScore.
+  ///
+  /// In en, this message translates to:
+  /// **'No score'**
+  String get ratingNoScore;
+
+  /// No description provided for @ratingGiveAllThreeScores.
+  ///
+  /// In en, this message translates to:
+  /// **'Give all three scores'**
+  String get ratingGiveAllThreeScores;
+
+  /// No description provided for @ratingMissingScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a score for {name}'**
+  String ratingMissingScore(String name);
+
+  /// No description provided for @ratingOutOfFive.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {score} out of 5'**
+  String ratingOutOfFive(String name, String score);
+
+  /// No description provided for @ratingCounts.
+  ///
+  /// In en, this message translates to:
+  /// **'{ratingCount, plural, one{{ratingCount} rating} other{{ratingCount} ratings}} from {peopleCount, plural, one{{peopleCount} person} other{{peopleCount} people}}'**
+  String ratingCounts(int ratingCount, int peopleCount);
+
+  /// No description provided for @ratingNoRatingsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No ratings yet'**
+  String get ratingNoRatingsYet;
+
+  /// No description provided for @ratingBeFirstToRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Be the first to rate this beer.'**
+  String get ratingBeFirstToRate;
+
+  /// No description provided for @ratingEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get ratingEdit;
+
+  /// No description provided for @ratingNotSpecified.
+  ///
+  /// In en, this message translates to:
+  /// **'Not specified'**
+  String get ratingNotSpecified;
 }
 
 class _AppLocalizationsDelegate
