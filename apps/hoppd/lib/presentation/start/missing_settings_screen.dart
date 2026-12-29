@@ -2,11 +2,12 @@ import 'package:design_system/design_system.dart';
 import 'package:flutter/material.dart';
 import 'package:hoppd/l10n/generated/app_localizations.dart';
 
-/// Shown when a required setting was left out of the build.
+/// Shown when a setting of the build is missing, or is an address without HTTPS.
 class MissingSettingsScreen extends StatelessWidget {
-  const new({required this.name, super.key});
+  const new({required this.name, this.isInsecure = false, super.key});
 
   final String name;
+  final bool isInsecure;
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +32,9 @@ class MissingSettingsScreen extends StatelessWidget {
                   ),
                   SizedBox(height: spacing.space16),
                   Text(
-                    l10n.missingSettingsMessage(name),
+                    isInsecure
+                        ? l10n.missingSettingsInsecureMessage(name)
+                        : l10n.missingSettingsMessage(name),
                     style: HoppdTypography.of(context).body,
                   ),
                 ],

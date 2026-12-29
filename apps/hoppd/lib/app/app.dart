@@ -108,6 +108,9 @@ class _HoppdAppState extends State<HoppdApp> {
       ConfigMissing(:final name) => _localizedApp(
         home: MissingSettingsScreen(name: name),
       ),
+      ConfigInsecure(:final name) => _localizedApp(
+        home: MissingSettingsScreen(name: name, isInsecure: true),
+      ),
       ConfigReady() when _unexpectedReference != null => _localizedApp(
         home: UnexpectedErrorScreen(
           reference: _unexpectedReference!,

@@ -10,6 +10,12 @@
       "name": { "type": "String" }
     }
   },
+  "missingSettingsInsecureMessage": "The setting {name} must start with https://.",
+  "@missingSettingsInsecureMessage": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
   "unexpectedErrorTitle": "Hoppd ran into a problem",
   "unexpectedErrorMessage": "Try again. If it keeps happening, report it with this reference:",
   "failureNoConnection": "No connection. Try again.",
