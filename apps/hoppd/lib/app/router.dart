@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hoppd/app/after_sign_in.dart';
 import 'package:hoppd/presentation/accounts/privacy_screen.dart';
 import 'package:hoppd/presentation/accounts/sign_in_screen.dart';
 import 'package:hoppd/presentation/accounts/sign_up_screen.dart';
@@ -44,6 +45,7 @@ GoRouter createRouter({
                     path: 'beers/:beerId',
                     builder: (context, state) => CatalogHomeLayout(
                       beerId: state.pathParameters['beerId'],
+                      rateWhenLoaded: state.extra is RateAfterSignIn,
                       openedFromSearch:
                           Navigator.of(context) == searchNavigator.currentState,
                     ),

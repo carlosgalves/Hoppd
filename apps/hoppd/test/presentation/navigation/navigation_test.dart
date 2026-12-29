@@ -55,6 +55,8 @@ Future<void> _pumpApp(
       router: createRouter(canAdd: canAdd, canScan: canScan),
       catalog: catalog ?? _catalog,
       catalogViews: _views,
+      accounts: FakeAccountRepository(),
+      ratings: FakeRatingRepository(),
     ),
   );
   await tester.pumpAndSettle();
@@ -225,6 +227,8 @@ void main() {
           settings: _ready,
           catalog: FakeCatalogRepository(beers: beers),
           catalogViews: _views,
+          accounts: FakeAccountRepository(),
+          ratings: FakeRatingRepository(),
         ),
       );
       await tester.pumpAndSettle();
@@ -569,6 +573,8 @@ void main() {
         startFailed: true,
         catalog: _catalog,
         catalogViews: _views,
+        accounts: FakeAccountRepository(),
+        ratings: FakeRatingRepository(),
       ),
     );
     await tester.pumpAndSettle();

@@ -74,6 +74,11 @@ abstract final class HoppdTheme {
       ),
       textTheme: textTheme,
       iconTheme: IconThemeData(color: colors.text, size: 24),
+      // `primary` can't be read as text on `background`.
+      datePickerTheme: DatePickerThemeData(
+        cancelButtonStyle: TextButton.styleFrom(foregroundColor: colors.link),
+        confirmButtonStyle: TextButton.styleFrom(foregroundColor: colors.link),
+      ),
       extensions: [
         colors,
         typography,

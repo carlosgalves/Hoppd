@@ -1,4 +1,7 @@
-/// Ratings: scores, and later the ratings that use them.
+/// Ratings: scores, and rating a beer with them.
 library;
 
+export 'src/ratings/rate_beer.dart';
+export 'src/ratings/rating.dart';
+export 'src/ratings/rating_repository.dart';
 export 'src/ratings/score.dart';

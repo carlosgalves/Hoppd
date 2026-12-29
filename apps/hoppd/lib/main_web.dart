@@ -31,6 +31,7 @@ Future<void> main() async {
       accounts: dependencies?.accounts,
       catalog: dependencies?.catalog,
       catalogViews: dependencies?.catalogViews,
+      ratings: dependencies?.ratings,
     ),
   );
 }

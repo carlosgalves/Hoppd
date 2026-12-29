@@ -7,3 +7,4 @@ export 'src/catalog/catalog_brewery.dart';
 export 'src/catalog/catalog_repository.dart';
 export 'src/catalog/catalog_view.dart';
 export 'src/catalog/localized_text.dart';
+export 'src/catalog/vessel.dart';

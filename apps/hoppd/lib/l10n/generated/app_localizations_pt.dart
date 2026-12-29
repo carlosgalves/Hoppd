@@ -73,6 +73,17 @@ class AppLocalizationsPt extends AppLocalizations {
   String get failureInvalidBarcode => 'Esse código de barras não é válido.';
 
   @override
+  String get failureScoreNotAllowed =>
+      'Dê cada pontuação de 0,5 a 5, de meio em meio ponto.';
+
+  @override
+  String get failureTastedOnInFuture => 'Escolha hoje ou um dia anterior.';
+
+  @override
+  String get failureVesselNotFound =>
+      'Esse recipiente já não está no Hoppd. Escolha outro, ou nenhum.';
+
+  @override
   String get failureLimitReached => 'O limite foi atingido.';
 
   @override
@@ -246,6 +257,12 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get beerClose => 'Fechar';
+
+  @override
+  String get beerRate => 'Classificar esta cerveja';
+
+  @override
+  String get beerRateAgain => 'Classificar novamente';
 
   @override
   String get beerAbv => 'Teor alcoólico';
@@ -433,4 +450,53 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get ratingNotSpecified => 'Não especificado';
+
+  @override
+  String get rateBeerTitle => 'Classificar uma cerveja';
+
+  @override
+  String get rateBeerClose => 'Fechar';
+
+  @override
+  String get rateBeerTastedOn => 'Provada em';
+
+  @override
+  String rateBeerToday(String date) {
+    return 'Hoje, $date';
+  }
+
+  @override
+  String get rateBeerVessel => 'Recipiente';
+
+  @override
+  String get rateBeerOptional => 'Opcional';
+
+  @override
+  String get rateBeerNoVessel => 'Nenhum';
+
+  @override
+  String get rateBeerVesselsLoading => 'A carregar os recipientes';
+
+  @override
+  String get rateBeerVesselsFailed =>
+      'Não foi possível carregar os recipientes.';
+
+  @override
+  String get rateBeerSubmitButton => 'Guardar classificação';
+
+  @override
+  String get rateBeerLeaveTitle => 'Sair sem guardar?';
+
+  @override
+  String get rateBeerLeaveMessage => 'As suas pontuações vão perder-se.';
+
+  @override
+  String get rateBeerKeep => 'Continuar a classificar';
+
+  @override
+  String get rateBeerLeave => 'Sair';
+
+  @override
+  String get rateBeerNotAvailableMessage =>
+      'Pode já não estar no Hoppd. A sua classificação não foi guardada.';
 }

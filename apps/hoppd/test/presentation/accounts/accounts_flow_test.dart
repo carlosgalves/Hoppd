@@ -26,6 +26,7 @@ void main() {
           beers: [fakeCatalogBeer(id: 'beer-1', displayName: 'Pier Pils')],
         ),
         catalogViews: FakeCatalogViewStore(),
+        ratings: FakeRatingRepository(),
       ),
     );
     await tester.pumpAndSettle();

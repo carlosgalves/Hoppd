@@ -6,11 +6,26 @@ import 'package:hoppd/presentation/catalog/search_screen.dart';
 
 /// Home, and a beer opened from it or from Search. On a wide window the beer
 /// sits beside the list it was opened from; on a narrower one it is alone.
-class CatalogHomeLayout extends StatelessWidget {
-  const new({this.beerId, this.openedFromSearch = false, super.key});
+class CatalogHomeLayout extends StatefulWidget {
+  const new({
+    this.beerId,
+    this.openedFromSearch = false,
+    this.rateWhenLoaded = false,
+    super.key,
+  });
 
   final String? beerId;
   final bool openedFromSearch;
+  final bool rateWhenLoaded;
+
+  @override
+  State<CatalogHomeLayout> createState() => _CatalogHomeLayoutState();
+}
+
+class _CatalogHomeLayoutState extends State<CatalogHomeLayout> {
+  /// The beer moves beside the list when the window gets wider. With a key it
+  /// keeps its state, so that a rating open over it still reaches the page.
+  final GlobalKey _beer = GlobalKey();
 
   @override
   Widget build(BuildContext context) {
@@ -18,13 +33,18 @@ class CatalogHomeLayout extends StatelessWidget {
     final size = HoppdWindow.sizeOf(width);
     final wide =
         size == HoppdWindowSize.expanded || size == HoppdWindowSize.large;
-    final id = beerId;
+    final id = widget.beerId;
 
     if (id == null) {
       return const HomeScreen();
     }
 
-    final beer = BeerScreen(beerId: id, showClose: wide);
+    final beer = BeerScreen(
+      key: _beer,
+      beerId: id,
+      showClose: wide,
+      rateWhenLoaded: widget.rateWhenLoaded,
+    );
     if (!wide) {
       return beer;
     }
@@ -34,7 +54,7 @@ class CatalogHomeLayout extends StatelessWidget {
       children: [
         SizedBox(
           width: 400,
-          child: openedFromSearch
+          child: widget.openedFromSearch
               ? const SearchScreen(besideOpenBeer: true)
               : const HomeScreen(besideOpenBeer: true),
         ),

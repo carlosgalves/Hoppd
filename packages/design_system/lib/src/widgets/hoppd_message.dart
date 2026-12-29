@@ -16,6 +16,8 @@ class HoppdMessage extends StatelessWidget {
     final typography = HoppdTypography.of(context);
 
     return Semantics(
+      // Alone, or a dialog around it takes its words and nobody hears them.
+      container: true,
       liveRegion: true,
       child: DecoratedBox(
         decoration: BoxDecoration(
