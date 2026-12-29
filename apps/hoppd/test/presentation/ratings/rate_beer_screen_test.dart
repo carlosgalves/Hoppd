@@ -282,6 +282,11 @@ void main() {
       await _giveAll(tester);
       await _press(tester, 'Save rating');
       expect(find.text('No connection. Try again.'), findsOneWidget);
+      // A screen reader hears it, apart from the rest of the dialog.
+      expect(
+        tester.getSemantics(find.text('No connection. Try again.')),
+        isSemantics(label: 'No connection. Try again.', isLiveRegion: true),
+      );
       expect(find.text('4.17'), findsOneWidget);
       await _press(tester, 'Try again');
       expect(find.text('closed: saved'), findsOneWidget);

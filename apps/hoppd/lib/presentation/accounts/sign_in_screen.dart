@@ -3,9 +3,9 @@ import 'package:domain/accounts.dart';
 import 'package:domain/core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hoppd/app/after_sign_in.dart';
 import 'package:hoppd/app/failure_messages.dart';
 import 'package:hoppd/l10n/generated/app_localizations.dart';
-import 'package:hoppd/app/after_sign_in.dart';
 import 'package:hoppd/presentation/accounts/sign_in_bloc.dart';
 
 /// Sign in with email (UC-ACC-03).

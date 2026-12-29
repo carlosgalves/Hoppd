@@ -230,6 +230,7 @@ class _BeerNotAvailable extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return Semantics(
+      container: true,
       liveRegion: true,
       child: HoppdNothingToShow(
         title: l10n.beerNotAvailableTitle,
