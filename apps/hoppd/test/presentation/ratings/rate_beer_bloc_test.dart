@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:bloc_test/bloc_test.dart';
-import 'package:domain/catalog.dart';
 import 'package:domain/core.dart';
 import 'package:domain/ratings.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -196,7 +195,7 @@ void main() {
     },
     verify: (bloc) {
       expect(bloc.state.vesselsStatus, RateBeerVessels.loaded);
-      expect(bloc.state.vessels.map((Vessel vessel) => vessel.id), [
+      expect(bloc.state.vessels.map((vessel) => vessel.id), [
         'can',
         'bottle',
         'draft',

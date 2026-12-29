@@ -24,7 +24,26 @@ Future<Map<String, dynamic>> _localSupabase() async {
   return jsonDecode(result.stdout as String) as Map<String, dynamic>;
 }
 
-/// Makes the invented User the way `sign_up` does, unless an earlier run did.
+/// Removes the invented User and their ratings, which the database tests don't
+/// expect. The API can't: nobody may delete a rating with a key.
+Future<void> _removeUser() async {
+  final result = await Process.run('supabase', [
+    'db',
+    'query',
+    '''
+do \$\$ begin
+  delete from public.ratings where user_id in (
+    select id from auth.users where email = '$_email'
+  );
+  delete from auth.users where email = '$_email';
+end \$\$''',
+  ]);
+  if (result.exitCode != 0) {
+    fail('The invented User could not be removed: ${result.stderr}');
+  }
+}
+
+/// Makes the invented User the way `sign_up` does.
 Future<void> _addUser(String url, String secret) async {
   final http = HttpClient();
   final request = await http.postUrl(Uri.parse('$url/auth/v1/admin/users'));
@@ -44,7 +63,7 @@ Future<void> _addUser(String url, String secret) async {
   final response = await request.close();
   final body = await utf8.decodeStream(response);
   http.close();
-  if (response.statusCode >= 400 && !body.contains('email_exists')) {
+  if (response.statusCode >= 400) {
     fail('The invented User could not be made: $body');
   }
 }
@@ -84,6 +103,8 @@ void main() {
     final local = await _localSupabase();
     final url = local['API_URL'] as String;
     final key = (local['PUBLISHABLE_KEY'] ?? local['ANON_KEY']) as String;
+    // An earlier run that was stopped may have left them.
+    await _removeUser();
     await _addUser(
       url,
       (local['SECRET_KEY'] ?? local['SERVICE_ROLE_KEY']) as String,
@@ -98,6 +119,7 @@ void main() {
   tearDownAll(() async {
     await client.dispose();
     await visitor.dispose();
+    await _removeUser();
   });
 
   test("the remote repository saves a rating and reads the author's own, the last added first", () async {

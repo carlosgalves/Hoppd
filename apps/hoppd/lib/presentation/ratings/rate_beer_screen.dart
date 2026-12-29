@@ -7,9 +7,9 @@ import 'package:domain/ratings.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hoppd/app/after_sign_in.dart';
 import 'package:hoppd/app/failure_messages.dart';
 import 'package:hoppd/l10n/generated/app_localizations.dart';
-import 'package:hoppd/app/after_sign_in.dart';
 import 'package:hoppd/presentation/ratings/leave_rating.dart';
 import 'package:hoppd/presentation/ratings/rate_beer_bloc.dart';
 import 'package:hoppd/presentation/ratings/rating_text.dart';
@@ -67,7 +67,9 @@ class _RateBeerView extends StatefulWidget {
 }
 
 class _RateBeerViewState extends State<_RateBeerView> {
-  final _pickers = {for (final part in RatedPart.values) part: GlobalKey()};
+  final Map<RatedPart, GlobalKey> _pickers = {
+    for (final part in RatedPart.values) part: GlobalKey(),
+  };
 
   Future<void> _close() async {
     final state = context.read<RateBeerBloc>().state;
