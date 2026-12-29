@@ -28,8 +28,8 @@ void main() {
       password: 'password',
     );
 
-      expect(result, isA<Ok<void>>());
-      expect(accounts.currentSession?.isAdmin, isTrue);
+    expect(result, isA<Ok<void>>());
+    expect(accounts.currentSession?.isAdmin, isTrue);
   });
 
   test(

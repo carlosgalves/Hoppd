@@ -1,6 +1,7 @@
 import 'package:backoffice/app/app.dart';
 import 'package:backoffice/app/config.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:test_support/test_support.dart';
 
 const _ready = ConfigReady(
   Config(
@@ -11,10 +12,18 @@ const _ready = ConfigReady(
 );
 
 void main() {
-  testWidgets('opens the Backoffice', (tester) async {
-    await tester.pumpWidget(const BackofficeApp(settings: _ready));
+  testWidgets('opens the Backoffice sign-in', (tester) async {
+    await tester.pumpWidget(
+      BackofficeApp(
+        settings: _ready,
+        accounts: FakeAccountRepository(),
+        admins: FakeAdminRepository(),
+      ),
+    );
+    await tester.pumpAndSettle();
 
-    expect(find.text('Backoffice'), findsOneWidget);
+    expect(find.text('Sign in'), findsWidgets);
+    expect(find.text('Local'), findsOneWidget);
   });
 
   testWidgets('a missing setting is named, and nobody is signed in', (

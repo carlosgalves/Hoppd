@@ -1,37 +1,141 @@
+import 'dart:async';
+
 import 'package:backoffice/app/config.dart';
+import 'package:backoffice/app/router.dart';
 import 'package:backoffice/presentation/start/missing_settings_screen.dart';
 import 'package:design_system/design_system.dart';
+import 'package:domain/accounts.dart';
+import 'package:domain/backoffice.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
-/// The Backoffice. Features are added in later issues.
-class BackofficeApp extends StatelessWidget {
-  /// Creates the Backoffice.
-  const new({required this.settings, super.key});
+/// The Backoffice: settings, sign-in, and the frame.
+class BackofficeApp extends StatefulWidget {
+  const new({
+    required this.settings,
+    this.accounts,
+    this.admins,
+    this.router,
+    this.runningOnLocalhost = true,
+    super.key,
+  });
 
   final ConfigRead settings;
+  final AccountRepository? accounts;
+  final AdminRepository? admins;
+  final GoRouter? router;
+  final bool runningOnLocalhost;
+
+  @override
+  State<BackofficeApp> createState() => _BackofficeAppState();
+}
+
+class _BackofficeAppState extends State<BackofficeApp> {
+  final _session = ValueNotifier<Session?>(null);
+  GoRouter? _router;
+  var _ownsRouter = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _session.value = widget.accounts?.currentSession;
+    _ownsRouter = widget.router == null;
+    _router = widget.router ?? _createRouter();
+  }
+
+  GoRouter _createRouter() {
+    return createRouter(
+      refresh: _session,
+      isSignedIn: () => _session.value?.isAdmin == true,
+      runningOnLocalhost: widget.runningOnLocalhost,
+    );
+  }
+
+  @override
+  void dispose() {
+    if (_ownsRouter) {
+      _router?.dispose();
+    }
+    _session.dispose();
+    super.dispose();
+  }
+
+  void _onSession(Session? session) {
+    if (session != null && !session.isAdmin) {
+      final accounts = widget.accounts;
+      if (accounts != null) {
+        unawaited(accounts.signOut(allDevices: false));
+      }
+      setState(() => _session.value = null);
+      return;
+    }
+    setState(() => _session.value = session);
+  }
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      theme: HoppdTheme.light(),
-      darkTheme: HoppdTheme.dark(),
-      home: switch (settings) {
-        ConfigMissing(:final name) => MissingSettingsScreen(name: name),
-        ConfigReady() => const _StartScreen(),
-      },
+    return switch (widget.settings) {
+      ConfigMissing(:final name) => MaterialApp(
+        theme: HoppdTheme.light(),
+        darkTheme: HoppdTheme.dark(),
+        home: MissingSettingsScreen(name: name),
+      ),
+      ConfigReady() when widget.accounts == null || widget.admins == null =>
+        MaterialApp(
+          theme: HoppdTheme.light(),
+          darkTheme: HoppdTheme.dark(),
+          home: const _StartFailedScreen(),
+        ),
+      ConfigReady(:final config) => _signedInApp(config),
+    };
+  }
+
+  Widget _signedInApp(Config config) {
+    final accounts = widget.accounts;
+    final admins = widget.admins;
+    return MultiRepositoryProvider(
+      providers: [
+        RepositoryProvider<Config>.value(value: config),
+        if (accounts != null)
+          RepositoryProvider<AccountRepository>.value(value: accounts),
+        if (admins != null)
+          RepositoryProvider<AdminRepository>.value(value: admins),
+      ],
+      child: StreamBuilder<Session?>(
+        stream: accounts?.watchSession(),
+        builder: (context, snapshot) {
+          final next = snapshot.data ?? accounts?.currentSession;
+          if (next?.userId != _session.value?.userId ||
+              next?.isAdmin != _session.value?.isAdmin) {
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              if (mounted) _onSession(next);
+            });
+          }
+          return RepositoryProvider<Session?>.value(
+            value: _session.value,
+            child: MaterialApp.router(
+              theme: HoppdTheme.light(),
+              darkTheme: HoppdTheme.dark(),
+              routerConfig: _router,
+            ),
+          );
+        },
+      ),
     );
   }
 }
 
-class _StartScreen extends StatelessWidget {
+class _StartFailedScreen extends StatelessWidget {
   const new();
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Center(
+      body: Padding(
+        padding: EdgeInsets.all(HoppdSpacing.of(context).space32),
         child: Text(
-          'Backoffice',
+          "The Backoffice can't start",
           style: HoppdTypography.of(context).screenTitle,
         ),
       ),

@@ -16,7 +16,7 @@ class SignInToBackoffice {
     final result = await _accounts.signIn(email: email, password: password);
     if (result is Failed<void>) return result;
 
-    return _keepOnlyAdmin();
+    return await _keepOnlyAdmin();
   }
 
   Future<Result<void>> _keepOnlyAdmin() async {
