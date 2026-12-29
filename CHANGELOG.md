@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-29
+
 - Home lists every verified beer by name. Each card shows the photo, display name, brewery, style or family, ABV and country. Beers can show as a list or a grid, and that choice stays on the device.
 - People can create an account with an email address and a password, sign in, and sign out of this device or of all devices.
 - People can move between Home and Search.
