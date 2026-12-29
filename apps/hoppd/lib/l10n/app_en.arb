@@ -87,5 +87,35 @@
   "homeEmptyMessage": "There are no beers in the Catalog yet.",
   "homeFailedTitle": "The beers couldn't be loaded",
   "homeFailedMessage": "Check the connection, then try again.",
-  "homeLoadMoreFailed": "More beers couldn't be loaded."
+  "homeLoadMoreFailed": "More beers couldn't be loaded.",
+  "ratingAroma": "Aroma",
+  "ratingTaste": "Taste",
+  "ratingAftertaste": "Aftertaste",
+  "ratingOverall": "Overall",
+  "ratingNoScore": "No score",
+  "ratingGiveAllThreeScores": "Give all three scores",
+  "ratingMissingScore": "Choose a score for {name}",
+  "@ratingMissingScore": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "ratingOutOfFive": "{name}, {score} out of 5",
+  "@ratingOutOfFive": {
+    "placeholders": {
+      "name": { "type": "String" },
+      "score": { "type": "String" }
+    }
+  },
+  "ratingCounts": "{ratingCount, plural, one{{ratingCount} rating} other{{ratingCount} ratings}} from {peopleCount, plural, one{{peopleCount} person} other{{peopleCount} people}}",
+  "@ratingCounts": {
+    "placeholders": {
+      "ratingCount": { "type": "int" },
+      "peopleCount": { "type": "int" }
+    }
+  },
+  "ratingNoRatingsYet": "No ratings yet",
+  "ratingBeFirstToRate": "Be the first to rate this beer.",
+  "ratingEdit": "Edit",
+  "ratingNotSpecified": "Not specified"
 }
