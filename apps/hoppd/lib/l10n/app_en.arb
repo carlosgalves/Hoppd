@@ -88,6 +88,49 @@
   "homeFailedTitle": "The beers couldn't be loaded",
   "homeFailedMessage": "Check the connection, then try again.",
   "homeLoadMoreFailed": "More beers couldn't be loaded.",
+  "searchFieldLabel": "Beer or brewery",
+  "searchClear": "Clear search",
+  "searchBeforeTitle": "Find a beer or a brewery",
+  "searchBeforeMessage": "Type any part of its name.",
+  "searchNothingTitle": "Nothing found for \"{query}\"",
+  "@searchNothingTitle": {
+    "placeholders": {
+      "query": { "type": "String" }
+    }
+  },
+  "searchNothingMessage": "Check the spelling.",
+  "searchAll": "All",
+  "searchBeers": "Beers ({count})",
+  "@searchBeers": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "searchBreweries": "Breweries ({count})",
+  "@searchBreweries": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "searchBreweriesHeading": "Breweries",
+  "searchBeersHeading": "Beers",
+  "searchSeeAllBreweries": "See all {count} breweries",
+  "@searchSeeAllBreweries": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "searchBeerCount": "{count, plural, =1{1 beer} other{{count} beers}}",
+  "@searchBeerCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "searchLoading": "Searching",
+  "searchFailedTitle": "The results couldn't be loaded",
+  "searchFailedMessage": "Check the connection, then try again.",
+  "searchLoadMoreFailed": "More results couldn't be loaded.",
+  "breweryPlaceholderTitle": "Brewery",
   "ratingAroma": "Aroma",
   "ratingTaste": "Taste",
   "ratingAftertaste": "Aftertaste",

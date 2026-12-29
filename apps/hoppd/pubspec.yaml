@@ -27,6 +27,7 @@ dev_dependencies:
   bloc_test: 10.0.1
   flutter_test:
     sdk: flutter
+  shared_preferences_platform_interface: 2.4.2
   test_support:
 
 flutter:

@@ -68,7 +68,10 @@ void main() {
         detectSessionInUri: false,
       ),
     );
-    catalog = RemoteCatalogRepository(Supabase.instance.client);
+    catalog = RemoteCatalogRepository(
+      Supabase.instance.client,
+      newReference: () => '7F3A-21',
+    );
   });
 
   test(
@@ -101,5 +104,32 @@ void main() {
     final sorted = [...names]
       ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
     expect(names, sorted);
+  });
+
+  test('the remote repository searches beers and breweries from a real local Supabase', () async {
+    final beers = await catalog.searchVerifiedBeers(query: 'pils');
+    expect(beers, isA<Ok<CatalogBeerPage>>());
+    final beerPage = (beers as Ok<CatalogBeerPage>).value;
+    expect(
+      beerPage.beers.map((beer) => beer.displayName),
+      contains('Pier Pils'),
+    );
+
+    final original = await catalog.searchVerifiedBeers(query: 'commune');
+    expect(
+      (original as Ok<CatalogBeerPage>).value.beers.map(
+        (beer) => beer.displayName,
+      ),
+      contains('Shared Saison'),
+    );
+
+    final breweries = await catalog.searchVerifiedBreweries(query: 'pier');
+    expect(breweries, isA<Ok<CatalogBreweryPage>>());
+    final breweryPage = (breweries as Ok<CatalogBreweryPage>).value;
+    expect(
+      breweryPage.breweries.map((brewery) => brewery.displayName),
+      contains('North Pier Brewing'),
+    );
+    expect(breweryPage.breweries.first.beerCount, greaterThan(0));
   });
 }

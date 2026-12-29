@@ -26,17 +26,24 @@ void main() {
         ),
       );
 
-      expect(find.byIcon(Icons.close), findsNothing);
+      expect(tester.widget<Opacity>(find.byType(Opacity)).opacity, 0);
 
       await tester.enterText(find.byType(TextField), 'bock');
       await tester.pump();
       expect(find.byIcon(Icons.close), findsOneWidget);
+      expect(tester.widget<Opacity>(find.byType(Opacity)).opacity, 1);
 
       await tester.tap(find.byIcon(Icons.close));
       await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
       expect(controller.text, isEmpty);
       expect(focus.hasFocus, isTrue);
-      expect(find.byIcon(Icons.close), findsNothing);
+      expect(tester.widget<Opacity>(find.byType(Opacity)).opacity, 0);
+
+      await tester.enterText(find.byType(TextField), 'pils');
+      await tester.pump();
+      expect(controller.text, 'pils');
+      expect(focus.hasFocus, isTrue);
     },
   );
 

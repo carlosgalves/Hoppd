@@ -566,6 +566,114 @@ abstract class AppLocalizations {
   /// **'More beers couldn\'t be loaded.'**
   String get homeLoadMoreFailed;
 
+  /// No description provided for @searchFieldLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Beer or brewery'**
+  String get searchFieldLabel;
+
+  /// No description provided for @searchClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get searchClear;
+
+  /// No description provided for @searchBeforeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a beer or a brewery'**
+  String get searchBeforeTitle;
+
+  /// No description provided for @searchBeforeMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Type any part of its name.'**
+  String get searchBeforeMessage;
+
+  /// No description provided for @searchNothingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing found for \"{query}\"'**
+  String searchNothingTitle(String query);
+
+  /// No description provided for @searchNothingMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the spelling.'**
+  String get searchNothingMessage;
+
+  /// No description provided for @searchAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get searchAll;
+
+  /// No description provided for @searchBeers.
+  ///
+  /// In en, this message translates to:
+  /// **'Beers ({count})'**
+  String searchBeers(int count);
+
+  /// No description provided for @searchBreweries.
+  ///
+  /// In en, this message translates to:
+  /// **'Breweries ({count})'**
+  String searchBreweries(int count);
+
+  /// No description provided for @searchBreweriesHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Breweries'**
+  String get searchBreweriesHeading;
+
+  /// No description provided for @searchBeersHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Beers'**
+  String get searchBeersHeading;
+
+  /// No description provided for @searchSeeAllBreweries.
+  ///
+  /// In en, this message translates to:
+  /// **'See all {count} breweries'**
+  String searchSeeAllBreweries(int count);
+
+  /// No description provided for @searchBeerCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 beer} other{{count} beers}}'**
+  String searchBeerCount(int count);
+
+  /// No description provided for @searchLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Searching'**
+  String get searchLoading;
+
+  /// No description provided for @searchFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The results couldn\'t be loaded'**
+  String get searchFailedTitle;
+
+  /// No description provided for @searchFailedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the connection, then try again.'**
+  String get searchFailedMessage;
+
+  /// No description provided for @searchLoadMoreFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'More results couldn\'t be loaded.'**
+  String get searchLoadMoreFailed;
+
+  /// No description provided for @breweryPlaceholderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Brewery'**
+  String get breweryPlaceholderTitle;
+
   /// No description provided for @ratingAroma.
   ///
   /// In en, this message translates to:

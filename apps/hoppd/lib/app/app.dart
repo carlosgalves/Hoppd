@@ -7,6 +7,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hoppd/app/config.dart';
+import 'package:hoppd/app/new_reference.dart';
 import 'package:hoppd/app/router.dart';
 import 'package:hoppd/l10n/generated/app_localizations.dart';
 import 'package:hoppd/presentation/start/missing_settings_screen.dart';
@@ -92,14 +93,8 @@ class _HoppdAppState extends State<HoppdApp> {
     if (!mounted || _unexpectedReference != null) return;
     setState(
       () =>
-          _unexpectedReference = widget.newReference?.call() ?? _newReference(),
+          _unexpectedReference = widget.newReference?.call() ?? newReference(),
     );
-  }
-
-  String _newReference() {
-    final now = DateTime.now().toUtc().millisecondsSinceEpoch;
-    final hex = now.toRadixString(16).toUpperCase().padLeft(6, '0');
-    return '${hex.substring(hex.length - 4)}-${hex.substring(hex.length - 6, hex.length - 4)}';
   }
 
   void _tryAgain() {

@@ -1,6 +1,10 @@
+import 'dart:async';
+
 import 'package:design_system/src/theme/hoppd_colors.dart';
 import 'package:design_system/src/theme/hoppd_spacing.dart';
 import 'package:design_system/src/widgets/hoppd_icon_button.dart';
+import 'package:design_system/src/widgets/hoppd_search_field_focus_stub.dart'
+    if (dart.library.js_interop) 'package:design_system/src/widgets/hoppd_search_field_focus_web.dart';
 import 'package:design_system/src/widgets/hoppd_text_field.dart';
 import 'package:flutter/material.dart';
 
@@ -44,6 +48,7 @@ class _HoppdSearchFieldState extends State<HoppdSearchField> {
 
   @override
   void dispose() {
+    _refocus?.cancel();
     _controller.removeListener(_onText);
     if (_ownsController) {
       _controller.dispose();
@@ -56,10 +61,22 @@ class _HoppdSearchFieldState extends State<HoppdSearchField> {
 
   void _onText() => setState(() {});
 
+  Timer? _refocus;
+
   void _clear() {
+    if (_controller.text.isEmpty) return;
     _controller.clear();
     widget.onChanged?.call('');
-    _focusNode.requestFocus();
+    // A real click finishes after the field is cleared, and that can leave the
+    // browser input disconnected. Blurring, then focusing once the click is
+    // over, makes Flutter attach the input again so the next letters are typed.
+    _focusNode.unfocus();
+    _refocus?.cancel();
+    _refocus = Timer(const Duration(milliseconds: 100), () {
+      if (!mounted) return;
+      _focusNode.requestFocus();
+      focusSearchTextField();
+    });
   }
 
   @override
@@ -77,13 +94,19 @@ class _HoppdSearchFieldState extends State<HoppdSearchField> {
       onSubmitted: widget.onSubmitted,
       textInputAction: TextInputAction.search,
       leading: Icon(Icons.search, size: iconSize, color: colors.text),
-      trailing: hasText
-          ? HoppdIconButton(
+      trailing: IgnorePointer(
+        ignoring: !hasText,
+        child: Opacity(
+          opacity: hasText ? 1 : 0,
+          child: ExcludeFocus(
+            child: HoppdIconButton(
               icon: Icons.close,
               label: widget.clearLabel,
-              onPressed: _clear,
-            )
-          : null,
+              onPressed: hasText ? _clear : null,
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

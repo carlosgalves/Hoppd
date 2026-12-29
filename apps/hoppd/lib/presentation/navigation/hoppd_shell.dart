@@ -55,9 +55,10 @@ class _HoppdShellState extends State<HoppdShell> {
   void _goBack() {
     if (context.canPop()) {
       context.pop();
-    } else {
-      context.go('/');
+      return;
     }
+    final place = widget.places[widget.navigationShell.currentIndex];
+    context.go(place == HoppdPlace.search ? '/search' : '/');
   }
 
   List<HoppdNavigationDestination> _destinations(AppLocalizations l10n) {
