@@ -227,4 +227,42 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get beerPlaceholderOpen => 'Abrir uma cerveja';
+
+  @override
+  String get homeAllBeers => 'Todas as cervejas';
+
+  @override
+  String homeBeerCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cervejas',
+      one: '1 cerveja',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeShowAsGrid => 'Mostrar em grelha';
+
+  @override
+  String get homeShowAsList => 'Mostrar em lista';
+
+  @override
+  String get homeLoading => 'A carregar as cervejas';
+
+  @override
+  String get homeEmptyTitle => 'Ainda não há cervejas';
+
+  @override
+  String get homeEmptyMessage => 'Ainda não há cervejas no catálogo.';
+
+  @override
+  String get homeFailedTitle => 'Não foi possível carregar as cervejas';
+
+  @override
+  String get homeFailedMessage => 'Verifique a ligação e tente novamente.';
+
+  @override
+  String get homeLoadMoreFailed => 'Não foi possível carregar mais cervejas.';
 }
