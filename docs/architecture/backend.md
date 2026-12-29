@@ -1,6 +1,6 @@
 # Backend
 
-Status: Draft (2026-12-28). Local Supabase has profiles and the Catalog tables. Other tables, most functions and most Edge Functions are still to be written. Once they exist, the code in `supabase/` is right, and this explains what it is meant to do.
+Status: Draft (2026-12-29). Local Supabase has profiles, the Catalog and the History tables. Other tables, most functions and most Edge Functions are still to be written. Once they exist, the code in `supabase/` is right, and this explains what it is meant to do.
 
 How the apps use the server, who can read and change what, and what each Edge Function does. The server is one [Supabase](https://supabase.com/docs) project, shown in the [overview](overview.md). The tables are in the [ERD](../domain/erd/erd.md), and the [specs](../requirements/) win if they differ from this. Terms follow the [glossary](../../GLOSSARY.md).
 
@@ -100,12 +100,41 @@ They are called as `POST /rest/v1/rpc/<name>`. These are the groups; the exact l
 | **Online actions** | Friends, invitations, members, permissions, handing over, likes, reports, push registrations, unlinking Splitwise | User |
 | **Reading** | Search, filters, averages, and what the section above lists | Everyone, or as the spec says |
 | **Account** | Whether a username is free; finishing an account started with Google; the data for an export | Visitor, unfinished account, User |
-| **Backoffice** | Queues, totals, decisions, edits, merges, import and reference data. Each change writes its History entry in the same transaction. | Admin |
+| **Backoffice** | Queues, totals, decisions, edits, merges, import and reference data. Each change [writes its History entry](#recording-the-history) in the same transaction. | Admin |
 
 - **Rights:** functions that only read run with the caller's rights where they can. Functions that write run with the owner's rights, because apps have no grant to write those tables. They check the caller first and set a fixed `search_path`.
 - **Permission to call** is taken away from everyone by default and given function by function. Postgres [gives it to everyone](https://supabase.com/docs/guides/api/securing-your-api) otherwise.
 - **Changed by someone else:** Backoffice changes send the `updated_at` the Admin saw. If it no longer matches, nothing is saved (R-BO-12, R-BO-53).
 - **The export** is a function and not an Edge Function. It returns the JSON, and the app adds the images and makes the ZIP file. An Edge Function has only [2 seconds of processor time](https://supabase.com/docs/guides/functions/limits), too little to compress many images.
+
+### Recording the History
+
+A Backoffice function that changes something calls `record_history` in the same transaction, so the change and its entry are saved together or not at all (R-BO-49, NFR-22):
+
+```sql
+perform public.record_history(
+  'edited',
+  jsonb_build_array(jsonb_build_object(
+    'item_type', 'beer',
+    'item_id', p_beer_id,
+    'item_name', v_name,
+    'changes', jsonb_build_object(
+      'abv', jsonb_build_object('before', v_abv_before, 'after', p_abv)
+    )
+  )),
+  p_reason
+);
+```
+
+- **The function that calls it runs with the owner's rights**, and checks the Admin role itself before changing anything. Nobody can call `record_history` through the API, not even an Admin.
+- **Action:** a code in `snake_case`, such as `added`, `edited` or `merged`. The Backoffice turns it into words.
+- **Items:** one call for each action, with everything it affected, in the order to show (R-BO-52). Without items, the list is `[]`. `null` is refused, because `jsonb_agg` gives it when it finds no rows.
+- **Kinds of item:** `beer`, `brewery`, `family`, `style`, `property_tag`, `review_tag`, `vessel`, `country`, `barcode` and `review`. The name of a review is its beer's.
+- **`changes`** is optional and has only the details that changed, each with `before` and `after`. For something added, `before` is null; for something deleted, `after` is null.
+- **Reason:** optional. A blank one is saved as none.
+- **The email address and the time** can't be passed in. They come from the caller's account and the transaction.
+- **Refused, and the change with it:** a caller who isn't an Admin (`not_found`), and changes in another format, or with a detail named `submitted_by`, `linked_by`, `username`, `body`, `text` or `review_text` at any depth (`invalid_request`, R-BO-51). This is only a safety net: it can't recognise a username inside a name or a reason.
+- **If nothing changed**, don't call it. Only the function that makes the change knows.
 
 ## Errors
 
