@@ -159,6 +159,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byKey(const Key('search-kept-state')), findsOneWidget);
+      expect(find.text('Find a beer or a brewery'), findsOneWidget);
       final context = tester.element(
         find.byKey(const Key('search-kept-state')),
       );
@@ -185,7 +186,7 @@ void main() {
         of: find.byKey(const Key('search-kept-state')),
         matching: find.byType(TextField),
       ),
-      'kept search',
+      'Pier',
     );
     tester.binding.focusManager.primaryFocus?.unfocus();
     await tester.pump();
@@ -197,7 +198,8 @@ void main() {
 
     await tester.tap(find.text('Search').last);
     await tester.pumpAndSettle();
-    expect(find.text('kept search'), findsOneWidget);
+    expect(find.text('Pier'), findsOneWidget);
+    expect(find.text('Pier Pils'), findsOneWidget);
   });
 
   testWidgets(
@@ -273,6 +275,34 @@ void main() {
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
       expect(find.text('Pier Pils'), findsOneWidget);
+
+      await tester.tap(find.text('Search').last);
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.descendant(
+          of: find.byKey(const Key('search-kept-state')),
+          matching: find.byType(TextField),
+        ),
+        'Pier',
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Pier Pils'));
+      await tester.pumpAndSettle();
+      expect(find.text('Beer beer-1'), findsOneWidget);
+      expect(find.byType(HoppdNavigationBar), findsNothing);
+
+      await tester.tap(find.byTooltip('Back'));
+      await tester.pumpAndSettle();
+      expect(find.text('Pier'), findsOneWidget);
+      expect(find.text('Pier Pils'), findsOneWidget);
+      expect(
+        GoRouter.of(tester.element(find.byKey(const Key('search-kept-state'))))
+            .routeInformationProvider
+            .value
+            .uri
+            .path,
+        '/search',
+      );
     },
   );
 

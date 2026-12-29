@@ -4,6 +4,7 @@ import 'package:hoppd/presentation/accounts/privacy_screen.dart';
 import 'package:hoppd/presentation/accounts/sign_in_screen.dart';
 import 'package:hoppd/presentation/accounts/sign_up_screen.dart';
 import 'package:hoppd/presentation/catalog/beer_screen.dart';
+import 'package:hoppd/presentation/catalog/brewery_screen.dart';
 import 'package:hoppd/presentation/catalog/home_screen.dart';
 import 'package:hoppd/presentation/catalog/search_screen.dart';
 import 'package:hoppd/presentation/navigation/hoppd_places.dart';
@@ -47,6 +48,19 @@ GoRouter createRouter({
               GoRoute(
                 path: '/search',
                 builder: (context, state) => const SearchScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'beers/:beerId',
+                    builder: (context, state) =>
+                        BeerScreen(beerId: state.pathParameters['beerId']!),
+                  ),
+                  GoRoute(
+                    path: 'breweries/:breweryId',
+                    builder: (context, state) => BreweryScreen(
+                      breweryId: state.pathParameters['breweryId']!,
+                    ),
+                  ),
+                ],
               ),
             ],
           ),
