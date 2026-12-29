@@ -108,7 +108,7 @@ supabase db advisors --fail-on error
 
 `tool/check.sh` runs every check that a change must pass. `tool/check.sh --fix` first applies the fixes that tools can make, and then formats the code.
 
-Needs Flutter 3.47.5, the Supabase CLI 3.8.0, Betterleaks 2.0.3, [OSV-Scanner](https://github.com/google/osv-scanner) 2.7.1, [ShellCheck](https://www.shellcheck.net/) 0.12.0, and Bloc's tools 0.1.0-dev.26. Local Supabase must be running.
+Needs Flutter 3.47.5, the Supabase CLI 3.8.0, Betterleaks 2.0.3, [OSV-Scanner](https://github.com/google/osv-scanner) 2.7.1, [ShellCheck](https://www.shellcheck.net/) 0.12.0, [Deno](https://deno.com/) 2.9.10, [actionlint](https://github.com/rhysd/actionlint) 1.7.12, [zizmor](https://docs.zizmor.sh/) 1.33.1, and Bloc's tools 0.1.0-dev.26. Local Supabase must be running.
 
 On Linux x86-64, after Flutter, Supabase and Betterleaks:
 
@@ -124,6 +124,21 @@ echo "28827970d4166f58329182a0593f506ea54b40e34f18414ff43392baff9dc754  shellche
 tar -xf shellcheck.tar.xz &&
 install -m 755 shellcheck-v0.12.0/shellcheck ~/.local/bin/shellcheck
 
+curl -sSfL -o deno.zip https://github.com/denoland/deno/releases/download/v2.9.10/deno-x86_64-unknown-linux-gnu.zip
+echo "8ce63c0f2940d01c56d01c24669876398f2308ace98791f0648e882e09cb2b63  deno.zip" | sha256sum -c &&
+unzip -o deno.zip &&
+install -m 755 deno ~/.local/bin/deno
+
+curl -sSfL -o actionlint.tgz https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz
+echo "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8  actionlint.tgz" | sha256sum -c &&
+tar -xzf actionlint.tgz actionlint &&
+install -m 755 actionlint ~/.local/bin/actionlint
+
+curl -sSfL -o zizmor.tgz https://github.com/zizmorcore/zizmor/releases/download/v1.33.1/zizmor-x86_64-unknown-linux-gnu.tar.gz
+echo "3e6a301c7a820a2501915f5a9de8c0486da82bdec7965f068477538a98743d43  zizmor.tgz" | sha256sum -c &&
+tar -xzf zizmor.tgz zizmor &&
+install -m 755 zizmor ~/.local/bin/zizmor
+
 dart pub global activate bloc_tools 0.1.0-dev.26
 ```
 
@@ -133,6 +148,8 @@ dart pub global activate bloc_tools 0.1.0-dev.26
 supabase start
 tool/check.sh
 ```
+
+`tool/check.sh --job dart` runs one GitHub job's part: `dart`, `dart-tests`, `server`, `web`, `security` or `docs`.
 
 ## Secret scan
 

@@ -93,7 +93,7 @@ Splitting prices, units left and Splitwise expenses are tested with awkward numb
 A golden test draws a widget and compares it with an image saved in the repository, the "golden" one. If a pixel differs, it fails and shows both. Either the change was a mistake, or the new image is accepted as the golden one.
 
 - They cover the shared widgets of the design system in light and dark, and the share card.
-- Images look slightly different on [another system or Flutter version](https://api.flutter.dev/flutter/flutter_test/matchesGoldenFile.html). So only CI compares them, and new ones come from its run. Until those checks run on GitHub, the maintainer's computer does both.
+- Images look slightly different on [another system or Flutter version](https://api.flutter.dev/flutter/flutter_test/matchesGoldenFile.html). So only CI compares them, and new ones come from its run. `tool/check.sh` on the maintainer's computer skips them.
 
 ## End-to-end flows
 

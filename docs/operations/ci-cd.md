@@ -1,6 +1,6 @@
 # CI/CD
 
-Status: Draft (2026-12-26). Nothing here is set up yet. Once it is, the files in `.github/workflows/` are right, and this explains them.
+Status: Draft (2026-12-29). `checks.yml` runs on pull requests. Versioning, releases and backups are not set up yet.
 
 How a change is checked, merged and released. The decisions are in ADRs [0010](../adr/0010-local-and-production-environments.md) (GitHub Actions), [0017](../adr/0017-release-strategy.md) (releases), [0022](../adr/0022-branches-and-pull-requests.md) (branches) and [0023](../adr/0023-code-analysis.md) (analysis tools).
 
@@ -64,7 +64,7 @@ If `main` moved meanwhile, update the branch first. Two migrations written at th
 | **Dart** | Formatting, lints, imports, generated files, and translations in both languages | ✓ | ✓ |
 | **Dart tests** | All packages and both apps, except tests that need Supabase | ✓ | ✓ |
 | **Server** | Every migration on an empty database and on seed data, database linters, pgTAP, Edge Functions, and the Dart tests that need Supabase | ✓ | ✓ |
-| **Web** | A release build of the app and the Backoffice, and the main flows in Chrome | ✓ | ✓ |
+| **Web** | A release build of the app and the Backoffice. The main flows in Chrome wait for the first `integration_test` | ✓ | ✓ |
 | **Security** | Secrets, vulnerable packages, workflows and shell scripts | ✓ | ✓ |
 | **Docs** | Links between files in the repository, and that both changelogs have the same versions and number of entries | ✓ | ✓ |
 | **Android** | The main flows on emulators with Android 11 and the newest version (NFR-29) | | ✓ |
@@ -124,9 +124,9 @@ CI and the maintainer's computer use the same exact versions. Flutter's is in th
 
 [Standard runners are free](https://docs.github.com/en/billing/concepts/product-billing/github-actions) for public repositories, which keeps CI within NFR-11.
 
-## Until the checks run on GitHub
+## What is still missing
 
-`tool/check.sh` runs the same checks as a pull request, and CI calls the same commands, so the two can't drift apart. There are no releases, backups or real Users yet. Setting up starts with [what is done by hand](environments.md#set-up-by-hand).
+`tool/check.sh` runs the same checks as a pull request, and CI calls the same commands, so the two can't drift apart. `version_label.yml`, `version.yml`, `release.yml` and `backup.yml` are still to be written. There are no releases, backups or real Users yet. Setting up starts with [what is done by hand](environments.md#set-up-by-hand).
 
 ## Assumptions to confirm
 
