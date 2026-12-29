@@ -33,6 +33,75 @@ select
   now(), now(), now()
 from new_admin;
 
+-- Five invented Users, all with the password "local-user-only". The README says what each
+-- is for. The trigger users_create_profile gives them a profile, details and settings.
+with new_users as (
+  insert into auth.users (
+    instance_id, id, aud, role, email, encrypted_password, email_confirmed_at,
+    raw_app_meta_data, raw_user_meta_data, created_at, updated_at,
+    confirmation_token, recovery_token, email_change, email_change_token_new
+  )
+  select
+    '00000000-0000-0000-0000-000000000000',
+    new_user.id,
+    'authenticated',
+    'authenticated',
+    new_user.email,
+    extensions.crypt('local-user-only', extensions.gen_salt('bf')),
+    new_user.signed_up_at,
+    '{"provider": "email", "providers": ["email"], "created_by": "sign_up"}',
+    jsonb_build_object('username', new_user.username, 'is_adult', true),
+    new_user.signed_up_at,
+    new_user.signed_up_at,
+    '', '', '', ''
+  from (
+    values
+      ('40000000-0000-4000-8000-000000000001'::uuid, 'ana-local@example.com', 'Ana_Local', '2026-09-01 18:00+00'::timestamptz),
+      ('40000000-0000-4000-8000-000000000002'::uuid, 'rui-local@example.com', 'rui.local', '2026-09-03 19:30+00'::timestamptz),
+      ('40000000-0000-4000-8000-000000000003'::uuid, 'marta-local@example.com', 'Marta_Local', '2026-09-10 20:15+00'::timestamptz),
+      -- The widest letter, as many times as R-ACC-05 allows.
+      ('40000000-0000-4000-8000-000000000004'::uuid, 'long-local@example.com', repeat('W', 20), '2026-09-12 17:45+00'::timestamptz),
+      ('40000000-0000-4000-8000-000000000005'::uuid, 'nuno-local@example.com', 'Nuno_Local', '2026-12-01 21:00+00'::timestamptz)
+  ) as new_user(id, email, username, signed_up_at)
+  returning id, email, created_at
+)
+insert into auth.identities (
+  provider_id, user_id, provider, identity_data, last_sign_in_at, created_at, updated_at
+)
+select
+  id::text, id, 'email',
+  jsonb_build_object('sub', id::text, 'email', email, 'email_verified', true),
+  created_at, created_at, created_at
+from new_users;
+
+-- The trigger writes now(), which would be after their ratings.
+update public.account_settings
+set
+  signed_up_at = users.created_at,
+  adult_declared_at = users.created_at
+from auth.users
+where users.id = account_settings.user_id;
+
+-- Rui and Nuno keep "friends only", as every new account has.
+update public.account_settings
+set profile_visibility = changed.visibility::public.visibility
+from (
+  values
+    ('40000000-0000-4000-8000-000000000001'::uuid, 'public'),
+    ('40000000-0000-4000-8000-000000000003'::uuid, 'private'),
+    ('40000000-0000-4000-8000-000000000004'::uuid, 'public')
+) as changed(user_id, visibility)
+where changed.user_id = account_settings.user_id;
+
+-- As long as a bio can be, and shown as plain text (NFR-05).
+update public.profile_details
+set bio =
+  '<b>Not bold</b> & <script>alert("hi")</script> ''single'' "double" 🍺'
+  || E'\n'
+  || 'À procura de cerveja com limão, maçã e pão. بيرة باردة من فضلك! '
+  || 'A pint by the harbour, then a slow walk home along the river at dusk.'
+where user_id = '40000000-0000-4000-8000-000000000004';
+
 -- Invented Catalog rows for development. Production starts without beers.
 insert into public.breweries (
   id, display_name, country_id, city, website, description_en, description_pt, status

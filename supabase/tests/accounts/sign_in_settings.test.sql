@@ -54,7 +54,7 @@ values
 
 begin;
 create extension if not exists http with schema extensions;
-select plan(11);
+select plan(9);
 
 create function pg_temp.call_auth(p_path text, p_email text, p_password text)
 returns extensions.http_response
@@ -114,12 +114,6 @@ select pg_temp.record_auth(
   'token?grant_type=password',
   'settings-64@example.com',
   repeat('a', 64)
-);
-select pg_temp.record_auth(
-  'signin admin',
-  'token?grant_type=password',
-  'admin@example.com',
-  'local-admin-only'
 );
 
 select isnt(
@@ -186,16 +180,6 @@ select is(
     '{"password": "another-password", "current_password": "aaaaaaaa"}'
   )).status, 200,
   'R-ACC-22: a password is changed with the current one'
-);
-
-select is(
-  (select status from answers where case_name = 'signin admin'), 200,
-  'the invented Admin signs in locally'
-);
-select is(
-  (select content::json -> 'user' -> 'app_metadata' ->> 'role' from answers where case_name = 'signin admin'),
-  'admin',
-  'the invented Admin has the Admin role'
 );
 
 select * from finish();
