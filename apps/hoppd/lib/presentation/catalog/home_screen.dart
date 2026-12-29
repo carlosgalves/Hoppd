@@ -12,7 +12,10 @@ import 'package:hoppd/presentation/start/account_session_actions.dart';
 
 /// Home: every verified beer, by name (UC-CAT-01).
 class HomeScreen extends StatelessWidget {
-  const new({super.key});
+  const new({this.besideOpenBeer = false, super.key});
+
+  /// When a beer is open beside Home, the list is one column of low cards.
+  final bool besideOpenBeer;
 
   @override
   Widget build(BuildContext context) {
@@ -22,13 +25,15 @@ class HomeScreen extends StatelessWidget {
         catalog: context.read<CatalogRepository>(),
         views: context.read<CatalogViewStore>(),
       )..add(HomeStarted(isWide: _isWide(width))),
-      child: const _HomeView(),
+      child: _HomeView(besideOpenBeer: besideOpenBeer),
     );
   }
 }
 
 class _HomeView extends StatefulWidget {
-  const new();
+  const new({required this.besideOpenBeer});
+
+  final bool besideOpenBeer;
 
   @override
   State<_HomeView> createState() => _HomeViewState();
@@ -47,46 +52,59 @@ class _HomeViewState extends State<_HomeView> {
       context.read<HomeBloc>().add(HomeWindowChanged(isWide: isWide));
     }
 
-    return Title(
-      title: l10n.navigationHome,
-      color: HoppdColors.of(context).text,
-      child: SafeArea(
-        child: BlocListener<HomeBloc, HomeState>(
-          listenWhen: (previous, current) =>
-              current is HomeLoaded &&
-              current.beerToOpen != null &&
-              (previous is! HomeLoaded ||
-                  previous.beerToOpen != current.beerToOpen),
-          listener: (context, state) {
-            final id = (state as HomeLoaded).beerToOpen;
-            if (id == null) return;
-            context.read<HomeBloc>().add(const HomeBeerOpened());
-            context.go('/beers/$id');
-          },
-          child: BlocBuilder<HomeBloc, HomeState>(
-            builder: (context, state) {
-              return Padding(
-                padding: EdgeInsets.all(HoppdWindow.sideMargin(width)),
-                child: switch (state) {
-                  HomeLoading() => HoppdLoading(label: l10n.homeLoading),
-                  HomeEmpty() => _EmptyHome(l10n: l10n),
-                  HomeFailed(:final failure) => HoppdFailed(
-                    title: l10n.homeFailedTitle,
-                    message: failure is NoConnection
-                        ? l10n.homeFailedMessage
-                        : failureMessage(failure, l10n),
-                    tryAgainLabel: l10n.commonTryAgain,
-                    onTryAgain: () =>
-                        context.read<HomeBloc>().add(const HomeRetried()),
-                    reference: failure is Unexpected ? failure.reference : null,
-                  ),
-                  HomeLoaded() => _LoadedHome(state: state, width: width),
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final layoutWidth = constraints.maxWidth.isFinite
+            ? constraints.maxWidth
+            : width;
+        return Title(
+          title: l10n.navigationHome,
+          color: HoppdColors.of(context).text,
+          child: SafeArea(
+            child: BlocListener<HomeBloc, HomeState>(
+              listenWhen: (previous, current) =>
+                  current is HomeLoaded &&
+                  current.beerToOpen != null &&
+                  (previous is! HomeLoaded ||
+                      previous.beerToOpen != current.beerToOpen),
+              listener: (context, state) {
+                final id = (state as HomeLoaded).beerToOpen;
+                if (id == null) return;
+                context.read<HomeBloc>().add(const HomeBeerOpened());
+                context.go('/beers/$id');
+              },
+              child: BlocBuilder<HomeBloc, HomeState>(
+                builder: (context, state) {
+                  return Padding(
+                    padding: EdgeInsets.all(HoppdWindow.sideMargin(width)),
+                    child: switch (state) {
+                      HomeLoading() => HoppdLoading(label: l10n.homeLoading),
+                      HomeEmpty() => _EmptyHome(l10n: l10n),
+                      HomeFailed(:final failure) => HoppdFailed(
+                        title: l10n.homeFailedTitle,
+                        message: failure is NoConnection
+                            ? l10n.homeFailedMessage
+                            : failureMessage(failure, l10n),
+                        tryAgainLabel: l10n.commonTryAgain,
+                        onTryAgain: () =>
+                            context.read<HomeBloc>().add(const HomeRetried()),
+                        reference: failure is Unexpected
+                            ? failure.reference
+                            : null,
+                      ),
+                      HomeLoaded() => _LoadedHome(
+                        state: state,
+                        width: layoutWidth,
+                        besideOpenBeer: widget.besideOpenBeer,
+                      ),
+                    },
+                  );
                 },
-              );
-            },
+              ),
+            ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 }
@@ -112,10 +130,15 @@ class _EmptyHome extends StatelessWidget {
 }
 
 class _LoadedHome extends StatelessWidget {
-  const new({required this.state, required this.width});
+  const new({
+    required this.state,
+    required this.width,
+    required this.besideOpenBeer,
+  });
 
   final HomeLoaded state;
   final double width;
+  final bool besideOpenBeer;
 
   @override
   Widget build(BuildContext context) {
@@ -146,10 +169,11 @@ class _LoadedHome extends StatelessWidget {
             padding: EdgeInsets.only(top: spacing.space16),
             sliver: _BeerSliver(
               beers: state.beers,
-              view: state.view,
+              view: besideOpenBeer ? CatalogView.list : state.view,
               width: width,
               language: language,
               config: config,
+              besideOpenBeer: besideOpenBeer,
             ),
           ),
           if (state.isLoadingMore)
@@ -221,6 +245,7 @@ class _BeerSliver extends StatelessWidget {
     required this.width,
     required this.language,
     required this.config,
+    required this.besideOpenBeer,
   });
 
   final List<CatalogBeer> beers;
@@ -228,15 +253,20 @@ class _BeerSliver extends StatelessWidget {
   final double width;
   final String language;
   final Config? config;
+  final bool besideOpenBeer;
 
   @override
   Widget build(BuildContext context) {
-    final columns = homeColumnCount(
-      width: width,
-      view: view,
-      textScale: MediaQuery.textScalerOf(context).scale(1),
-    );
-    final form = homeCardForm(width: width, view: view);
+    final columns = besideOpenBeer
+        ? 1
+        : homeColumnCount(
+            width: width,
+            view: view,
+            textScale: MediaQuery.textScalerOf(context).scale(1),
+          );
+    final form = besideOpenBeer
+        ? HoppdBeerCardForm.low
+        : homeCardForm(width: width, view: view);
     final spacing = HoppdSpacing.of(context);
 
     Widget card(CatalogBeer beer) {

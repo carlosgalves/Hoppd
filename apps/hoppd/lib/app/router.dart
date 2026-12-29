@@ -3,8 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:hoppd/presentation/accounts/privacy_screen.dart';
 import 'package:hoppd/presentation/accounts/sign_in_screen.dart';
 import 'package:hoppd/presentation/accounts/sign_up_screen.dart';
-import 'package:hoppd/presentation/catalog/beer_screen.dart';
-import 'package:hoppd/presentation/catalog/home_screen.dart';
+import 'package:hoppd/presentation/catalog/catalog_home_layout.dart';
 import 'package:hoppd/presentation/catalog/search_screen.dart';
 import 'package:hoppd/presentation/navigation/hoppd_places.dart';
 import 'package:hoppd/presentation/navigation/hoppd_shell.dart';
@@ -31,12 +30,13 @@ GoRouter createRouter({
             routes: [
               GoRoute(
                 path: '/',
-                builder: (context, state) => const HomeScreen(),
+                builder: (context, state) => const CatalogHomeLayout(),
                 routes: [
                   GoRoute(
                     path: 'beers/:beerId',
-                    builder: (context, state) =>
-                        BeerScreen(beerId: state.pathParameters['beerId']!),
+                    builder: (context, state) => CatalogHomeLayout(
+                      beerId: state.pathParameters['beerId'],
+                    ),
                   ),
                 ],
               ),

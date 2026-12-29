@@ -494,17 +494,89 @@ abstract class AppLocalizations {
   /// **'Scan a beer'**
   String get addMenuScanBeer;
 
-  /// No description provided for @beerPlaceholderTitle.
+  /// No description provided for @beerTitle.
   ///
   /// In en, this message translates to:
   /// **'Beer'**
-  String get beerPlaceholderTitle;
+  String get beerTitle;
 
-  /// No description provided for @beerPlaceholderOpen.
+  /// No description provided for @beerLoading.
   ///
   /// In en, this message translates to:
-  /// **'Open a beer'**
-  String get beerPlaceholderOpen;
+  /// **'Loading the beer'**
+  String get beerLoading;
+
+  /// No description provided for @beerFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The beer couldn\'t be loaded'**
+  String get beerFailedTitle;
+
+  /// No description provided for @beerFailedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the connection, then try again.'**
+  String get beerFailedMessage;
+
+  /// No description provided for @beerNotAvailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This beer isn\'t available'**
+  String get beerNotAvailableTitle;
+
+  /// No description provided for @beerNotAvailableMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The link may be wrong, or the beer may no longer be in Hoppd.'**
+  String get beerNotAvailableMessage;
+
+  /// No description provided for @beerSearchBeers.
+  ///
+  /// In en, this message translates to:
+  /// **'Search beers'**
+  String get beerSearchBeers;
+
+  /// No description provided for @beerClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get beerClose;
+
+  /// No description provided for @beerAbv.
+  ///
+  /// In en, this message translates to:
+  /// **'ABV'**
+  String get beerAbv;
+
+  /// No description provided for @beerIbu.
+  ///
+  /// In en, this message translates to:
+  /// **'IBU'**
+  String get beerIbu;
+
+  /// No description provided for @beerCountry.
+  ///
+  /// In en, this message translates to:
+  /// **'Country'**
+  String get beerCountry;
+
+  /// No description provided for @beerVessels.
+  ///
+  /// In en, this message translates to:
+  /// **'Vessels'**
+  String get beerVessels;
+
+  /// No description provided for @beerTags.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get beerTags;
+
+  /// No description provided for @beerBrewedWith.
+  ///
+  /// In en, this message translates to:
+  /// **'{brewery} with {collaborators}'**
+  String beerBrewedWith(String brewery, String collaborators);
 
   /// No description provided for @homeAllBeers.
   ///

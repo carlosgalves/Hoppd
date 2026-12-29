@@ -223,10 +223,49 @@ class AppLocalizationsPt extends AppLocalizations {
   String get addMenuScanBeer => 'Ler um código de barras';
 
   @override
-  String get beerPlaceholderTitle => 'Cerveja';
+  String get beerTitle => 'Cerveja';
 
   @override
-  String get beerPlaceholderOpen => 'Abrir uma cerveja';
+  String get beerLoading => 'A carregar a cerveja';
+
+  @override
+  String get beerFailedTitle => 'Não foi possível carregar a cerveja';
+
+  @override
+  String get beerFailedMessage => 'Verifique a ligação e tente novamente.';
+
+  @override
+  String get beerNotAvailableTitle => 'Esta cerveja não está disponível';
+
+  @override
+  String get beerNotAvailableMessage =>
+      'A ligação pode estar errada, ou a cerveja pode já não estar no Hoppd.';
+
+  @override
+  String get beerSearchBeers => 'Pesquisar cervejas';
+
+  @override
+  String get beerClose => 'Fechar';
+
+  @override
+  String get beerAbv => 'Teor alcoólico';
+
+  @override
+  String get beerIbu => 'IBU';
+
+  @override
+  String get beerCountry => 'País';
+
+  @override
+  String get beerVessels => 'Recipientes';
+
+  @override
+  String get beerTags => 'Etiquetas';
+
+  @override
+  String beerBrewedWith(String brewery, String collaborators) {
+    return '$brewery com $collaborators';
+  }
 
   @override
   String get homeAllBeers => 'Todas as cervejas';

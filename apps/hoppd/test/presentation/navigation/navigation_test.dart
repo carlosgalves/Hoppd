@@ -259,7 +259,8 @@ void main() {
       await tester.tap(find.text('Pier Pils'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Beer beer-1'), findsOneWidget);
+      expect(find.text('Pier Pils'), findsWidgets);
+      expect(find.text('North Pier Brewing'), findsWidgets);
       expect(find.byType(HoppdNavigationBar), findsNothing);
       expect(find.byTooltip('Back'), findsOneWidget);
 
