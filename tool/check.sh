@@ -378,8 +378,14 @@ if runs server; then
       elif ! (
         cd "${root}/packages/data/remote"
         # Sign-out needs a successful Admin sign-in. The limit test spends
-        # this address's quota, so it runs after that sign-in.
+        # this address's quota, so every other Supabase test runs before it.
         flutter test test/accounts/sign_out_without_connection_test.dart &&
+        while IFS= read -r file; do
+          case "${file}" in
+            test/accounts/sign_out_without_connection_test.dart | test/accounts/sign_in_limit_test.dart) continue ;;
+          esac
+          flutter test "${file}" || exit 1
+        done < <(grep -rl "@Tags(\\['supabase'\\])" test | sort) &&
         flutter test test/accounts/sign_in_limit_test.dart
       ); then
         fail "Dart tests that need Supabase"
