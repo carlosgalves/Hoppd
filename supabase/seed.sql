@@ -175,6 +175,35 @@ update public.beers
 set aliases = array['Farmhouse Twin']
 where id = '30000000-0000-4000-8000-000000000003';
 
+-- Hidden from the beer page: pending and rejected beers answer as missing.
+insert into public.beers (
+  id, display_name, brewery_id, family_id, style_id, country_id, abv, status
+)
+select
+  beer.id,
+  beer.display_name,
+  verified.brewery_id,
+  verified.family_id,
+  verified.style_id,
+  verified.country_id,
+  5,
+  beer.status::public.submission_status
+from (
+  values
+    (
+      '30000000-0000-4000-8000-000000000006'::uuid,
+      'Pending Seed Beer',
+      'pending'
+    ),
+    (
+      '30000000-0000-4000-8000-000000000007'::uuid,
+      'Rejected Seed Beer',
+      'rejected'
+    )
+) as beer(id, display_name, status)
+cross join public.beers as verified
+where verified.id = '30000000-0000-4000-8000-000000000001';
+
 insert into public.beer_collaborators (beer_id, brewery_id)
 values (
   '30000000-0000-4000-8000-000000000003',

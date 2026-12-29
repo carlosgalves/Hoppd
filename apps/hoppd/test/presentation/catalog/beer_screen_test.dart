@@ -179,6 +179,8 @@ void main() {
   testWidgets(
     'R-CAT-06: the original name shows only here, and aliases never',
     (tester) async {
+      // The page model has no aliases. The DTO and integration tests prove
+      // that Farmhouse Twin is dropped before the page can show it.
       await _pumpBeer(tester, catalog: _catalog(), beerId: 'beer-3');
       await tester.pumpAndSettle();
       expect(find.text('Shared Saison'), findsOneWidget);
