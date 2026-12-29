@@ -16,7 +16,9 @@ void main() {
     expect(codes, hasLength(249));
     for (final code in codes) {
       expect(
-        File('${root.path}/assets/flags/country/$code.svg').existsSync(),
+        File(
+          '${root.path}/packages/design_system/assets/flags/country/$code.svg',
+        ).existsSync(),
         isTrue,
         reason: 'missing flag for $code',
       );
