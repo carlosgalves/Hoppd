@@ -79,13 +79,18 @@ select pg_temp.add_auth_user(
   'rui_listing'
 );
 
+insert into public.breweries (id, display_name, country_id, status)
+select '24000000-0000-4000-8000-000000000001', 'Invented Listing Brewery', countries.id, 'verified'
+from public.countries
+where countries.code = 'PT';
+
 insert into public.beers (
   id, display_name, brewery_id, family_id, country_id, abv, status, submitted_by
 )
 select
   beer.id,
   beer.display_name,
-  '20000000-0000-4000-8000-000000000001'::uuid,
+  '24000000-0000-4000-8000-000000000001'::uuid,
   families.id,
   countries.id,
   5.0,

@@ -195,12 +195,12 @@ values
 select pg_temp.as_visitor();
 
 select ok(
-  exists (select 1 from public.beers where display_name = 'Pier Pils'),
+  exists (select 1 from public.beers where id = '33000000-0000-4000-8000-000000000001'),
   'R-CAT-14: a visitor reads verified beers'
 );
 
 select ok(
-  exists (select 1 from public.breweries where display_name = 'North Pier Brewing'),
+  exists (select 1 from public.breweries where id = '23000000-0000-4000-8000-000000000001'),
   'R-CAT-14: a visitor reads verified breweries'
 );
 

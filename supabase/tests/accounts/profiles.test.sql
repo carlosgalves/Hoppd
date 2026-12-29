@@ -188,7 +188,11 @@ where user_id = '10000000-0000-4000-8000-000000000002';
 select pg_temp.as_visitor();
 
 select results_eq(
-  $$ select username from public.profiles order by username $$,
+  $$
+    select username from public.profiles
+    where id in ('10000000-0000-4000-8000-000000000001', '10000000-0000-4000-8000-000000000002')
+    order by username
+  $$,
   $$ values ('Ana_Porto') $$,
   'NFR-01: a visitor lists only public profiles'
 );
@@ -229,7 +233,11 @@ reset role;
 select pg_temp.as_user('10000000-0000-4000-8000-000000000002');
 
 select results_eq(
-  $$ select username from public.profiles order by username $$,
+  $$
+    select username from public.profiles
+    where id in ('10000000-0000-4000-8000-000000000001', '10000000-0000-4000-8000-000000000002')
+    order by username
+  $$,
   $$ values ('Ana_Porto'), ('rui_costa') $$,
   'NFR-01: a User reads every username'
 );

@@ -98,7 +98,19 @@ supabase stop
 
 After a change to `supabase/config.toml`, stop it and start it again. After a change to `supabase/seed.sql`, reset it.
 
-The local Admin is `admin@example.com`, with the password `local-admin-only`. Emails are never sent: read them at `http://127.0.0.1:54324`.
+The local Admin is `admin@example.com`, with the password `local-admin-only`.
+
+Five invented Users can sign in to the app, all with the password `local-user-only`:
+
+| Email | Username | Profile | For |
+|---|---|---|---|
+| `ana-local@example.com` | `Ana_Local` | Public | Many ratings, and Ana in the [worked example](docs/requirements/ratings/README.md#worked-example) |
+| `rui-local@example.com` | `rui.local` | Friends only | Rui in the worked example |
+| `marta-local@example.com` | `Marta_Local` | Private | The only rating of a beer: it counts, but her name must never show |
+| `long-local@example.com` | `WWWWWWWWWWWWWWWWWWWW` | Public | The widest username, and a bio of 200 characters with awkward text |
+| `nuno-local@example.com` | `Nuno_Local` | Friends only | No ratings: empty screens |
+
+Emails are never sent: read them at `http://127.0.0.1:54324`.
 
 Database tests and linters, with the stack running:
 
