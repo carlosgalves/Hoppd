@@ -226,6 +226,7 @@ Each function has an `index.ts` and an `index.test.ts`. What each one does is in
 
 tool/
 ├── check.sh                        the same checks, on the maintainer's computer
+├── ci_setup.sh                     pinned tools a GitHub job installs
 ├── betterleaks.toml                what the secret scan leaves out
 ├── bump_version.dart               the next version, in the apps and both changelogs
 ├── backup.sh                       makes a backup, daily and in a release
@@ -233,6 +234,8 @@ tool/
 ├── check_migrations.dart           the local database has the branch's migrations
 ├── check_rule_tests.dart           rules without a test (NFR-33)
 ├── check_links.dart                links between files in the repository
+├── check_changelogs.dart           both changelogs have the same versions and entries
+├── check_translations.dart         English and pt-PT have the same keys (NFR-28)
 ├── check_coverage.dart             line coverage against NFR-39 and NFR-40
 ├── check_vulnerabilities.dart      OSV-Scanner results against NFR-04
 ├── contrast.py                     contrast of the colours in tokens.css (NFR-25)

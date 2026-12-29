@@ -22,7 +22,7 @@ One developer, no budget. The Supabase free plan allows [two active projects](ht
 - **Production data is never copied to local.** The one exception is a trial restore of a backup ([0013](0013-backups.md)), which is deleted afterwards.
 - The schema, security rules, storage buckets and Edge Functions change only through files in the repository. The dashboard is for reading, and for the few settings and account tasks that can't be scripted, which [environments](../operations/environments.md#set-up-by-hand) lists.
 - Settings such as the Supabase URL are given at build time. Secrets live in GitHub Actions secrets, Supabase secrets and an ignored local `.env`.
-- **CI is GitHub Actions.** Until those checks run on GitHub, `tool/check.sh` runs the same checks locally.
+- **CI is GitHub Actions.** `tool/check.sh` runs the same checks locally.
 - Deploying to production is one workflow, started by the maintainer for a version tag ([0017](0017-release-strategy.md)).
 
 ## Consequences

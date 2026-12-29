@@ -62,7 +62,7 @@ Status: ✅ written · 🟡 in progress (in `.scratch/`) · ⬜ not yet
 | Doc | Status |
 |---|---|
 | [operations/environments.md](operations/environments.md): local and production, settings and secrets | 🟡 draft; local Supabase runs; production is not finished |
-| [operations/ci-cd.md](operations/ci-cd.md): from a change to a release | 🟡 draft; nothing set up yet |
+| [operations/ci-cd.md](operations/ci-cd.md): from a change to a release | 🟡 draft; pull request checks run; releases are not set up |
 | operations/releasing.md | ⬜ |
 
 ## Legacy
