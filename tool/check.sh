@@ -377,7 +377,10 @@ if runs server; then
         fail "Local Auth sign-in limit"
       elif ! (
         cd "${root}/packages/data/remote"
-        flutter test --tags supabase
+        # Sign-out needs a successful Admin sign-in. The limit test spends
+        # this address's quota, so it runs after that sign-in.
+        flutter test test/accounts/sign_out_without_connection_test.dart &&
+        flutter test test/accounts/sign_in_limit_test.dart
       ); then
         fail "Dart tests that need Supabase"
       fi
