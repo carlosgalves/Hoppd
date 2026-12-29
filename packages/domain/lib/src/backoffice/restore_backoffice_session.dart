@@ -21,7 +21,7 @@ class RestoreBackofficeSession {
     final allowed = await _admins.isAdmin();
     switch (allowed) {
       case Failed(:final failure):
-        await _accounts.signOut(allDevices: false);
+        // R-BO-04: a check that could not be made is not a sign-out.
         return Failed(failure);
       case Ok(:final value) when !value:
         await _accounts.signOut(allDevices: false);

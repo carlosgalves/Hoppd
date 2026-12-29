@@ -1,6 +1,5 @@
 import 'package:backoffice/presentation/session/sign_in_bloc.dart';
 import 'package:bloc_test/bloc_test.dart';
-import 'package:domain/accounts.dart';
 import 'package:domain/backoffice.dart';
 import 'package:domain/core.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -41,24 +40,31 @@ void main() {
     },
   );
 
-  blocTest<SignInBloc, SignInState>(
-    'US-BO-01, 01.2: a wrong password and an unknown address give the same message',
-    build: build,
-    act: (bloc) async {
-      bloc
-        ..add(const SignInEmailChanged('nobody@example.com'))
-        ..add(const SignInPasswordChanged('password'))
-        ..add(const SignInSubmitted());
-      await Future<void>.delayed(Duration.zero);
-      bloc
-        ..add(const SignInEmailChanged('admin@example.com'))
-        ..add(const SignInPasswordChanged('wrong-password'))
-        ..add(const SignInSubmitted());
-    },
-    verify: (bloc) {
-      expect(bloc.state.failure, const BreaksRule(code: 'wrong_credentials'));
-    },
-  );
+  test('US-BO-01, 01.2: a wrong password and an unknown address give the same message', () async {
+    final bloc = build();
+    final unknownFailed = bloc.stream.firstWhere(
+      (state) => state.status == SignInStatus.failed,
+    );
+    bloc
+      ..add(const SignInEmailChanged('nobody@example.com'))
+      ..add(const SignInPasswordChanged('password'))
+      ..add(const SignInSubmitted());
+    await unknownFailed;
+    final unknown = bloc.state.failure;
+
+    final adminFailed = bloc.stream.firstWhere(
+      (state) => state.failure != null && state.email == 'admin@example.com',
+    );
+    bloc
+      ..add(const SignInEmailChanged('admin@example.com'))
+      ..add(const SignInPasswordChanged('wrong-password'))
+      ..add(const SignInSubmitted());
+    await adminFailed;
+
+    expect(unknown, const BreaksRule(code: 'wrong_credentials'));
+    expect(bloc.state.failure, unknown);
+    await bloc.close();
+  });
 
   blocTest<SignInBloc, SignInState>(
     'too many attempts lead to their message',
@@ -89,23 +95,6 @@ void main() {
       expect(bloc.state.failure, const NoConnection());
       expect(bloc.state.email, 'admin@example.com');
       expect(bloc.state.password, 'password');
-    },
-  );
-
-  blocTest<SignInBloc, SignInState>(
-    'an Admin who is still signed in skips the form (UC-BO-01, 1a)',
-    build: build,
-    act: (bloc) {
-      accounts.setSession(
-        const Session(
-          userId: 'admin-1',
-          isAdmin: true,
-          email: 'admin@example.com',
-        ),
-      );
-    },
-    verify: (_) {
-      expect(accounts.currentSession?.isAdmin, isTrue);
     },
   );
 }

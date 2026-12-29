@@ -3,9 +3,11 @@ import 'dart:async';
 import 'package:backoffice/app/config.dart';
 import 'package:backoffice/app/router.dart';
 import 'package:backoffice/presentation/start/missing_settings_screen.dart';
+import 'package:backoffice/presentation/start/restore_failed_screen.dart';
 import 'package:design_system/design_system.dart';
 import 'package:domain/accounts.dart';
 import 'package:domain/backoffice.dart';
+import 'package:domain/core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -35,6 +37,8 @@ class _BackofficeAppState extends State<BackofficeApp> {
   final _session = ValueNotifier<Session?>(null);
   GoRouter? _router;
   var _ownsRouter = false;
+  var _restoring = false;
+  Failure? _restoreFailure;
 
   @override
   void initState() {
@@ -42,6 +46,26 @@ class _BackofficeAppState extends State<BackofficeApp> {
     _session.value = widget.accounts?.currentSession;
     _ownsRouter = widget.router == null;
     _router = widget.router ?? _createRouter();
+    if (widget.accounts != null && widget.admins != null) {
+      _restoring = true;
+      unawaited(_restore());
+    }
+  }
+
+  Future<void> _restore() async {
+    final accounts = widget.accounts;
+    final admins = widget.admins;
+    if (accounts == null || admins == null) return;
+    final result = await RestoreBackofficeSession(accounts, admins)();
+    if (!mounted) return;
+    setState(() {
+      _restoring = false;
+      _session.value = accounts.currentSession;
+      _restoreFailure = switch (result) {
+        Failed(:final failure) => failure,
+        Ok() => null,
+      };
+    });
   }
 
   GoRouter _createRouter() {
@@ -87,6 +111,25 @@ class _BackofficeAppState extends State<BackofficeApp> {
           darkTheme: HoppdTheme.dark(),
           home: const _StartFailedScreen(),
         ),
+      ConfigReady() when _restoring => MaterialApp(
+        theme: HoppdTheme.light(),
+        darkTheme: HoppdTheme.dark(),
+        home: const Scaffold(body: SizedBox.shrink()),
+      ),
+      ConfigReady() when _restoreFailure != null => MaterialApp(
+        theme: HoppdTheme.light(),
+        darkTheme: HoppdTheme.dark(),
+        home: RestoreFailedScreen(
+          failure: _restoreFailure!,
+          onTryAgain: () {
+            setState(() {
+              _restoring = true;
+              _restoreFailure = null;
+            });
+            unawaited(_restore());
+          },
+        ),
+      ),
       ConfigReady(:final config) => _signedInApp(config),
     };
   }

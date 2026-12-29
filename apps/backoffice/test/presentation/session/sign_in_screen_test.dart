@@ -75,8 +75,9 @@ class _LeavesWithoutConnection extends FakeAccountRepository {
   @override
   Future<Result<void>> signOut({required bool allDevices}) async {
     signOutAllDevices = allDevices;
+    // UC-BO-02, 1b: this browser still leaves when Auth cannot be reached.
     setSession(null);
-    return const Ok(null);
+    return const Failed(NoConnection());
   }
 }
 
@@ -250,6 +251,35 @@ void main() {
       expect(find.text('Email'), findsOneWidget);
     }
   });
+
+  testWidgets(
+    'UC-BO-01, 1a: no connection keeps the session and offers to try again',
+    (tester) async {
+      final admins = FakeAdminRepository()..nextFailure = const NoConnection();
+      accounts.setSession(
+        const Session(
+          userId: 'admin-1',
+          isAdmin: true,
+          email: 'admin@example.com',
+        ),
+      );
+      await _pump(tester, accounts: accounts, admins: admins);
+
+      expect(
+        find.text('No connection. Check it and try again.'),
+        findsOneWidget,
+      );
+      expect(find.text('Try again'), findsOneWidget);
+      expect(find.text('Overview'), findsNothing);
+      expect(accounts.currentSession?.email, 'admin@example.com');
+
+      admins.nextFailure = null;
+      await tester.tap(find.text('Try again'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Overview'), findsWidgets);
+    },
+  );
 
   testWidgets('an Admin who is still signed in skips the form', (tester) async {
     accounts.setSession(

@@ -41,6 +41,25 @@ void main() {
     expect(result, const Ok<Session?>(null));
     expect(accounts.currentSession, isNull);
   });
+
+  test('R-BO-04: no connection keeps the Admin signed in', () async {
+    final accounts = _Accounts()
+      ..session = const Session(
+        userId: 'admin-1',
+        isAdmin: true,
+        email: 'admin@example.com',
+      );
+    final restore = RestoreBackofficeSession(
+      accounts,
+      _Admins()..failure = const NoConnection(),
+    );
+
+    final result = await restore();
+
+    expect(result, isA<Failed<Session?>>());
+    expect((result as Failed<Session?>).failure, const NoConnection());
+    expect(accounts.currentSession?.email, 'admin@example.com');
+  });
 }
 
 class _Accounts implements AccountRepository {
@@ -85,7 +104,11 @@ class _Accounts implements AccountRepository {
 
 class _Admins implements AdminRepository {
   bool allowed = true;
+  Failure? failure;
 
   @override
-  Future<Result<bool>> isAdmin() async => Ok(allowed);
+  Future<Result<bool>> isAdmin() async {
+    if (failure != null) return Failed(failure!);
+    return Ok(allowed);
+  }
 }

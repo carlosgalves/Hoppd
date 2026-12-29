@@ -3,7 +3,6 @@ import 'package:backoffice/app/config.dart';
 import 'package:backoffice/app/dependencies.dart';
 import 'package:backoffice/app/router.dart';
 import 'package:design_system/design_system.dart';
-import 'package:domain/backoffice.dart';
 import 'package:flutter/material.dart';
 
 Future<void> main() async {
@@ -17,10 +16,6 @@ Future<void> main() async {
         url: settings.config.supabaseUrl,
         publishableKey: settings.config.supabasePublishableKey,
       );
-      await RestoreBackofficeSession(
-        dependencies.accounts,
-        dependencies.admins,
-      )();
     } on Exception {
       dependencies = null;
     }

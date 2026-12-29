@@ -7,7 +7,10 @@ import 'package:go_router/go_router.dart';
 /// Whether the Backoffice is open on this computer (R-BO-01).
 bool isBackofficeHost(Uri uri) {
   final host = uri.host;
-  return host == 'localhost' || host == '127.0.0.1' || host.isEmpty;
+  return host == 'localhost' ||
+      host == '127.0.0.1' ||
+      host == '::1' ||
+      host.isEmpty;
 }
 
 /// Every route. Later places are added with their issues.
