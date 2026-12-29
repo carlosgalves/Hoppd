@@ -1,0 +1,39 @@
+name: Version label
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+permissions: {}
+
+# Named, so that a failure inside a pipe also stops the step.
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: version-label-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  version-label:
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
+    steps:
+      - name: Require exactly one version label
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PULL_REQUEST: ${{ github.event.pull_request.number }}
+        run: |
+          # Asked now, not read from the event, so that running it again sees
+          # the labels of this moment.
+          labels="$(gh api "repos/${GITHUB_REPOSITORY}/issues/${PULL_REQUEST}/labels" \
+            --paginate --jq '.[].name
+              | select(IN("major-version", "minor-version", "patch", "documentation", "internal"))')"
+          count="$(grep -c . <<<"${labels}" || true)"
+          if [[ "${count}" != "1" ]]; then
+            echo "::error::Found ${count} version labels. Give the pull request exactly one: major-version, minor-version, patch, documentation or internal."
+            exit 1
+          fi
+          echo "The version label is ${labels}."
