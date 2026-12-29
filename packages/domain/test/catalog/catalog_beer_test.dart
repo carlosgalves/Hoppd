@@ -60,4 +60,26 @@ void main() {
     final beer = _beer(styleEnglish: 'Pilsner', stylePortuguese: 'Pilsner');
     expect(beer.classification('en'), 'Pilsner');
   });
+
+  test('R-CAT-05: a country shows its pt-PT name when it exists', () {
+    const brewery = CatalogBrewery(
+      id: 'brewery-1',
+      displayName: 'North Pier Brewing',
+      countryCode: 'DE',
+      countryNameEnglish: 'Germany',
+      countryNamePortuguese: 'Alemanha',
+      beerCount: 1,
+    );
+    expect(brewery.countryName('pt-PT'), 'Alemanha');
+    expect(brewery.countryName('en'), 'Germany');
+
+    const withoutPortuguese = CatalogBrewery(
+      id: 'brewery-2',
+      displayName: 'Hill Farmhouse',
+      countryCode: 'BE',
+      countryNameEnglish: 'Belgium',
+      beerCount: 1,
+    );
+    expect(withoutPortuguese.countryName('pt'), 'Belgium');
+  });
 }

@@ -19,6 +19,7 @@ class CatalogBeer extends Equatable {
     this.styleNamePortuguese,
     this.countryNamePortuguese,
     this.imageName,
+    this.matchRank = 0,
   });
 
   final String id;
@@ -33,6 +34,7 @@ class CatalogBeer extends Equatable {
   final String? countryNamePortuguese;
   final double abv;
   final String? imageName;
+  final int matchRank;
 
   /// Style if the beer has one, otherwise its family (R-CAT-43).
   String classification(String language) {
@@ -74,6 +76,7 @@ class CatalogBeer extends Equatable {
     countryNamePortuguese,
     abv,
     imageName,
+    matchRank,
   ];
 }
 
