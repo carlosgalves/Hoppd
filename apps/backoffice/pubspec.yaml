@@ -9,6 +9,7 @@ environment:
 
 dependencies:
   design_system:
+  equatable: 3.0.0
   flutter:
     sdk: flutter
 

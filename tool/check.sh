@@ -417,6 +417,7 @@ if runs web; then
     fi
   }
   prepare_env apps/hoppd/.env.example apps/hoppd/.env
+  prepare_env apps/backoffice/.env.example apps/backoffice/.env
   if ! (
     cd apps/hoppd
     flutter build web --release -t lib/main_web.dart --dart-define-from-file=.env
@@ -425,7 +426,7 @@ if runs web; then
   fi
   if ! (
     cd apps/backoffice
-    flutter build web --release
+    flutter build web --release --dart-define-from-file=.env
   ); then
     fail "Web build of the Backoffice"
   fi
