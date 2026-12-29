@@ -372,7 +372,10 @@ if runs server; then
         warn "Database advisor warnings"
       fi
       echo "Dart tests that need Supabase"
-      if ! (
+      # R-ACC-10: local Auth applies the sign-in limit only after this.
+      if ! "${root}/tool/enable_local_auth_limits.sh"; then
+        fail "Local Auth sign-in limit"
+      elif ! (
         cd "${root}/packages/data/remote"
         flutter test --tags supabase
       ); then
