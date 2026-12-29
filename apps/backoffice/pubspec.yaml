@@ -1,7 +1,7 @@
 name: backoffice
 description: Hoppd Backoffice, for Admins on localhost.
 publish_to: none
-version: 0.3.0+3
+version: 0.3.1+4
 resolution: workspace
 
 environment:
