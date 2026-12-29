@@ -79,13 +79,16 @@ class CatalogBeer extends Equatable {
 
 /// One page of verified beers, and how many verified beers there are.
 class CatalogBeerPage extends Equatable {
-  const new({required this.beers, required this.totalCount});
+  const new({
+    required this.beers,
+    required this.totalCount,
+    required this.hasMore,
+  });
 
   final List<CatalogBeer> beers;
   final int totalCount;
-
-  bool get hasMore => beers.length >= catalogPageSize;
+  final bool hasMore;
 
   @override
-  List<Object?> get props => [beers, totalCount];
+  List<Object?> get props => [beers, totalCount, hasMore];
 }

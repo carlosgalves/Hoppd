@@ -34,7 +34,13 @@ class FakeCatalogRepository implements CatalogRepository {
       start = index < 0 ? beers.length : index + 1;
     }
     final page = beers.skip(start).take(pageSize).toList();
-    return Ok(CatalogBeerPage(beers: page, totalCount: beers.length));
+    return Ok(
+      CatalogBeerPage(
+        beers: page,
+        totalCount: beers.length,
+        hasMore: start + page.length < beers.length,
+      ),
+    );
   }
 }
 

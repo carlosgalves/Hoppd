@@ -34,7 +34,11 @@ class RemoteCatalogRepository implements CatalogRepository {
         for (final row in rows)
           catalogBeerFromJson(Map<String, Object?>.from(row as Map)),
       ];
-      return CatalogBeerPage(beers: beers, totalCount: count);
+      return CatalogBeerPage(
+        beers: beers,
+        totalCount: count,
+        hasMore: beers.length >= catalogPageSize,
+      );
     });
   }
 
