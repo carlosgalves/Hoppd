@@ -6,6 +6,8 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Unreleased]
 
+- É possível classificar uma cerveja verificada: uma pontuação para o aroma, o sabor e o final de boca, o dia em que se provou e, opcionalmente, o recipiente. A mesma cerveja pode ser classificada novamente. A quem não tem sessão iniciada, o Hoppd pede primeiro que a inicie ou crie uma conta, e volta depois à classificação dessa cerveja.
+
 ## [0.3.1] - 2026-12-29
 
 - Nada que quem usa o Hoppd note.

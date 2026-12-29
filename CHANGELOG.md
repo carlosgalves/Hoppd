@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+- Users can rate a verified beer: a score for aroma, taste and aftertaste, the day they tasted it and, if they want, the vessel. They can rate the same beer again. A visitor is asked to sign in or create an account first, and then returns to rating that beer.
+
 ## [0.3.1] - 2026-12-29
 
 - Nothing that Users would notice.

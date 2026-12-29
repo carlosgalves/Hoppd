@@ -1,6 +1,6 @@
 # Backend
 
-Status: Draft (2026-12-29). Local Supabase has profiles, the Catalog and the History tables. Other tables, most functions and most Edge Functions are still to be written. Once they exist, the code in `supabase/` is right, and this explains what it is meant to do.
+Status: Draft (2026-12-29). Local Supabase has profiles, the Catalog, the History tables, ratings and the applied changes. Other tables, most functions and most Edge Functions are still to be written. Once they exist, the code in `supabase/` is right, and this explains what it is meant to do.
 
 How the apps use the server, who can read and change what, and what each Edge Function does. The server is one [Supabase](https://supabase.com/docs) project, shown in the [overview](overview.md). The tables are in the [ERD](../domain/erd/erd.md), and the [specs](../requirements/) win if they differ from this. Terms follow the [glossary](../../GLOSSARY.md).
 
@@ -150,7 +150,7 @@ The server sends codes, never text for the User ([ADR 0015](../adr/0015-error-ha
 | 401 | `signed_out` | Signed out |
 | 404 | `not_found` | Not found **or** not allowed. The server never says which. |
 | 409 | `changed` | Changed by someone else |
-| 422 | A code for the rule, such as `username_taken` | Breaks a rule |
+| 422 | A code for the rule, such as `username_taken`. `rate_beer` has `score_not_allowed`, `tasted_on_in_future` and `vessel_not_found`. | Breaks a rule |
 | 429 | `too_many_attempts`, `limit_reached` | Limit reached |
 | 502 | `service_failed` | Outside service failed |
 | 503 | `turned_off` | Temporarily unavailable, by a switch ([ADR 0018](../adr/0018-no-feature-flag-service.md)) |
