@@ -74,6 +74,7 @@ class _SignInScreenState extends State<SignInScreen> {
                         label: 'Email',
                         controller: _email,
                         keyboardType: TextInputType.emailAddress,
+                        textInputAction: TextInputAction.next,
                         autofillHints: const [AutofillHints.email],
                         onChanged: (value) =>
                             bloc.add(SignInEmailChanged(value)),
@@ -84,8 +85,10 @@ class _SignInScreenState extends State<SignInScreen> {
                         controller: _password,
                         showPasswordLabel: 'Show password',
                         hidePasswordLabel: 'Hide password',
+                        textInputAction: TextInputAction.done,
                         onChanged: (value) =>
                             bloc.add(SignInPasswordChanged(value)),
+                        onSubmitted: (_) => bloc.add(const SignInSubmitted()),
                       ),
                       SizedBox(height: HoppdSpacing.of(context).formSectionGap),
                       HoppdMainButton(

@@ -109,6 +109,16 @@ void main() {
     await tester.pumpAndSettle();
   });
 
+  testWidgets('Enter on the password signs in', (tester) async {
+    await _pump(tester, accounts: accounts);
+    await tester.enterText(find.byType(TextField).at(0), 'admin@example.com');
+    await tester.enterText(find.byType(TextField).at(1), 'password');
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Overview'), findsWidgets);
+  });
+
   testWidgets('Sign-in: empty form', (tester) async {
     await _pump(tester, accounts: accounts);
 
