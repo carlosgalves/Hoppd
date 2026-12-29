@@ -9,6 +9,37 @@ import 'package:test_support/test_support.dart';
 const _user = Session(userId: 'user-1', isAdmin: false);
 const _admin = Session(userId: 'admin-1', isAdmin: true);
 
+const _scores = BeerScores(
+  beerId: 'beer-1',
+  overall: 4.083333333333333,
+  aroma: 4.25,
+  taste: 4,
+  aftertaste: 4,
+  ratingsCount: 3,
+  ratersCount: 2,
+);
+
+const _vessels = [
+  VesselScores(
+    vesselId: 'bottle',
+    overall: 4.333333333333333,
+    aroma: 4.5,
+    taste: 4.25,
+    aftertaste: 4.25,
+    ratingsCount: 2,
+    ratersCount: 2,
+  ),
+  VesselScores(
+    vesselId: 'can',
+    overall: 3.1666666666666665,
+    aroma: 3,
+    taste: 3.5,
+    aftertaste: 3,
+    ratingsCount: 1,
+    ratersCount: 1,
+  ),
+];
+
 void main() {
   late FakeCatalogRepository catalog;
   late FakeRatingRepository ratings;
@@ -23,6 +54,30 @@ void main() {
     aftertaste: score,
     tastedOn: const Day(2026, 12, 20),
   );
+
+  BeerLoaded shown({
+    bool hasOwnRating = false,
+    BeerPrompt prompt = BeerPrompt.none,
+    BeerRatingsStatus ratingsStatus = BeerRatingsStatus.empty,
+    BeerScores? scores,
+    List<VesselScores> vesselScores = const [],
+    Failure? ratingsFailure,
+    bool vesselAveragesOpen = true,
+  }) {
+    return BeerLoaded(
+      beer: beer,
+      hasOwnRating: hasOwnRating,
+      prompt: prompt,
+      ratingsStatus: ratingsStatus,
+      scores: scores,
+      vesselScores: vesselScores,
+      vessels: ratingsStatus == BeerRatingsStatus.loaded
+          ? fakeVessels
+          : const [],
+      ratingsFailure: ratingsFailure,
+      vesselAveragesOpen: vesselAveragesOpen,
+    );
+  }
 
   setUp(() {
     catalog = FakeCatalogRepository(details: [beer]);
@@ -41,10 +96,10 @@ void main() {
   }
 
   blocTest<BeerBloc, BeerState>(
-    'loading, then the beer',
+    'loading, then the beer, then no ratings yet',
     build: build,
     act: (bloc) => bloc.add(const BeerStarted()),
-    expect: () => [const BeerLoading(), BeerLoaded(beer: beer)],
+    expect: () => [const BeerLoading(), BeerLoaded(beer: beer), shown()],
   );
 
   blocTest<BeerBloc, BeerState>(
@@ -61,6 +116,7 @@ void main() {
       const BeerFailed(failure: NoConnection()),
       const BeerLoading(),
       BeerLoaded(beer: beer),
+      shown(),
     ],
   );
 
@@ -83,19 +139,23 @@ void main() {
       await Future<void>.delayed(Duration.zero);
       bloc.add(const BeerRateChosen());
     },
-    skip: 2,
+    skip: 3,
     expect: () => [
-      BeerLoaded(beer: beer, hasOwnRating: true),
-      BeerLoaded(beer: beer, hasOwnRating: true, prompt: BeerPrompt.rate),
+      shown(hasOwnRating: true),
+      shown(hasOwnRating: true, prompt: BeerPrompt.rate),
     ],
   );
 
   blocTest<BeerBloc, BeerState>(
     'after a rating is saved, the beer can be rated again',
     build: build,
-    seed: () => BeerLoaded(beer: beer),
+    seed: () => shown(),
     act: (bloc) => bloc.add(const BeerRated()),
-    expect: () => [BeerLoaded(beer: beer, hasOwnRating: true)],
+    expect: () => [
+      shown(hasOwnRating: true),
+      shown(hasOwnRating: true, ratingsStatus: BeerRatingsStatus.loading),
+      shown(hasOwnRating: true),
+    ],
   );
 
   for (final (who, session) in [('a visitor', null), ('an Admin', _admin)]) {
@@ -103,14 +163,11 @@ void main() {
       'R-ACC-30: $who who chooses to rate is asked to sign in',
       setUp: () => accounts.setSession(session),
       build: build,
-      seed: () => BeerLoaded(beer: beer),
+      seed: () => shown(),
       act: (bloc) => bloc
         ..add(const BeerRateChosen())
         ..add(const BeerPromptShown()),
-      expect: () => [
-        BeerLoaded(beer: beer, prompt: BeerPrompt.signIn),
-        BeerLoaded(beer: beer),
-      ],
+      expect: () => [shown(prompt: BeerPrompt.signIn), shown()],
     );
   }
 
@@ -126,8 +183,10 @@ void main() {
     expect: () => [
       const BeerLoading(),
       BeerLoaded(beer: beer, prompt: BeerPrompt.rate),
+      shown(prompt: BeerPrompt.rate),
       const BeerLoading(),
       BeerLoaded(beer: beer),
+      shown(),
     ],
   );
 
@@ -143,11 +202,8 @@ void main() {
       await Future<void>.delayed(Duration.zero);
       accounts.setSession(null);
     },
-    skip: 2,
-    expect: () => [
-      BeerLoaded(beer: beer, hasOwnRating: true),
-      BeerLoaded(beer: beer),
-    ],
+    skip: 3,
+    expect: () => [shown(hasOwnRating: true), shown()],
   );
 
   blocTest<BeerBloc, BeerState>(
@@ -158,6 +214,80 @@ void main() {
     },
     build: build,
     act: (bloc) => bloc.add(const BeerStarted()),
-    expect: () => [const BeerLoading(), BeerLoaded(beer: beer)],
+    expect: () => [const BeerLoading(), BeerLoaded(beer: beer), shown()],
+  );
+
+  blocTest<BeerBloc, BeerState>(
+    'the worked example loads the four averages and the vessels',
+    setUp: () {
+      ratings.scores['beer-1'] = _scores;
+      ratings.vesselScores['beer-1'] = _vessels;
+    },
+    build: build,
+    act: (bloc) => bloc.add(const BeerStarted()),
+    expect: () => [
+      const BeerLoading(),
+      BeerLoaded(beer: beer),
+      shown(
+        ratingsStatus: BeerRatingsStatus.loaded,
+        scores: _scores,
+        vesselScores: _vessels,
+      ),
+    ],
+  );
+
+  blocTest<BeerBloc, BeerState>(
+    'failed averages leave the beer, and trying again loads them',
+    setUp: () {
+      ratings.nextScoresFailure = const NoConnection();
+    },
+    build: build,
+    act: (bloc) async {
+      bloc.add(const BeerStarted());
+      await Future<void>.delayed(Duration.zero);
+      ratings.scores['beer-1'] = _scores;
+      ratings.vesselScores['beer-1'] = _vessels;
+      bloc.add(const BeerRatingsRetried());
+    },
+    expect: () => [
+      const BeerLoading(),
+      BeerLoaded(beer: beer),
+      shown(
+        ratingsStatus: BeerRatingsStatus.failed,
+        ratingsFailure: const NoConnection(),
+      ),
+      shown(ratingsStatus: BeerRatingsStatus.loading),
+      shown(
+        ratingsStatus: BeerRatingsStatus.loaded,
+        scores: _scores,
+        vesselScores: _vessels,
+      ),
+    ],
+  );
+
+  blocTest<BeerBloc, BeerState>(
+    'vessel averages hide and show again',
+    build: build,
+    seed: () => shown(
+      ratingsStatus: BeerRatingsStatus.loaded,
+      scores: _scores,
+      vesselScores: _vessels,
+    ),
+    act: (bloc) => bloc
+      ..add(const BeerVesselAveragesToggled())
+      ..add(const BeerVesselAveragesToggled()),
+    expect: () => [
+      shown(
+        ratingsStatus: BeerRatingsStatus.loaded,
+        scores: _scores,
+        vesselScores: _vessels,
+        vesselAveragesOpen: false,
+      ),
+      shown(
+        ratingsStatus: BeerRatingsStatus.loaded,
+        scores: _scores,
+        vesselScores: _vessels,
+      ),
+    ],
   );
 }

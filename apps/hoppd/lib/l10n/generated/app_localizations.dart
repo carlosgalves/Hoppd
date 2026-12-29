@@ -854,6 +854,78 @@ abstract class AppLocalizations {
   /// **'Not specified'**
   String get ratingNotSpecified;
 
+  /// No description provided for @beerRatings.
+  ///
+  /// In en, this message translates to:
+  /// **'Ratings'**
+  String get beerRatings;
+
+  /// No description provided for @ratingHideVesselAverages.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide averages by vessel'**
+  String get ratingHideVesselAverages;
+
+  /// No description provided for @ratingShowVesselAverages.
+  ///
+  /// In en, this message translates to:
+  /// **'Show averages by vessel'**
+  String get ratingShowVesselAverages;
+
+  /// No description provided for @ratingEveryone.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone'**
+  String get ratingEveryone;
+
+  /// No description provided for @ratingYou.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get ratingYou;
+
+  /// No description provided for @ratingAveragesLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the ratings'**
+  String get ratingAveragesLoading;
+
+  /// No description provided for @ratingAveragesFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The ratings couldn\'t be loaded'**
+  String get ratingAveragesFailedTitle;
+
+  /// No description provided for @ratingAveragesFailedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the connection, then try again.'**
+  String get ratingAveragesFailedMessage;
+
+  /// No description provided for @ratingOverallAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Overall, {score}'**
+  String ratingOverallAverage(String score);
+
+  /// No description provided for @ratingNamedAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {score}'**
+  String ratingNamedAverage(String name, String score);
+
+  /// No description provided for @ratingCardEveryone.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone, {score}'**
+  String ratingCardEveryone(String score);
+
+  /// No description provided for @ratingCardYou.
+  ///
+  /// In en, this message translates to:
+  /// **'You, {score}'**
+  String ratingCardYou(String score);
+
   /// No description provided for @rateBeerTitle.
   ///
   /// In en, this message translates to:

@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+- Anyone can see how a verified beer is rated: the four averages, how many ratings and people they come from, and the averages by vessel. Beer cards show everyone's overall average, and a signed-in User also sees their own if they rated the beer. A beer nobody rated says so, with no average of 0.
+
 ## [0.4.0] - 2026-12-29
 
 - Users can rate a verified beer: a score for aroma, taste and aftertaste, the day they tasted it and, if they want, the vessel. They can rate the same beer again. A visitor is asked to sign in or create an account first, and then returns to rating that beer.

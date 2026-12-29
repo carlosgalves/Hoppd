@@ -1,7 +1,12 @@
+import 'dart:async';
+
 import 'package:bloc/bloc.dart';
+import 'package:domain/accounts.dart';
 import 'package:domain/catalog.dart';
 import 'package:domain/core.dart';
+import 'package:domain/ratings.dart';
 import 'package:equatable/equatable.dart';
+import 'package:hoppd/presentation/catalog/card_ratings_load.dart';
 
 part 'search_event.dart';
 part 'search_state.dart';
@@ -11,8 +16,12 @@ class SearchBloc extends Bloc<SearchEvent, SearchState> {
   SearchBloc({
     required CatalogRepository catalog,
     required CatalogViewStore views,
+    required RatingRepository ratings,
+    required AccountRepository accounts,
   }) : _catalog = catalog,
        _views = views,
+       _ratings = ratings,
+       _accounts = accounts,
        super(const SearchBeforeTyping(view: CatalogView.list)) {
     on<SearchStarted>(_onStarted);
     on<SearchWindowChanged>(_onWindowChanged);
@@ -24,10 +33,14 @@ class SearchBloc extends Bloc<SearchEvent, SearchState> {
     on<SearchBeerChosen>(_onBeerChosen);
     on<SearchBreweryChosen>(_onBreweryChosen);
     on<SearchPlaceOpened>(_onPlaceOpened);
+    on<SearchRatingsRefresh>(_onRatingsRefresh);
   }
 
   final CatalogRepository _catalog;
   final CatalogViewStore _views;
+  final RatingRepository _ratings;
+  final AccountRepository _accounts;
+  StreamSubscription<Session?>? _sessions;
   CatalogView? _chosen;
   var _isWide = false;
   var _generation = 0;
@@ -45,6 +58,11 @@ class SearchBloc extends Bloc<SearchEvent, SearchState> {
     SearchStarted event,
     Emitter<SearchState> emit,
   ) async {
+    _sessions ??= _accounts
+        .watchSession()
+        .distinct()
+        .skip(1)
+        .listen((_) => add(const SearchRatingsRefresh()));
     _isWide = event.isWide;
     _chosen = await _views.read();
     emit(_withView(state, _view));
@@ -143,6 +161,31 @@ class SearchBloc extends Bloc<SearchEvent, SearchState> {
     }
   }
 
+  Future<void> _onRatingsRefresh(
+    SearchRatingsRefresh event,
+    Emitter<SearchState> emit,
+  ) async {
+    final current = state;
+    if (current is! SearchLoaded) return;
+    final ratings = await readCardRatings(
+      ratings: _ratings,
+      accounts: _accounts,
+      beerIds: current.beers.map((beer) => beer.id),
+    );
+    final latest = state;
+    if (latest is SearchLoaded) {
+      emit(
+        latest.copyWith(scores: ratings.scores, ownOverall: ratings.ownOverall),
+      );
+    }
+  }
+
+  @override
+  Future<void> close() async {
+    await _sessions?.cancel();
+    await super.close();
+  }
+
   Future<void> _search(Emitter<SearchState> emit, String query) async {
     final generation = ++_generation;
     emit(SearchLoading(view: _view, query: _query, kind: _kind));
@@ -191,6 +234,12 @@ class SearchBloc extends Bloc<SearchEvent, SearchState> {
       CatalogSearchKind.breweries => breweryPage.totalCount > 0,
     };
     final shownKind = hasMatches ? _kind : CatalogSearchKind.all;
+    final ratings = await readCardRatings(
+      ratings: _ratings,
+      accounts: _accounts,
+      beerIds: beerPage.beers.map((beer) => beer.id),
+    );
+    if (generation != _generation) return;
     emit(
       SearchLoaded(
         view: _view,
@@ -202,6 +251,8 @@ class SearchBloc extends Bloc<SearchEvent, SearchState> {
         breweryCount: breweryPage.totalCount,
         hasMoreBeers: beerPage.hasMore,
         hasMoreBreweries: breweryPage.totalCount > breweryPage.breweries.length,
+        scores: ratings.scores,
+        ownOverall: ratings.ownOverall,
       ),
     );
     // Breweries may have been chosen after its preview was asked for.
@@ -246,12 +297,23 @@ class SearchBloc extends Bloc<SearchEvent, SearchState> {
     final isLoadingMore = _loadingBreweriesOf == generation;
     switch (result) {
       case Ok(:final value):
+        final beers = [...latest.beers, ...value.beers];
+        final ratings = await readCardRatings(
+          ratings: _ratings,
+          accounts: _accounts,
+          beerIds: beers.map((beer) => beer.id),
+        );
+        if (generation != _generation) return;
+        final afterRatings = state;
+        if (afterRatings is! SearchLoaded) return;
         emit(
-          latest.copyWith(
-            beers: [...latest.beers, ...value.beers],
+          afterRatings.copyWith(
+            beers: beers,
             beerCount: value.totalCount,
             hasMoreBeers: value.hasMore,
             isLoadingMore: isLoadingMore,
+            scores: ratings.scores,
+            ownOverall: ratings.ownOverall,
           ),
         );
       case Failed(:final failure):

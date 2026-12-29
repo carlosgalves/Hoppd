@@ -452,6 +452,52 @@ class AppLocalizationsPt extends AppLocalizations {
   String get ratingNotSpecified => 'Não especificado';
 
   @override
+  String get beerRatings => 'Classificações';
+
+  @override
+  String get ratingHideVesselAverages => 'Ocultar médias por recipiente';
+
+  @override
+  String get ratingShowVesselAverages => 'Mostrar médias por recipiente';
+
+  @override
+  String get ratingEveryone => 'Todos';
+
+  @override
+  String get ratingYou => 'Tu';
+
+  @override
+  String get ratingAveragesLoading => 'A carregar as classificações';
+
+  @override
+  String get ratingAveragesFailedTitle =>
+      'Não foi possível carregar as classificações';
+
+  @override
+  String get ratingAveragesFailedMessage =>
+      'Verifique a ligação e tente novamente.';
+
+  @override
+  String ratingOverallAverage(String score) {
+    return 'Geral, $score';
+  }
+
+  @override
+  String ratingNamedAverage(String name, String score) {
+    return '$name, $score';
+  }
+
+  @override
+  String ratingCardEveryone(String score) {
+    return 'Todos, $score';
+  }
+
+  @override
+  String ratingCardYou(String score) {
+    return 'Tu, $score';
+  }
+
+  @override
   String get rateBeerTitle => 'Classificar uma cerveja';
 
   @override

@@ -1,7 +1,7 @@
 -- Invented ratings in the seed, for development.
 
 begin;
-select plan(11);
+select plan(13);
 
 create temporary view seeded as
 select
@@ -117,6 +117,27 @@ select is(
   (select count(distinct created_at) from seeded),
   (select count(*) from seeded),
   'no two seeded ratings were added at the same moment'
+);
+
+select results_eq(
+  $$
+    select round(beer_scores.overall, 2), beer_scores.ratings_count, beer_scores.raters_count
+    from public.beer_scores
+    join public.beers on beers.id = beer_scores.beer_id
+    where beers.display_name = 'Shared Saison'
+  $$,
+  $$ values (4.08::numeric, 3, 2) $$,
+  'the seed fills the worked example averages: 4.08 from 3 ratings by 2 people'
+);
+
+select is_empty(
+  $$
+    select beer_scores.beer_id
+    from public.beer_scores
+    join public.beers on beers.id = beer_scores.beer_id
+    where beers.display_name = 'Harbour Lager'
+  $$,
+  'a seeded beer nobody rated has no averages'
 );
 
 select * from finish();

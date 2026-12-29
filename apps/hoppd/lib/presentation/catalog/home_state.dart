@@ -40,6 +40,8 @@ final class HomeLoaded extends HomeState {
     this.isLoadingMore = false,
     this.loadMoreFailure,
     this.beerToOpen,
+    this.scores = const {},
+    this.ownOverall = const {},
   });
 
   final List<CatalogBeer> beers;
@@ -48,6 +50,8 @@ final class HomeLoaded extends HomeState {
   final bool isLoadingMore;
   final Failure? loadMoreFailure;
   final String? beerToOpen;
+  final Map<String, BeerScores> scores;
+  final Map<String, double> ownOverall;
 
   HomeLoaded copyWith({
     CatalogView? view,
@@ -57,6 +61,8 @@ final class HomeLoaded extends HomeState {
     bool? isLoadingMore,
     Failure? loadMoreFailure,
     String? beerToOpen,
+    Map<String, BeerScores>? scores,
+    Map<String, double>? ownOverall,
     bool clearLoadMoreFailure = false,
     bool clearBeerToOpen = false,
   }) {
@@ -70,6 +76,8 @@ final class HomeLoaded extends HomeState {
           ? null
           : loadMoreFailure ?? this.loadMoreFailure,
       beerToOpen: clearBeerToOpen ? null : beerToOpen ?? this.beerToOpen,
+      scores: scores ?? this.scores,
+      ownOverall: ownOverall ?? this.ownOverall,
     );
   }
 
@@ -82,5 +90,7 @@ final class HomeLoaded extends HomeState {
     isLoadingMore,
     loadMoreFailure,
     beerToOpen,
+    scores,
+    ownOverall,
   ];
 }

@@ -184,6 +184,39 @@
   "ratingBeFirstToRate": "Be the first to rate this beer.",
   "ratingEdit": "Edit",
   "ratingNotSpecified": "Not specified",
+  "beerRatings": "Ratings",
+  "ratingHideVesselAverages": "Hide averages by vessel",
+  "ratingShowVesselAverages": "Show averages by vessel",
+  "ratingEveryone": "Everyone",
+  "ratingYou": "You",
+  "ratingAveragesLoading": "Loading the ratings",
+  "ratingAveragesFailedTitle": "The ratings couldn't be loaded",
+  "ratingAveragesFailedMessage": "Check the connection, then try again.",
+  "ratingOverallAverage": "Overall, {score}",
+  "@ratingOverallAverage": {
+    "placeholders": {
+      "score": { "type": "String" }
+    }
+  },
+  "ratingNamedAverage": "{name}, {score}",
+  "@ratingNamedAverage": {
+    "placeholders": {
+      "name": { "type": "String" },
+      "score": { "type": "String" }
+    }
+  },
+  "ratingCardEveryone": "Everyone, {score}",
+  "@ratingCardEveryone": {
+    "placeholders": {
+      "score": { "type": "String" }
+    }
+  },
+  "ratingCardYou": "You, {score}",
+  "@ratingCardYou": {
+    "placeholders": {
+      "score": { "type": "String" }
+    }
+  },
   "rateBeerTitle": "Rate a beer",
   "rateBeerClose": "Close",
   "rateBeerTastedOn": "Tasted on",

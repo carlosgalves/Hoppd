@@ -1,8 +1,10 @@
 import 'dart:async';
 
 import 'package:design_system/design_system.dart';
+import 'package:domain/accounts.dart';
 import 'package:domain/catalog.dart';
 import 'package:domain/core.dart';
+import 'package:domain/ratings.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -10,6 +12,8 @@ import 'package:hoppd/app/config.dart';
 import 'package:hoppd/app/failure_messages.dart';
 import 'package:hoppd/l10n/generated/app_localizations.dart';
 import 'package:hoppd/presentation/catalog/beer_numbers.dart';
+import 'package:hoppd/presentation/catalog/card_ratings.dart';
+import 'package:hoppd/presentation/catalog/catalog_ratings.dart';
 import 'package:hoppd/presentation/catalog/home_screen.dart';
 import 'package:hoppd/presentation/catalog/search_bloc.dart';
 
@@ -26,6 +30,8 @@ class SearchScope extends StatelessWidget {
       create: (context) => SearchBloc(
         catalog: context.read<CatalogRepository>(),
         views: context.read<CatalogViewStore>(),
+        ratings: context.read<RatingRepository>(),
+        accounts: context.read<AccountRepository>(),
       )..add(SearchStarted(isWide: _isWide(width))),
       child: child,
     );
@@ -49,10 +55,17 @@ class _SearchScreenState extends State<SearchScreen> {
     text: context.read<SearchBloc>().state.query,
   );
   bool? _wasWide;
+  CatalogRatings? _ratings;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    final ratings = CatalogRatings.maybeOf(context);
+    if (!identical(ratings, _ratings)) {
+      _ratings?.removeListener(_refreshRatings);
+      _ratings = ratings;
+      _ratings?.addListener(_refreshRatings);
+    }
     final isWide = _isWide(MediaQuery.sizeOf(context).width);
     // SearchStarted already carries the first width.
     if (_wasWide != null && _wasWide != isWide) {
@@ -61,10 +74,15 @@ class _SearchScreenState extends State<SearchScreen> {
     _wasWide = isWide;
   }
 
+  void _refreshRatings() {
+    context.read<SearchBloc>().add(const SearchRatingsRefresh());
+  }
+
   bool get _isShown => ModalRoute.of(context)?.isCurrent ?? true;
 
   @override
   void dispose() {
+    _ratings?.removeListener(_refreshRatings);
     _text.dispose();
     super.dispose();
   }
@@ -309,6 +327,8 @@ class _LoadedSearch extends StatelessWidget {
               padding: EdgeInsets.only(top: spacing.space12),
               sliver: _SearchBeerSliver(
                 beers: state.beers,
+                scores: state.scores,
+                ownOverall: state.ownOverall,
                 view: state.view,
                 width: width,
                 language: language,
@@ -388,6 +408,8 @@ class _KindChoices extends StatelessWidget {
 class _SearchBeerSliver extends StatelessWidget {
   const new({
     required this.beers,
+    required this.scores,
+    required this.ownOverall,
     required this.view,
     required this.width,
     required this.language,
@@ -397,6 +419,8 @@ class _SearchBeerSliver extends StatelessWidget {
   });
 
   final List<CatalogBeer> beers;
+  final Map<String, BeerScores> scores;
+  final Map<String, double> ownOverall;
   final CatalogView view;
   final double width;
   final String language;
@@ -420,6 +444,12 @@ class _SearchBeerSliver extends StatelessWidget {
     final spacing = HoppdSpacing.of(context);
 
     Widget card(CatalogBeer beer) {
+      final ratings = cardRatings(
+        l10n: AppLocalizations.of(context),
+        language: language,
+        scores: scores[beer.id],
+        ownOverall: ownOverall[beer.id],
+      );
       return HoppdBeerCard(
         key: Key('beer-${beer.id}'),
         name: beer.displayName,
@@ -433,6 +463,16 @@ class _SearchBeerSliver extends StatelessWidget {
         country: beer.countryName(language),
         image: _beerImage(beer, config),
         form: form,
+        everyoneLabel: ratings == null
+            ? null
+            : AppLocalizations.of(context).ratingEveryone,
+        everyoneText: ratings?.everyoneText,
+        everyoneSemanticLabel: ratings?.everyoneSemanticLabel,
+        youLabel: ratings?.youText == null
+            ? null
+            : AppLocalizations.of(context).ratingYou,
+        youText: ratings?.youText,
+        youSemanticLabel: ratings?.youSemanticLabel,
         onPressed: () =>
             context.read<SearchBloc>().add(SearchBeerChosen(beer.id)),
       );

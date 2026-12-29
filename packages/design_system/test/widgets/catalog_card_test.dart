@@ -349,6 +349,62 @@ void main() {
     expect(tester.takeException(), isNull);
     expect(tester.getSize(find.text('Portugal')).width, greaterThan(40));
   });
+
+  testWidgets(
+    'A beer card shows Everyone, You if the User rated it, and nothing if nobody rated it',
+    (tester) async {
+      await tester.pumpWidget(
+        hoppdApp(
+          child: HoppdBeerCard(
+            name: 'Shared Saison',
+            brewery: 'Hill Farmhouse',
+            everyoneLabel: 'Everyone',
+            everyoneText: '4.08',
+            everyoneSemanticLabel: 'Everyone, 4.08',
+            youLabel: 'You',
+            youText: '3.67',
+            youSemanticLabel: 'You, 3.67',
+            onPressed: () {},
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Everyone'), findsOneWidget);
+      expect(find.text('4.08'), findsOneWidget);
+      expect(find.text('You'), findsOneWidget);
+      expect(find.text('3.67'), findsOneWidget);
+
+      await tester.pumpWidget(
+        hoppdApp(
+          child: HoppdBeerCard(
+            name: 'Shared Saison',
+            brewery: 'Hill Farmhouse',
+            everyoneLabel: 'Everyone',
+            everyoneText: '4.08',
+            everyoneSemanticLabel: 'Everyone, 4.08',
+            onPressed: () {},
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Everyone'), findsOneWidget);
+      expect(find.text('You'), findsNothing);
+
+      await tester.pumpWidget(
+        hoppdApp(
+          child: HoppdBeerCard(
+            name: 'Harbour Lager',
+            brewery: 'North Pier Brewing',
+            onPressed: () {},
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Everyone'), findsNothing);
+      expect(find.text('You'), findsNothing);
+      expect(find.text('4.08'), findsNothing);
+    },
+  );
 }
 
 Finder _bottleFinder() {

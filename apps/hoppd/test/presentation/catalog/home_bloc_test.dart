@@ -8,6 +8,8 @@ import 'package:test_support/test_support.dart';
 void main() {
   late FakeCatalogRepository catalog;
   late FakeCatalogViewStore views;
+  late FakeRatingRepository ratings;
+  late FakeAccountRepository accounts;
 
   final beers = [
     fakeCatalogBeer(id: '1', displayName: 'Alpha'),
@@ -18,9 +20,16 @@ void main() {
   setUp(() {
     catalog = FakeCatalogRepository(beers: beers, pageSize: 2);
     views = FakeCatalogViewStore();
+    ratings = FakeRatingRepository();
+    accounts = FakeAccountRepository();
   });
 
-  HomeBloc build() => HomeBloc(catalog: catalog, views: views);
+  HomeBloc build() => HomeBloc(
+    catalog: catalog,
+    views: views,
+    ratings: ratings,
+    accounts: accounts,
+  );
 
   blocTest<HomeBloc, HomeState>(
     'loading, then the beers',
