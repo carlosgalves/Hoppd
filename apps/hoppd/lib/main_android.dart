@@ -23,6 +23,8 @@ Future<void> main() async {
       settings: settings,
       startFailed: startFailed,
       accounts: dependencies?.accounts,
+      catalog: dependencies?.catalog,
+      catalogViews: dependencies?.catalogViews,
     ),
   );
 }

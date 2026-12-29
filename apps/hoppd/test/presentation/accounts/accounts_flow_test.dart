@@ -22,6 +22,10 @@ void main() {
           ),
         ),
         accounts: accounts,
+        catalog: FakeCatalogRepository(
+          beers: [fakeCatalogBeer(id: 'beer-1', displayName: 'Pier Pils')],
+        ),
+        catalogViews: FakeCatalogViewStore(),
       ),
     );
     await tester.pumpAndSettle();

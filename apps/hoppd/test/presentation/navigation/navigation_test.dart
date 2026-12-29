@@ -1,4 +1,5 @@
 import 'package:design_system/design_system.dart';
+import 'package:domain/catalog.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -7,6 +8,15 @@ import 'package:go_router/go_router.dart';
 import 'package:hoppd/app/app.dart';
 import 'package:hoppd/app/config.dart';
 import 'package:hoppd/app/router.dart';
+import 'package:test_support/test_support.dart';
+
+final _catalog = FakeCatalogRepository(
+  beers: [
+    fakeCatalogBeer(id: 'beer-1', displayName: 'Pier Pils'),
+    fakeCatalogBeer(id: 'beer-2', displayName: 'Harbour Lager'),
+  ],
+);
+final _views = FakeCatalogViewStore();
 
 const _ready = ConfigReady(
   Config(
@@ -35,11 +45,14 @@ Future<void> _pumpApp(
   addTearDown(tester.platformDispatcher.clearLocalesTestValue);
   addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
 
+  _views.chosen = null;
   await tester.pumpWidget(
     HoppdApp(
       key: UniqueKey(),
       settings: _ready,
       router: createRouter(canAdd: canAdd, canScan: canScan),
+      catalog: _catalog,
+      catalogViews: _views,
     ),
   );
   await tester.pumpAndSettle();
@@ -161,15 +174,9 @@ void main() {
   ) async {
     await _pumpApp(tester);
 
-    await tester.enterText(
-      find.descendant(
-        of: find.byKey(const Key('home-kept-state')),
-        matching: find.byType(TextField),
-      ),
-      'kept home',
-    );
-    tester.binding.focusManager.primaryFocus?.unfocus();
-    await tester.pump();
+    await tester.tap(find.bySemanticsLabel('Show as grid'));
+    await tester.pumpAndSettle();
+    expect(find.bySemanticsLabel('Show as list'), findsOneWidget);
 
     await tester.tap(find.text('Search').last);
     await tester.pumpAndSettle();
@@ -185,7 +192,8 @@ void main() {
 
     await tester.tap(find.text('Home').last);
     await tester.pumpAndSettle();
-    expect(find.text('kept home'), findsOneWidget);
+    expect(find.bySemanticsLabel('Show as list'), findsOneWidget);
+    expect(find.text('Pier Pils'), findsOneWidget);
 
     await tester.tap(find.text('Search').last);
     await tester.pumpAndSettle();
@@ -193,27 +201,78 @@ void main() {
   });
 
   testWidgets(
+    'leaving Home and returning keeps the beers, the view and the scroll position',
+    (tester) async {
+      final beers = [
+        for (var i = 1; i <= 20; i++)
+          fakeCatalogBeer(id: 'beer-$i', displayName: 'Scroll beer $i'),
+      ];
+      tester.view.physicalSize = const Size(390, 844);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      _views.chosen = CatalogView.list;
+      await tester.pumpWidget(
+        HoppdApp(
+          key: UniqueKey(),
+          settings: _ready,
+          catalog: FakeCatalogRepository(beers: beers),
+          catalogViews: _views,
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.bySemanticsLabel('Show as grid'));
+      await tester.pumpAndSettle();
+      await tester.drag(find.byType(CustomScrollView), const Offset(0, -1200));
+      await tester.pumpAndSettle();
+      expect(find.text('Scroll beer 1'), findsNothing);
+      final scrolled = tester
+          .state<ScrollableState>(find.byType(Scrollable).first)
+          .position
+          .pixels;
+
+      await tester.tap(find.text('Search').last);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Home').last);
+      await tester.pumpAndSettle();
+
+      expect(find.text('Scroll beer 1'), findsNothing);
+      expect(
+        tester
+            .state<ScrollableState>(find.byType(Scrollable).first)
+            .position
+            .pixels,
+        scrolled,
+      );
+      expect(
+        tester.widget<HoppdBeerCard>(find.byType(HoppdBeerCard).first).form,
+        HoppdBeerCardForm.small,
+      );
+    },
+  );
+
+  testWidgets(
     'on a phone, a page opened from a list has an arrow back and no bar; the arrow and the back action return to the list',
     (tester) async {
       await _pumpApp(tester);
 
-      await tester.tap(find.text('Open a beer'));
+      await tester.tap(find.text('Pier Pils'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Beer placeholder'), findsOneWidget);
+      expect(find.text('Beer beer-1'), findsOneWidget);
       expect(find.byType(HoppdNavigationBar), findsNothing);
       expect(find.byTooltip('Back'), findsOneWidget);
 
       await tester.tap(find.byTooltip('Back'));
       await tester.pumpAndSettle();
-      expect(find.byKey(const Key('home-kept-state')), findsOneWidget);
+      expect(find.text('Pier Pils'), findsOneWidget);
       expect(find.byType(HoppdNavigationBar), findsOneWidget);
 
-      await tester.tap(find.text('Open a beer'));
+      await tester.tap(find.text('Pier Pils'));
       await tester.pumpAndSettle();
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
-      expect(find.byKey(const Key('home-kept-state')), findsOneWidget);
+      expect(find.text('Pier Pils'), findsOneWidget);
     },
   );
 
@@ -278,7 +337,7 @@ void main() {
       expect(find.byType(HoppdFocusRing), findsWidgets);
 
       await _tabToNavAndActivate(tester, 'Home');
-      expect(find.byKey(const Key('home-kept-state')), findsOneWidget);
+      expect(find.text('Pier Pils'), findsOneWidget);
     },
   );
 
@@ -331,7 +390,13 @@ void main() {
     expect(find.byType(HoppdNavigationLinks), findsNothing);
 
     await tester.pumpWidget(
-      HoppdApp(key: UniqueKey(), settings: _ready, startFailed: true),
+      HoppdApp(
+        key: UniqueKey(),
+        settings: _ready,
+        startFailed: true,
+        catalog: _catalog,
+        catalogViews: _views,
+      ),
     );
     await tester.pumpAndSettle();
     expect(find.byType(HoppdNavigationBar), findsNothing);

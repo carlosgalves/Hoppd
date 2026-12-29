@@ -10,6 +10,7 @@ import 'package:hoppd/app/config.dart';
 import 'package:hoppd/app/failure_messages.dart';
 import 'package:hoppd/l10n/generated/app_localizations.dart';
 import 'package:hoppd/presentation/start/unexpected_error_screen.dart';
+import 'package:test_support/test_support.dart';
 
 const _ready = ConfigReady(
   Config(
@@ -21,10 +22,18 @@ const _ready = ConfigReady(
 
 void main() {
   testWidgets('/ opens the frame', (tester) async {
-    await tester.pumpWidget(const HoppdApp(settings: _ready));
+    await tester.pumpWidget(
+      HoppdApp(
+        settings: _ready,
+        catalog: FakeCatalogRepository(
+          beers: [fakeCatalogBeer(id: 'beer-1', displayName: 'Pier Pils')],
+        ),
+        catalogViews: FakeCatalogViewStore(),
+      ),
+    );
     await tester.pumpAndSettle();
 
-    expect(find.text('Hoppd'), findsOneWidget);
+    expect(find.text('All beers'), findsOneWidget);
   });
 
   testWidgets('the screen for missing settings names the setting', (
@@ -107,11 +116,19 @@ void main() {
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
 
-      await tester.pumpWidget(const HoppdApp(settings: _ready));
+      await tester.pumpWidget(
+        HoppdApp(
+          settings: _ready,
+          catalog: FakeCatalogRepository(
+            beers: [fakeCatalogBeer(id: 'beer-1', displayName: 'Pier Pils')],
+          ),
+          catalogViews: FakeCatalogViewStore(),
+        ),
+      );
       await tester.pumpAndSettle();
 
       expect(tester.takeException(), isNull);
-      expect(find.text('Hoppd'), findsWidgets);
+      expect(find.text('All beers'), findsWidgets);
     }
   });
 

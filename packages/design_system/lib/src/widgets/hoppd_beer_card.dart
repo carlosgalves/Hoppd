@@ -60,7 +60,15 @@ class HoppdBeerCard extends StatelessWidget {
     );
 
     if (form == HoppdBeerCardForm.small) {
-      return SizedBox(width: spacing.smallCardWidth, child: linked);
+      return LayoutBuilder(
+        builder: (context, constraints) {
+          final maxWidth = constraints.maxWidth;
+          final width = !maxWidth.isFinite || maxWidth > spacing.smallCardWidth
+              ? spacing.smallCardWidth
+              : maxWidth;
+          return SizedBox(width: width, child: linked);
+        },
+      );
     }
     return linked;
   }
